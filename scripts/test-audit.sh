@@ -53,8 +53,12 @@ assert() { # beskrivelse betingelse...
   local what=$1; shift
   if "$@"; then printf 'ok    %s\n' "$what"; else printf 'FEIL  %s\n' "$what"; fail=1; fi
 }
+# Kalles gjennom assert "$@"; shellcheck ser ikke det.
+# shellcheck disable=SC2329
 has() { grep -qF -- "$1" "$out"; }
+# shellcheck disable=SC2329
 hasnt() { ! grep -qF -- "$1" "$out"; }
+# shellcheck disable=SC2329
 hasnt_write() { ! grep -q '^WRITE' "$GH_LOG"; }
 run_audit() { # scenario repo
   export FIXTURES="$tmp/fx/$1" GH_LOG="$tmp/$1.log"; : >"$GH_LOG"
@@ -84,6 +88,8 @@ common() { # scenario repo synlighet
 }
 rules_all='[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"required_linear_history"},{"type":"pull_request"},{"type":"required_status_checks"}]'
 
+# En workflow-fil som tekst; ${{ }} skal ikke utvides.
+# shellcheck disable=SC2016
 good_release_yml='name: release
 on:
   push:
@@ -204,6 +210,7 @@ assert "A4 planen nevner immutable releases" has "immutable releases"
 # Med --yes: de nye innstillingene skrives, og org-innstillinger røres ikke.
 : >"$GH_LOG"
 "$root/scripts/apply-repo.sh" Oppdiktet/app --yes >"$out" 2>&1 || true
+# shellcheck disable=SC2329
 w() { grep -qF "WRITE $1" "$GH_LOG"; }
 assert "--yes lager beta-ruleset" grep -qx "BODY beta" "$GH_LOG"
 assert "--yes setter environment release" w "PUT repos/Oppdiktet/app/environments/release"

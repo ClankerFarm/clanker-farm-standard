@@ -117,6 +117,8 @@ if $has_releases; then
         rest = $0; sub(/^[[:space:]]*(- )?run:[[:space:]]*/, "", rest)
         if (rest ~ /^[|>]/) { inrun = 1; runind = i } else if (index(rest, "${{")) print NR
       }' <<<"$yml" | paste -sd, -)
+    # ${{ }} er teksten som skal stå i meldingen, ikke en variabel.
+    # shellcheck disable=SC2016
     if [[ -z "$injected" ]]; then ok 'release.yml: ingen ${{ }} i run:'
     else bad 'release.yml: ingen ${{ }} i run:' "linje $injected" 'verdier via env:'; fi
     if grep -qE '^[[:space:]]+environment:[[:space:]]*release[[:space:]]*$' <<<"$yml"; then

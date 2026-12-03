@@ -64,7 +64,9 @@ else
   expect ok "A5 repo uten hemmeligheter godtas" "$d" "$tmp/gl.sh"
 
   d=$(repo gl-nokkel)
-  printf 'aws_access_key_id = "AKIAZ7Q3MPLR5TWX2KDN"\n' >"$d/config.py"; commit "$d" nokkel
+  # Oppdiktet nøkkel, satt sammen her så den ikke står som tekst i dette repoet (gitleaks).
+  key="AKIA""Z7Q3MPLR5TWX2KDN"
+  printf 'aws_access_key_id = "%s"\n' "$key" >"$d/config.py"; commit "$d" nokkel
   git -C "$d" rm -q config.py; commit "$d" "fjern nøkkel"
   expect fail "A5 nøkkel i en tidligere commit feiler" "$d" "$tmp/gl.sh" "aws-access-token"
 fi
