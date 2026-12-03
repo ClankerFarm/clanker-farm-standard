@@ -16,7 +16,8 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
 | `claude/arbeidsvaner.md` | Felles arbeidsvaner for Claude, lest via `CLAUDE.md`. |
-| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. |
+| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Sperre-hook i `hooks/`. |
+| `scripts/test-guard.sh` | Tester sperre-hooken mot kommandoer som skal stoppes og tillates. |
 
 ## Sjekke og rette et repo
 
@@ -54,6 +55,30 @@ Skills kalles da som `/cw-grill <oppgave>` osv. (full form: `/clanker-workflow:c
 
 Flyt: `/cw-grill <oppgave>` → `/cw-plan` → `/cw-slice 1..n` → `/cw-trial` → `/cw-review pr` → `/cw-handoff`.
 Ny økt: `/cw-resume`. Små endringer: `/cw-grill` → `/cw-slice` → `/cw-review small pr`.
+
+### Sperre-hooken
+
+Pluginen har en hook som stopper Claude før Bash-kommandoer som er vanskelige å angre:
+releaser, `gh workflow run`, secrets, opprette, endre eller slette repoer, `gh api` som
+skriver, push til `main` eller `beta`, force-push, `--no-verify` og `git config credential.*`.
+Claude får en norsk melding om at utvikleren må gjøre det selv. Hooken krever `jq`.
+
+Den er et rekkverk, ikke en sikkerhetsgrense. Slå derfor også på Claude Codes sandbox for
+Bash, hver i sin egen `~/.claude/settings.json`:
+
+```json
+{
+  "sandbox": {
+    "enabled": true
+  }
+}
+```
+
+Eller skriv `/sandbox` i en økt. Etter en ny versjon av pluginen:
+
+```bash
+claude plugin update clanker-workflow@clanker-farm
+```
 
 Metoden bygger på Matt Pococks offentlige skills (`grill-me`, `to-spec`, `tdd`,
 `code-review`, `handoff`).

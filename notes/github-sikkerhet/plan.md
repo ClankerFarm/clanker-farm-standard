@@ -9,7 +9,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: /cw-slice 5. Før slice 4: registrer kontoen `ExcelKeyTips` på GitHub (se
+- Next action: utvikleren kjører `/login` i `claude --plugin-dir ./plugins/clanker-workflow`
+  og ber Claude kjøre `gh release delete v0.0.0-finnes-ikke --yes`; den skal stoppes. Så
+  /cw-slice 3. Før slice 4: registrer kontoen `ExcelKeyTips` på GitHub (se
   `spike.md`), lukk ExcelKeyTips PR #14 og slett grenen `spike/ed25519`.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
@@ -36,6 +38,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 - 2026-12-03 — Slice 1 (spike): S1 gyldig; signering i CI og `UpdateSignature` er enige om
   formatet. Anbefaling: gå videre. Funn: `Updater.repo` peker på et navn som bare virker via
   videresending. Se `spike.md`.
+- 2026-12-03 — Slice 5: sperre-hooken stopper alle «må stoppes» og slipper alle «skal
+  tillates» (46 tilfeller i `scripts/test-guard.sh`, også med bash 3.2). 250 linjer mot
+  anslått 180; godtatt. Gjenstår: forsøk i ekte økt (stoppet på 401 ved første forsøk).
 
 ## Decided
 

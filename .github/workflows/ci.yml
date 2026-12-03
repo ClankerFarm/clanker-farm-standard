@@ -14,6 +14,8 @@ jobs:
         with:
           persist-credentials: false
       - name: shellcheck
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh plugins/*/hooks/*.sh
       - name: JSON er gyldig
-        run: for f in rulesets/*.json .claude-plugin/*.json plugins/*/.claude-plugin/*.json; do jq empty "$f"; done
+        run: for f in rulesets/*.json .claude-plugin/*.json plugins/*/.claude-plugin/*.json plugins/*/hooks/*.json; do jq empty "$f"; done
+      - name: Sperre-hooken
+        run: scripts/test-guard.sh
