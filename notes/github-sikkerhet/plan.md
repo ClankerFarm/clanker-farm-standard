@@ -9,8 +9,8 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: /cw-slice 1
-- Slice 1: Spike — Ed25519-signering i CI verifiseres med appens kode
+- Next action: /cw-slice 2. Før slice 4: registrer kontoen `ExcelKeyTips` på GitHub (se
+  `spike.md`), lukk ExcelKeyTips PR #14 og slett grenen `spike/ed25519`.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang
 - Slice 3: Release-kanalen — beta-ruleset, environment, herdet `release.yml`
 - Slice 4: Signerte oppdateringer i ExcelKeyTips
@@ -31,6 +31,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 ## Done
 
 - 2026-12-03 — Plan godkjent, med anbefalingene på de fire åpne spørsmålene.
+- 2026-12-03 — Slice 1 (spike): S1 gyldig; signering i CI og `UpdateSignature` er enige om
+  formatet. Anbefaling: gå videre. Funn: `Updater.repo` peker på et navn som bare virker via
+  videresending. Se `spike.md`.
 
 ## Decided
 
