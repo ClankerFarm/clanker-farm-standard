@@ -9,14 +9,11 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Daniel merger ExcelKeyTips PR #15 (grønn `ci`), lager `beta` fra `main` og prøver
-  R1, R2, R3 og R5 (se slice 3 under «Done»); deretter lukkes Dependabot-PR #5. Før slice 4:
-  registrer kontoen `ExcelKeyTips` på GitHub (se `spike.md`), lukk ExcelKeyTips PR #14 og slett
-  grenen `spike/ed25519`. Så /cw-slice 4.
+- Next action: Før slice 4: registrer kontoen `ExcelKeyTips` på GitHub (se `spike.md`), lukk
+  ExcelKeyTips PR #14 og slett grenen `spike/ed25519`. Så /cw-slice 4.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
   til de tre repoene.
-- Slice 3: Release-kanalen — beta-ruleset, environment, herdet `release.yml`
 - Slice 4: Signerte oppdateringer i ExcelKeyTips
 - Slice 5: Sperre-hook for Claude i `clanker-workflow`
 - Slice 6: Standarden oppdatert — dokumenter, maler, audit/apply
@@ -46,8 +43,14 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   `sikkerhet/release-kanal`, commit ca40c64). Daniel satte ruleset `beta`, environment `release`
   (bare `main`, `beta`) og immutable releases. Kriterium 3 og 4 sjekket: 12 av 12 OK. R4 prøvd:
   release-jobben fra PR-grenen ble avvist av environmentet før første steg, også når en admin
-  pushet; ingen release laget; testcommitene er fjernet igjen. Gjenstår, med ekte releaser: R1
-  (`beta` finnes ikke ennå), R2, R3, R5.
+  pushet; ingen release laget; testcommitene er fjernet igjen.
+- 2026-12-03 — Slice 3 ferdig. PR #15 merget. R3: release 1.0.12 fra `main` med `.dmg`, `.zip`,
+  `.sha256`, immutable. `beta` laget fra `main` (e3b7ab7) av Daniel; det startet ingen release.
+  R1: direkte push til `beta` avvist (GH013). R5: `--clobber` på v1.0.12 avvist («Cannot delete
+  asset from an immutable release»), filen urørt. Dependabot-PR #5 lukket. Avvik: R2 flyttes til
+  slice 4, der første signerte release uansett går til `beta`; en beta nå ville vært en tom
+  release uten `.sig`. Funn: rulesetet krever grønn `ci` også når en gren lages; `beta` kunne
+  først lages etter at en `ci`-jobb som hang i kø ble kjørt på nytt.
 
 ## Decided
 
@@ -219,7 +222,7 @@ beskjed om å installere `jq`.
 ### Slice 4 — Signerte oppdateringer i ExcelKeyTips · HITL
 
 - **Repo/gren:** ExcelKeyTips, `sikkerhet/signerte-oppdateringer`.
-- **Tester:** S2–S9, R2, R3, R6, kriterium 5 og 6.
+- **Tester:** S2–S9, R2 (flyttet fra slice 3), R3, R6, kriterium 5 og 6.
 - **Hva:**
   1. Utvikleren lager nøkkelparet selv i sin egen terminal, legger privat nøkkel rett inn med
      `gh secret set ED25519_KEY --env release < fil` og i passordhåndtereren, og sletter
