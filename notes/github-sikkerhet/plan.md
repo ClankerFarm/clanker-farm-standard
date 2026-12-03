@@ -9,8 +9,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Før slice 4: registrer kontoen `ExcelKeyTips` på GitHub (se `spike.md`), lukk
-  ExcelKeyTips PR #14 og slett grenen `spike/ed25519`. Så /cw-slice 4.
+- Next action: Vent på grønn `ci` på ExcelKeyTips PR #16 (mot `beta`), spør før merge. Etter
+  merge: sjekk at betaen har `.zip`, `.sha256`, `.sig` og at signaturen verifiseres (R2, kriterium
+  5); Daniel eller jacber01 installerer den over dagens versjon (S9). Så: lukk PR #14, slett
+  `spike/ed25519`. Kontoen `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
   til de tre repoene.
@@ -51,6 +53,14 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   slice 4, der første signerte release uansett går til `beta`; en beta nå ville vært en tom
   release uten `.sig`. Funn: rulesetet krever grønn `ci` også når en gren lages; `beta` kunne
   først lages etter at en `ci`-jobb som hang i kø ble kjørt på nytt.
+- 2026-12-03 — Slice 4, delvis: ExcelKeyTips PR #16 (gren `sikkerhet/signerte-oppdateringer`,
+  commit 1a395a7) mot `beta`. S2–S8 og rotasjon som Swift-tester, 14 av 14 grønne. Signeringssteget
+  i `release.yml` kjørt lokalt med engangsnøkler: loggen viser bare «signert» og SHA-256 (R6), feil
+  nøkkel og manglende secret stopper før publisering. Daniel laget nøkkelparet og satte
+  `ED25519_KEY`; Claude fikk bare offentlig nøkkel. Avvik: nøklene ligger som liste i
+  `UpdateKeys.swift` (rotasjon i to PR-er, ellers stopper CI-sjekken byttet); Swift Testing, ikke
+  XCTest (bare Command Line Tools, som lokalt trenger `-plugin-path`, se ExcelKeyTips `CLAUDE.md`);
+  meldingen er engelsk som resten av appen; ca. 400 linjer mot anslått 250. Gjenstår: R2, R3, S9.
 
 ## Decided
 
