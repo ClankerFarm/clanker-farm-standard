@@ -11,13 +11,16 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | Sti | Hva |
 |---|---|
 | `docs/github-standard.md` | Reglene: innstillinger, sikkerhet, Actions, arbeidsflyt. |
-| `templates/` | Filer å kopiere inn i et nytt repo: `CLAUDE.md`, `LICENSE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
+| `templates/app/` | Filer å kopiere inn i et nytt offentlig repo eller en app: `CLAUDE.md`, `LICENSE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
+| `templates/forskning/` | Filer for et privat forskningsrepo: `ci.yml` med `gitleaks` og notebook-sjekk, `.gitattributes` for `nbstripout`, `README.md` med dataregler, `data/raw/`. |
 | `rulesets/main.json` | Ruleset for standardgrenen. |
 | `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
 | `claude/arbeidsvaner.md` | Felles arbeidsvaner for Claude, lest via `CLAUDE.md`. |
 | `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Sperre-hook i `hooks/`. |
 | `scripts/test-guard.sh` | Tester sperre-hooken mot kommandoer som skal stoppes og tillates. |
+| `scripts/test-audit.sh` | Tester `audit-repo.sh` og `apply-repo.sh` mot en falsk `gh` med oppdiktede repoer. |
+| `scripts/test-templates.sh` | Kjører notebook-sjekken og `gitleaks`-jobben fra forskningsmalen mot oppdiktede repoer. |
 
 ## Sjekke og rette et repo
 
@@ -34,12 +37,24 @@ scripts/apply-repo.sh ClankerFarm/REPO --yes    # gjør det, og kjører audit et
 
 ## Nytt repo
 
-Nye prosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter) (se README der). Eget repo bare når noe er bundet til repoet, som releaser en app oppdaterer seg fra.
+Småprosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter) (se README der). Eget repo bare når noe er bundet til repoet, som releaser en app oppdaterer seg fra, eller for forskning.
 
-1. Kopier innholdet i `templates/` til roten av repoet. Tilpass `ci.yml` og
+**App (offentlig):**
+
+1. Kopier innholdet i `templates/app/` til roten av repoet. Tilpass `ci.yml` og
    `dependabot.yml` til språket.
 2. Push, og la `ci` kjøre én gang.
-3. Kjør `apply-repo.sh` (den tar med statussjekken `ci` i rulesetet når den har kjørt).
+3. Kjør `apply-repo.sh` (den tar med statussjekken `ci` i rulesetet når den har kjørt). Har
+   repoet releaser, setter den også `beta`-ruleset, environment `release` og immutable
+   releases.
+
+**Forskning (privat):**
+
+1. Lag et privat repo og kopier innholdet i `templates/forskning/` til roten. Fyll inn
+   `README.md`, særlig avsnittet om data.
+2. Kjør `pip install nbstripout && nbstripout --install` i klonen.
+3. Kjør `apply-repo.sh`. Den hopper over ruleset og secret scanning (krever offentlig repo
+   på Free); `gitleaks`-jobben i `ci.yml` tar det siste.
 
 ## Installere arbeidsflyten i Claude Code
 

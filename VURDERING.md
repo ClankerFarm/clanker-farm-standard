@@ -12,8 +12,8 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 | Actions: `GITHUB_TOKEN` kun lesing, Actions kan ikke godkjenne PR | `scripts/apply-repo.sh` | Uendret. |
 | Dependabot alerts og security updates | `scripts/apply-repo.sh` | Virker på Free, også private repoer. |
 | Ruleset for `main` | `rulesets/main.json` | Se «Endret». |
-| `ci.yml` og `dependabot.yml` | `templates/.github/` | SHA-ene er slått opp og satt inn (checkout v7.0.1, setup-python v7.1.0). |
-| Hemmeligheter, data, Claude-regler | `docs/github-standard.md`, `templates/CLAUDE.md` | Uendret i innhold. |
+| `ci.yml` og `dependabot.yml` | `templates/app/.github/` | SHA-ene er slått opp og satt inn (checkout v7.0.1, setup-python v7.1.0). |
+| Hemmeligheter, data, Claude-regler | `docs/github-standard.md`, `templates/app/CLAUDE.md` | Uendret i innhold. |
 | Arbeidsflyten `/cw-grill` → `/cw-plan` → `/cw-slice` → `/cw-trial` → `/cw-review` → `/cw-handoff`, `/cw-resume` | `plugins/clanker-workflow/` | Pakket som Claude Code-plugin, så alle installerer samme versjon. |
 | Minnefilene om review-runder, én gren, slice/trial, prosa i tester | `claude/arbeidsvaner.md` | Slått sammen til én fil som repoenes `CLAUDE.md` peker til. |
 
@@ -49,7 +49,7 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 ## Bestemt 2026-12-03
 
 - **Godkjenning på `main`:** 0 godkjenninger; grønn `ci` og alle samtaler løst kreves.
-- **Synlighet:** repoer er offentlige.
+- **Synlighet:** repoer er offentlige. (Endret samme dag, se under: forskning er privat.)
 - **Struktur:** nye prosjekter i `ClankerFarm/prosjekter`, ett per mappe. ExcelKeyTips forblir eget
   repo fordi appen oppdaterer seg fra releasene der.
 - **Lisens:** PolyForm Strict 1.0.0, rettighetshaver ClankerFarm.
@@ -57,7 +57,28 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 - **`clanker-farm-standard`** forblir eget privat repo.
 - **Notater** committes i `notes/<oppgave>/`, er offentlige, og slettes i oppgavens siste PR.
 
+## Bestemt 2026-12-03, sikkerhet (notes/github-sikkerhet)
+
+- **Ikke signerte commits.** «Commits signeres» er strøket: det koster oppsett på hver Mac og
+  beskytter lite når ingen andre kan pushe. Det som beskytter brukerne, er at appens
+  oppdateringer er signert.
+- **2FA** (passkey) for begge, og kravet slås på i organisasjonen når ingen mangler det.
+  `audit-repo.sh` viser avvik til da.
+- **Claude GitHub-appen** får tilgang bare til utvalgte repoer.
+- **Releaser** lages bare av Actions, i environment `release` som bare `main` og `beta` kan
+  bruke. `beta` får samme ruleset som `main`. Immutable releases på. Ingen manuell trigger.
+- **Signerte oppdateringer** i ExcelKeyTips med Ed25519; appen nekter usignerte.
+- **Sperre-hook** i `clanker-workflow` pluss Claude Codes sandbox. Hooken er et rekkverk.
+- **Synlighet:** apper og småprosjekter offentlige; forskning i egne private repoer med lett
+  arbeidsflyt (push til `main` er greit). Malen `templates/forskning/`.
+- **Private repoer** får `gitleaks` i CI (binær pinnet på SHA-256; `gitleaks-action` krever
+  lisens for organisasjoner) og notebook-sjekk med `nbstripout`.
+- **Dependabot:** alerts overalt; ukentlige versjonsoppdateringer bare for apper med brukere.
+- **Data i git** når: ingen persondata, delbar lisens, under ca. 50 MB, rådata urørt i
+  `data/raw/`. Ellers utenfor git, beskrevet i `README.md`.
+- **Lisens:** apper PolyForm Strict; forskningskode får lisens når den publiseres.
+- **0 godkjenninger** på PR-er i alle repoer.
+
 ## Åpne spørsmål
 
-1. **Krev 2FA for medlemmer i organisasjonen?** Anbefaling: ja. Det er av i dag. Det er en
-   organisasjonsinnstilling og gjøres av en eier i GitHub-innstillingene.
+Ingen.

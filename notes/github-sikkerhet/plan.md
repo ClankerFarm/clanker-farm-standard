@@ -9,12 +9,15 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: /cw-slice 6. Kontoen `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
+- Next action: Sjekk at `ci` er grønn på `sikkerhet/github-oppsett` (shellcheck, A5 gitleaks).
+  Daniel avgjør om `scripts/apply-repo.sh ClankerFarm/clanker-farm-standard --yes` skal kjøres
+  (merge-innstillinger og Dependabot er ikke satt der). Så resten av slice 2 (2FA for jacber01,
+  2FA-krav i org, Claude-appen til tre repoer), deretter /cw-trial. Kontoen `ExcelKeyTips` er
+  fortsatt ikke registrert (404); se `spike.md`.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
   til de tre repoene.
 - Slice 5: Sperre-hook for Claude i `clanker-workflow`
-- Slice 6: Standarden oppdatert — dokumenter, maler, audit/apply
 - /cw-trial
 - /cw-review pr
 
@@ -70,6 +73,16 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   latest, immutable, med `.dmg`, `.zip`, `.sha256`, `.sig`; signaturen «gyldig» mot appens nøkkel,
   SHA-256 stemmer, Sign-steget logget bare «signert» og SHA-256. Merk: repoet tillater bare squash,
   så `main` og `beta` har samme innhold men ulik historikk etter hver beta → main.
+- 2026-12-03 — Slice 6: `audit-repo.sh`/`apply-repo.sh` sjekker og setter beta-ruleset,
+  environment `release`, immutable releases, kravene til `release.yml` (kriterium 4), 2FA-krav i
+  org (apply endrer ikke org) og `gitleaks` i private repoer. Maler delt i `templates/app/` og
+  `templates/forskning/`. Dokumentene har beslutningene. `scripts/test-audit.sh` (falsk gh):
+  A1–A4 grønne; `scripts/test-templates.sh`: A6 grønn, A5 kjøres i CI. Ekte audit: ExcelKeyTips
+  og prosjekter har bare 2FA-avvik; clanker-farm-standard har i tillegg repoinnstillinger og
+  Dependabot som aldri er satt. Avvik: ca. 710 linjer mot anslått 350 (godtatt av Daniel);
+  `gitleaks` som pinnet binær fordi `gitleaks-action` krever lisens for organisasjoner; dette
+  repoets `ci.yml` endret (gitleaks-jobb, nye tester); `dependabot.yml` kreves bare for apper med
+  releaser.
 
 ## Decided
 

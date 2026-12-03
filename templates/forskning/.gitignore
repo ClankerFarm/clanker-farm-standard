@@ -1,0 +1,32 @@
+# Hemmeligheter
+.env
+.env.*
+!.env.example
+
+# Data: bare data/raw/ kan ligge i git, og bare når reglene i README er oppfylt.
+# Avledede data lages på nytt fra koden og committes ikke.
+data/*
+!data/raw/
+
+# Python og notebooks
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Resultater som lages på nytt
+build/
+output/
+
+# Editor og OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Logger
+*.log
+logs/
+
+# Claude Code, lokale innstillinger
+.claude/settings.local.json

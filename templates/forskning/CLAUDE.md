@@ -1,0 +1,17 @@
+# CLAUDE.md
+
+<!-- Mal fra ClankerFarm/clanker-farm-standard (templates/forskning). Fyll inn og slett kommentarene. -->
+
+- Språk: <!-- f.eks. Python 3.12 -->
+- Linter: <!-- f.eks. `ruff check .` -->
+- Tester: <!-- f.eks. `pytest`, hvis noen -->
+
+Følg ClankerFarm-standarden:
+https://github.com/ClankerFarm/clanker-farm-standard/blob/main/claude/arbeidsvaner.md
+
+Kort:
+- Forskningsrepo: push rett til `main` er greit. Spør før sletting, endring av innstillinger og
+  publisering, og før repoet gjøres offentlig.
+- Aldri hemmeligheter eller persondata i repo, kommandoer eller svar. Testdata er oppdiktet.
+- Rådata i `data/raw/` endres aldri. Notebooks committes uten output (`nbstripout`).
+- Les tilstanden tilbake etter en endring.

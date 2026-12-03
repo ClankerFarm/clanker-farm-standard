@@ -21,6 +21,17 @@ has_ci=false
 [[ "${ci_runs:-0}" -gt 0 ]] && has_ci=true
 
 ruleset_id=$(try "repos/$repo/rulesets" --jq '.[] | select(.name == "main") | .id')
+beta_ruleset_id=$(try "repos/$repo/rulesets" --jq '.[] | select(.name == "beta") | .id')
+
+has_beta=false
+gh api "repos/$repo/branches/beta" --silent 2>/dev/null && has_beta=true
+has_releases=false
+if gh api "repos/$repo/contents/.github/workflows/release.yml" --silent 2>/dev/null ||
+   [[ $(try "repos/$repo/releases?per_page=1" --jq length) -gt 0 ]]; then
+  has_releases=true
+fi
+release_branches=(main); $has_beta && release_branches+=(beta)
+twofa=$(try "orgs/${repo%%/*}" --jq '.two_factor_requirement_enabled')
 
 echo "Plan for $repo ($visibility):"
 echo "  - merge-innstillinger: bare squash, PR-tittel/-tekst, slett gren, foreslå oppdatering"
@@ -30,9 +41,18 @@ if [[ "$visibility" == public ]]; then
   echo "  - secret scanning, push protection og private vulnerability reporting på"
   echo "  - ruleset 'main' $([[ -n "$ruleset_id" ]] && echo "oppdateres (id $ruleset_id)" || echo opprettes)" \
        "$($has_ci && echo "med statussjekk ci" || echo "uten statussjekk ci (workflowen har ikke kjørt)")"
+  if $has_beta; then
+    echo "  - ruleset 'beta' $([[ -n "$beta_ruleset_id" ]] && echo "oppdateres (id $beta_ruleset_id)" || echo opprettes), samme regler som 'main'"
+  fi
 else
   echo "  - hopper over secret scanning og ruleset: krever offentlig repo på Free"
 fi
+if $has_releases; then
+  echo "  - environment 'release' som bare ${release_branches[*]} kan bruke; andre grenregler fjernes"
+  echo "  - immutable releases på"
+fi
+[[ "$twofa" == true ]] || echo "  ! 2FA kreves ikke i organisasjonen. En eier slår det på i innstillingene," \
+  "når 'orgs/${repo%%/*}/members?filter=2fa_disabled' er tom. Skriptet endrer ikke organisasjonen."
 [[ "$default_branch" == main ]] || echo "  ! standardgren er '$default_branch'. Gi den nytt navn for hånd; skriptet gjør det ikke."
 
 if [[ "$confirm" != --yes ]]; then
@@ -68,6 +88,32 @@ EOF
   else
     gh api -X POST "repos/$repo/rulesets" --silent --input - <<<"$body"
   fi
+  if $has_beta; then
+    beta_body=$(jq '.name = "beta" | .conditions.ref_name.include = ["refs/heads/beta"]' <<<"$body")
+    if [[ -n "$beta_ruleset_id" ]]; then
+      gh api -X PUT "repos/$repo/rulesets/$beta_ruleset_id" --silent --input - <<<"$beta_body"
+    else
+      gh api -X POST "repos/$repo/rulesets" --silent --input - <<<"$beta_body"
+    fi
+  fi
+fi
+
+if $has_releases; then
+  gh api -X PUT "repos/$repo/environments/release" --silent --input - \
+    <<<'{"deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}'
+  policies=$(try "repos/$repo/environments/release/deployment-branch-policies" \
+    --jq '.branch_policies[] | "\(.id) \(.type // "branch") \(.name)"')
+  for b in "${release_branches[@]}"; do
+    grep -q " branch $b\$" <<<"$policies" ||
+      gh api -X POST "repos/$repo/environments/release/deployment-branch-policies" --silent \
+        -f name="$b" -f type=branch
+  done
+  while read -r id type name; do
+    [[ -z "$id" ]] && continue
+    [[ $type == branch && " ${release_branches[*]} " == *" $name "* ]] && continue
+    gh api -X DELETE "repos/$repo/environments/release/deployment-branch-policies/$id" --silent
+  done <<<"$policies"
+  gh api -X PUT "repos/$repo/immutable-releases" --silent
 fi
 
 echo

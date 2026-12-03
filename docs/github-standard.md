@@ -15,10 +15,12 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 
 ## Konto og tilgang
 
-- Totrinnsinnlogging på for alle medlemmer, helst passkey eller sikkerhetsnøkkel.
+- Totrinnsinnlogging på for alle medlemmer, helst passkey. Organisasjonen krever 2FA ✓; kravet
+  slås på av en eier først når `orgs/ClankerFarm/members?filter=2fa_disabled` er tom, så ingen
+  låses ute.
 - Tokens er *fine-grained*, gjelder bare repoene de trengs for, og har utløpsdato.
 - `gh` lagrer innloggingen i operativsystemets nøkkelring.
-- Commits signeres (SSH-signering) med nøkkel registrert som *signing key*.
+- Claude GitHub-appen har tilgang til utvalgte repoer («Only select repositories»), ikke alle.
 
 ## Hemmeligheter
 
@@ -30,27 +32,44 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 
 ## Data
 
-- Ingen persondata eller andres data i et repo, heller ikke som eksempel.
-- Data leses inn når koden kjører, fra en plass gitt som konfigurasjon.
-- Testdata er oppdiktet, ikke ekte data med byttede navn.
+- Ingen persondata i et repo, heller ikke som eksempel. Testdata er oppdiktet, ikke ekte
+  data med byttede navn.
+- Data kan ligge i git når alt dette gjelder: ingen persondata, lisensen tillater deling,
+  filene er under ca. 50 MB, og rådata ligger urørt i `data/raw/`. Ellers ligger dataene
+  utenfor git, og `README.md` sier hvor og hvordan de hentes.
+- Avledede data lages på nytt fra koden og committes ikke.
+- Historikken følger repoet: blir et privat repo offentlig, blir alt som noen gang er
+  committet, offentlig.
+- Notebooks committes uten output (`nbstripout`); CI i forskningsmalen stopper en med output.
 - Logger hører ikke hjemme i git.
 
 ## Repoer og lisens
 
-- Prosjekter ligger i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter), ett per
-  mappe med egen `README.md` og `ci.sh`. Et prosjekt får eget repo bare når noe er bundet til
-  repoet, for eksempel en app som oppdaterer seg selv fra repoets releaser (ExcelKeyTips).
-- Repoer er offentlige. Da gjelder ruleset og secret scanning også på Free.
-- Lisens: PolyForm Strict 1.0.0 med ClankerFarm som rettighetshaver (`templates/LICENSE.md`).
-  Andre kan laste ned og bruke, ikke endre eller dele videre.
+- Småprosjekter ligger i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter),
+  ett per mappe med egen `README.md` og `ci.sh`. Et prosjekt får eget repo bare når noe er
+  bundet til repoet, for eksempel en app som oppdaterer seg selv fra repoets releaser
+  (ExcelKeyTips).
+- Apper og småprosjekter er offentlige. Da gjelder ruleset og secret scanning også på Free.
+- Forskning ligger i egne private repoer, ett per prosjekt (mal: `templates/forskning/`).
+  Lett arbeidsflyt: push rett til `main` er greit, og det finnes ikke noe ruleset (krever
+  Team-plan). `gitleaks` i CI erstatter secret scanning.
+- `clanker-farm-standard` er privat.
+- Lisens for apper og småprosjekter: PolyForm Strict 1.0.0 med ClankerFarm som
+  rettighetshaver (`templates/app/LICENSE.md`). Andre kan laste ned og bruke, ikke endre
+  eller dele videre. Forskningskode får lisens når den publiseres.
 - Releaser i et repo med flere prosjekter tagges `<prosjekt>-vX.Y.Z`.
 
 ## Innhold i hvert repo ✓
 
-- `README.md`: hva, hvordan bygge, teste og kjøre, hvilken formatter.
+Maler: `templates/app/` for apper og offentlige repoer, `templates/forskning/` for
+forskning.
+
+- `README.md`: hva, hvordan bygge, teste og kjøre, hvilken formatter. I forskning også hvor
+  dataene er.
 - `.gitignore` som dekker `.env`, byggmapper, editorfiler og lokale data.
-- `CLAUDE.md` (mal i `templates/`).
-- `.github/dependabot.yml` og `.github/workflows/ci.yml`.
+- `CLAUDE.md`.
+- `.github/workflows/ci.yml`. Private repoer: med en `gitleaks`-jobb.
+- Apper med releaser: `.github/dependabot.yml`.
 - Offentlige repoer: `LICENSE.md` (PolyForm Strict) og `SECURITY.md`.
 
 ## Repoinnstillinger ✓
@@ -64,17 +83,31 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 | Foreslå oppdatering av PR-gren | på |
 | Wiki, Projects | av hvis de ikke brukes |
 
-## Ruleset for `main` ✓ (bare offentlige repoer på Free)
+## Ruleset for `main` og `beta` ✓ (bare offentlige repoer på Free)
 
 `rulesets/main.json`: PR kreves, 0 godkjenninger, alle samtaler løst, bare squash, ingen
 force push eller sletting, lineær historikk, ingen bypass. Statussjekken `ci` legges til
-når workflowen har kjørt én gang.
+når workflowen har kjørt én gang. Finnes grenen `beta`, får den et eget ruleset med samme
+regler.
+
+## Releaser ✓ (repoer med releaser)
+
+- Releaser lages bare av GitHub Actions, i en jobb med `environment: release`. Environmentet
+  tillater bare grenene `main` og `beta`, så en workflow endret på en annen gren får ikke
+  secrets. Ingen manuell godkjenning.
+- *Immutable releases* er på: en publisert release kan ikke endres.
+- `release.yml` har ingen `workflow_dispatch`, pinner alle actions til full SHA, bruker
+  `persist-credentials: false`, og sender `${{ … }}` til skript bare via `env:`.
+- En app som oppdaterer seg selv, installerer bare filer med gyldig signatur. ExcelKeyTips
+  bruker Ed25519; privat nøkkel er secret i environmentet `release` og reservekopi i
+  passordhåndtereren, offentlig nøkkel er bygd inn i appen. Rutine og rotasjon:
+  ExcelKeyTips' `SECURITY.md`.
 
 ## Sikkerhetsfunksjoner ✓
 
 - Dependabot alerts og security updates: på (alle repoer).
-- Dependabot version updates for avhengigheter og GitHub Actions, ukentlig.
-- Secret scanning og push protection: på (offentlige repoer).
+- Dependabot version updates, ukentlig: bare for apper med brukere (repoer med releaser).
+- Secret scanning og push protection: på (offentlige repoer). Private repoer: `gitleaks` i CI.
 - Private vulnerability reporting: på (offentlige repoer).
 - CodeQL standardoppsett: på offentlige repoer med kode CodeQL støtter.
 
@@ -83,7 +116,9 @@ når workflowen har kjørt én gang.
 - `GITHUB_TOKEN` har kun lesing som standard ✓, og Actions kan ikke godkjenne PR-er ✓.
 - Hver workflow setter `permissions:` eksplisitt, så smalt som mulig.
 - Hver jobb har `timeout-minutes`.
-- Tredjeparts-actions pinnes til full SHA med versjon som kommentar. Dependabot oppdaterer.
+- Tredjeparts-actions pinnes til full SHA med versjon som kommentar. Dependabot oppdaterer
+  der den er slått på. Verktøy som lastes ned i en jobb, pinnes til versjon og sjekkes mot
+  SHA-256.
 - `pull_request`, aldri `pull_request_target`.
 - Hemmeligheter skrives aldri til loggen.
 
@@ -99,9 +134,13 @@ når workflowen har kjørt én gang.
   Stopp når en gjennomgang ikke finner noe, eller etter tre runder.
 - Kommentarer fra en kollega løses av kollegaen, ikke av den som svarer.
 - Merge bare når CI er grønn og siste gjennomgang har lest siste commit.
-- Notater fra arbeidsflyten committes i `notes/<oppgave>/` og er offentlige. De slettes i
-  oppgavens siste PR; git-historikken beholder dem.
+- Notater fra arbeidsflyten committes i `notes/<oppgave>/`, og er offentlige i et offentlig
+  repo. De slettes i oppgavens siste PR; git-historikken beholder dem.
+- Forskningsrepoer: push rett til `main` er greit; PR når dere vil ha en gjennomgang.
 
 ## Regler for Claude
 
-Står i `claude/arbeidsvaner.md`, og hvert repos `CLAUDE.md` henviser dit.
+Står i `claude/arbeidsvaner.md`, og hvert repos `CLAUDE.md` henviser dit. Sperre-hooken i
+`clanker-workflow` stopper Claude før kommandoer som er vanskelige å angre
+(`scripts/test-guard.sh` tester den). Den er et rekkverk, ikke en sikkerhetsgrense: hver
+person slår også på Claude Codes sandbox for Bash.

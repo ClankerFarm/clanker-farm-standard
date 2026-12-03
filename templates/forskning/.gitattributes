@@ -1,0 +1,5 @@
+# nbstripout fjerner output fra notebooks ved commit. Filteret virker først når hver
+# person har kjørt `nbstripout --install` i sin klone (se README). CI stopper uansett
+# notebooks med output.
+*.ipynb filter=nbstripout
+*.ipynb diff=ipynb
