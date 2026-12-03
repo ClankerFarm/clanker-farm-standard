@@ -9,9 +9,11 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: /cw-slice 2. Før slice 4: registrer kontoen `ExcelKeyTips` på GitHub (se
+- Next action: /cw-slice 5. Før slice 4: registrer kontoen `ExcelKeyTips` på GitHub (se
   `spike.md`), lukk ExcelKeyTips PR #14 og slett grenen `spike/ed25519`.
-- Slice 2: Kontoer — 2FA og Claude-appens tilgang
+- Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
+  senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
+  til de tre repoene.
 - Slice 3: Release-kanalen — beta-ruleset, environment, herdet `release.yml`
 - Slice 4: Signerte oppdateringer i ExcelKeyTips
 - Slice 5: Sperre-hook for Claude i `clanker-workflow`
@@ -44,6 +46,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 - 2026-12-03 — Oppdateringskanalen i ExcelKeyTips er det viktigste å sikre.
 - 2026-12-03 — Begge slår på 2FA (passkey) på egen konto først; deretter kreves 2FA i
   organisasjonen. (Begge mangler 2FA i dag; kravet før det ville kastet begge ut.)
+- 2026-12-03 — 2FA-delen av slice 2 utsettes; de andre slicene går videre i mellomtiden.
+  2FA-kravet i org slås ikke på før `filter=2fa_disabled` er tom, så jacber01 ikke låses
+  ute. Kontoen `olsendaniel` har allerede 2FA.
 - 2026-12-03 — Releaser lages bare av Actions, i en jobb med environment `release` som bare
   tillater grenene `main` og `beta`. Ingen manuell godkjenning i environmentet.
 - 2026-12-03 — 0 godkjenninger kreves på PR-er, i alle repoer.
