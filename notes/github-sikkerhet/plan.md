@@ -9,11 +9,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Sjekk at `ci` er grønn på `sikkerhet/github-oppsett` (shellcheck, A5 gitleaks).
-  Daniel avgjør om `scripts/apply-repo.sh ClankerFarm/clanker-farm-standard --yes` skal kjøres
-  (merge-innstillinger og Dependabot er ikke satt der). Så resten av slice 2 (2FA for jacber01,
-  2FA-krav i org, Claude-appen til tre repoer), deretter /cw-trial. Kontoen `ExcelKeyTips` er
-  fortsatt ikke registrert (404); se `spike.md`.
+- Next action: Daniel avgjør om `scripts/apply-repo.sh ClankerFarm/clanker-farm-standard --yes`
+  skal kjøres (merge-innstillinger og Dependabot er ikke satt der). Så resten av slice 2 (2FA for
+  jacber01, 2FA-krav i org, Claude-appen til tre repoer), deretter /cw-trial. Draft-PR #5 kjører
+  CI. Kontoen `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
   til de tre repoene.
@@ -83,6 +82,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   `gitleaks` som pinnet binær fordi `gitleaks-action` krever lisens for organisasjoner; dette
   repoets `ci.yml` endret (gitleaks-jobb, nye tester); `dependabot.yml` kreves bare for apper med
   releaser.
+- 2026-12-03 — Slice 6 i CI (draft-PR #5, f8e3fcb): shellcheck, JSON, hook-test, A1–A6 grønne.
+  A5: gitleaks stoppet en oppdiktet nøkkel i en tidligere commit. Første kjøring fant den
+  oppdiktede nøkkelen i `scripts/test-templates.sh` selv (50afb16); testen setter den nå sammen
+  ved kjøring, og `.gitleaksignore` navngir den ene forekomsten.
 
 ## Decided
 
