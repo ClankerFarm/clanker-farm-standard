@@ -9,10 +9,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Daniel avgjør om `scripts/apply-repo.sh ClankerFarm/clanker-farm-standard --yes`
-  skal kjøres (merge-innstillinger og Dependabot er ikke satt der). Så resten av slice 2 (2FA for
-  jacber01, 2FA-krav i org, Claude-appen til tre repoer), deretter /cw-trial. Draft-PR #5 kjører
-  CI. Kontoen `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
+- Next action: En eier (Daniel) krever 2FA i organisasjonen (Settings ▸ Authentication security)
+  og setter Claude-appen til «Only select repositories» med de tre repoene. Claude leser tilbake
+  (kriterium 1 og 2) og kjører `audit-repo.sh` på alle tre. Så /cw-trial. Kontoen `ExcelKeyTips`
+  er fortsatt ikke registrert (404); se `spike.md`.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
   til de tre repoene.
@@ -86,6 +86,11 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   A5: gitleaks stoppet en oppdiktet nøkkel i en tidligere commit. Første kjøring fant den
   oppdiktede nøkkelen i `scripts/test-templates.sh` selv (50afb16); testen setter den nå sammen
   ved kjøring, og `.gitleaksignore` navngir den ene forekomsten.
+- 2026-12-03 — Slice 2, delvis: `filter=2fa_disabled` er tom (jacber01 har slått på 2FA;
+  medlemmer jacber01, olsendaniel). 2FA kreves ennå ikke i org; Claude-appen er fortsatt `all`.
+  `apply-repo.sh --yes` kjørt på clanker-farm-standard etter Daniels ja: merge-innstillinger og
+  Dependabot nå OK. Audit: ExcelKeyTips og prosjekter 1 avvik (2FA i org); clanker-farm-standard
+  2 (2FA i org, og gitleaks-jobben som først er på `main` etter merge av PR #5).
 
 ## Decided
 
