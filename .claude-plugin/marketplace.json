@@ -1,0 +1,11 @@
+{
+  "name": "clanker-farm",
+  "owner": {"name": "ClankerFarm"},
+  "plugins": [
+    {
+      "name": "clanker-workflow",
+      "source": "./plugins/clanker-workflow",
+      "description": "Arbeidsflyten grill, plan, slice, trial, review, handoff og resume."
+    }
+  ]
+}

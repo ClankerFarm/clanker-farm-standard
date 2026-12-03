@@ -1,0 +1,57 @@
+# clanker-farm-standard
+
+Felles standard for repoer i ClankerFarm: GitHub-innstillinger, maler, skript som sjekker
+og retter innstillinger, og arbeidsflyten for Claude Code som plugin.
+
+Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
+[docs/github-standard.md](docs/github-standard.md).
+
+## Innhold
+
+| Sti | Hva |
+|---|---|
+| `docs/github-standard.md` | Reglene: innstillinger, sikkerhet, Actions, arbeidsflyt. |
+| `templates/` | Filer å kopiere inn i et nytt repo: `CLAUDE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
+| `rulesets/main.json` | Ruleset for standardgrenen. |
+| `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. |
+| `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
+| `claude/arbeidsvaner.md` | Felles arbeidsvaner for Claude, lest via `CLAUDE.md`. |
+| `plugins/clanker-workflow/` | Skills: `/grill`, `/plan`, `/slice`, `/trial`, `/review`, `/handoff`, `/resume`. |
+
+## Sjekke og rette et repo
+
+Krever `gh` innlogget med adminrett på repoet, og `jq`.
+
+```bash
+scripts/audit-repo.sh ClankerFarm/REPO
+```
+
+```bash
+scripts/apply-repo.sh ClankerFarm/REPO          # viser hva som endres
+scripts/apply-repo.sh ClankerFarm/REPO --yes    # gjør det, og kjører audit etterpå
+```
+
+## Nytt repo
+
+1. Kopier innholdet i `templates/` til roten av repoet. Tilpass `ci.yml` og
+   `dependabot.yml` til språket.
+2. Push, og la `ci` kjøre én gang.
+3. Kjør `apply-repo.sh` (den tar med statussjekken `ci` i rulesetet når den har kjørt).
+
+## Installere arbeidsflyten i Claude Code
+
+```bash
+claude plugin marketplace add ClankerFarm/clanker-farm-standard
+```
+
+```bash
+claude plugin install clanker-workflow@clanker-farm
+```
+
+Skills kalles da som `/clanker-workflow:grill <oppgave>` osv.
+
+Flyt: `/grill <oppgave>` → `/plan` → `/slice 1..n` → `/trial` → `/review pr` → `/handoff`.
+Ny økt: `/resume`. Små endringer: `/grill` → `/slice` → `/review small pr`.
+
+Metoden bygger på Matt Pococks offentlige skills (`grill-me`, `to-spec`, `tdd`,
+`code-review`, `handoff`).

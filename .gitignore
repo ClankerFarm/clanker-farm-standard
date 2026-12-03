@@ -1,0 +1,27 @@
+# Hemmeligheter
+.env
+.env.*
+!.env.example
+
+# Bygg og avhengigheter
+build/
+dist/
+*.egg-info/
+__pycache__/
+.venv/
+node_modules/
+target/
+
+# Editor og OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Lokale data og logger
+data/
+*.log
+logs/
+
+# Claude Code, lokale innstillinger
+.claude/settings.local.json
