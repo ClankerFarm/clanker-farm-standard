@@ -20,7 +20,9 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
   låses ute.
 - Tokens er *fine-grained*, gjelder bare repoene de trengs for, og har utløpsdato.
 - `gh` lagrer innloggingen i operativsystemets nøkkelring.
-- Claude GitHub-appen har tilgang til utvalgte repoer («Only select repositories»), ikke alle.
+- Claude GitHub-appen har tilgang til alle repoene i organisasjonen. Det som stopper Claude
+  fra å gjøre skade, er rulesets, environment `release`, sperre-hooken og at secrets og
+  organisasjonsinnstillinger bare endres av en eier.
 
 ## Hemmeligheter
 

@@ -9,13 +9,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: En eier (Daniel) krever 2FA i organisasjonen (Settings ▸ Authentication security)
-  og setter Claude-appen til «Only select repositories» med de tre repoene. Claude leser tilbake
-  (kriterium 1 og 2) og kjører `audit-repo.sh` på alle tre. Så /cw-trial. Kontoen `ExcelKeyTips`
-  er fortsatt ikke registrert (404); se `spike.md`.
-- Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
-  senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
-  til de tre repoene.
+- Next action: Merge av PR #5 (etter /cw-trial og /cw-review pr) gir 0 avvik også på
+  clanker-farm-standard (gitleaks-jobben leses fra `main`). Neste kommando: /cw-trial. Kontoen
+  `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
 - Slice 5: Sperre-hook for Claude i `clanker-workflow`
 - /cw-trial
 - /cw-review pr
@@ -91,6 +87,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   `apply-repo.sh --yes` kjørt på clanker-farm-standard etter Daniels ja: merge-innstillinger og
   Dependabot nå OK. Audit: ExcelKeyTips og prosjekter 1 avvik (2FA i org); clanker-farm-standard
   2 (2FA i org, og gitleaks-jobben som først er på `main` etter merge av PR #5).
+- 2026-12-03 — Slice 2 ferdig. Kriterium 1: `two_factor_requirement_enabled` er `true`, og
+  `filter=2fa_disabled` er tom (Daniel slo på kravet). Kriterium 2 utgår: Claude-appen beholder
+  `all` (Daniels beslutning). Audit: ExcelKeyTips 0 avvik, prosjekter 0, clanker-farm-standard 1
+  (gitleaks-jobben, på `main` først etter merge av PR #5).
 
 ## Decided
 
@@ -116,7 +116,8 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 - 2026-12-03 — Claude-sperrer som `PreToolUse`-hook i `clanker-workflow`-pluginen. Hver person
   slår på Claude Codes sandbox for Bash i egen `~/.claude/settings.json`. Hooken er et
   rekkverk, ikke en sikkerhetsgrense.
-- 2026-12-03 — Claude GitHub-appen settes til «Only select repositories».
+- 2026-12-03 — ~~Claude GitHub-appen settes til «Only select repositories».~~ Endret samme
+  kveld av Daniel: appen beholder tilgang til alle repoer.
 - 2026-12-03 — Ingen remote desktop nå; skyøkter og Remote Control brukes.
 - 2026-12-03 — `clanker-farm-standard` forblir privat; denne planen ligger i `notes/` her.
 - 2026-12-03 — Forskning i egne private repoer, ett per prosjekt, med lett arbeidsflyt (push
@@ -134,8 +135,8 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 1. `gh api 'orgs/ClankerFarm/members?filter=2fa_disabled'` returnerer en tom liste, og
    `two_factor_requirement_enabled` er `true`. (Script.)
-2. Claude GitHub-appen har `repository_selection: selected` med nøyaktig de tre repoene.
-   (Script.)
+2. ~~Claude GitHub-appen har `repository_selection: selected` med nøyaktig de tre repoene.~~
+   Utgår etter beslutningen om at appen beholder tilgang til alle repoer.
 3. I ExcelKeyTips: ruleset for `main` og `beta` er aktivt; environment `release` finnes og
    tillater bare `main` og `beta`; «immutable releases» er på. (Script: `audit-repo.sh`.)
 4. `release.yml` har ingen `workflow_dispatch`, pinner alle actions til full SHA, bruker

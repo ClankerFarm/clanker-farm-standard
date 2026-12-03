@@ -64,7 +64,9 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
   oppdateringer er signert.
 - **2FA** (passkey) for begge, og kravet slås på i organisasjonen når ingen mangler det.
   `audit-repo.sh` viser avvik til da.
-- **Claude GitHub-appen** får tilgang bare til utvalgte repoer.
+- **Claude GitHub-appen** beholder tilgang til alle repoer (endret samme kveld; først var
+  planen utvalgte repoer). Begrensningen ville bare vært bryet verdt med repoer Claude ikke
+  skal se, og det har dere ikke.
 - **Releaser** lages bare av Actions, i environment `release` som bare `main` og `beta` kan
   bruke. `beta` får samme ruleset som `main`. Immutable releases på. Ingen manuell trigger.
 - **Signerte oppdateringer** i ExcelKeyTips med Ed25519; appen nekter usignerte.
