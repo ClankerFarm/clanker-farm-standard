@@ -99,6 +99,8 @@ når workflowen har kjørt én gang.
   Stopp når en gjennomgang ikke finner noe, eller etter tre runder.
 - Kommentarer fra en kollega løses av kollegaen, ikke av den som svarer.
 - Merge bare når CI er grønn og siste gjennomgang har lest siste commit.
+- Notater fra arbeidsflyten committes i `notes/<oppgave>/` og er offentlige. De slettes i
+  oppgavens siste PR; git-historikken beholder dem.
 
 ## Regler for Claude
 

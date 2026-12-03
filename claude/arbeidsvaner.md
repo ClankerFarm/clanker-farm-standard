@@ -32,6 +32,14 @@
 - Når en plan er godkjent: rydd bort merge-de grener, oppdater `main`, start ny økt, og lag
   implementasjonsgrenen fra `main` som inneholder planen.
 
+## Notater i `notes/`
+
+- Arbeidsflyten committer plan, trial og læring i `notes/<oppgave>/` i roten av repoet.
+- Repoene er offentlige, så notatene er det også: ingen hemmeligheter, persondata, ekte navn
+  eller noe dere ikke vil publisere.
+- Når oppgavens siste PR skal merges, slettes `notes/<oppgave>/` i en egen commit i den PR-en.
+  Git-historikken beholder notatene.
+
 ## Tester
 
 - Hver `/slice` tester sine egne tilfeller. `/trial` er siste test, hele løsningen ende til

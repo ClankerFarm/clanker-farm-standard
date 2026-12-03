@@ -57,5 +57,10 @@ Only after steps 1 and 2 are clean, and the developer has done the manual check:
   the pull request. Do not push after the last round unless they say so.
 - Merge only when the developer asks, CI is green, and the last review read the last
   commit.
+- **The task's last pull request** (nothing left under *What remains* but this merge): when
+  the developer asks to merge, first commit `git rm -r notes/<task>/` with the message
+  "Remove notes for <task>: task done" and push. Git history keeps the notes. The commit
+  touches no code or tests, so the last review and the trial still hold; wait for CI, then
+  merge.
 
 End with a short table (check, result, fixed, left) and the next command.
