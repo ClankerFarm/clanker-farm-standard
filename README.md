@@ -16,7 +16,7 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
 | `claude/arbeidsvaner.md` | Felles arbeidsvaner for Claude, lest via `CLAUDE.md`. |
-| `plugins/clanker-workflow/` | Skills: `/grill`, `/plan`, `/slice`, `/trial`, `/review`, `/handoff`, `/resume`. |
+| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. |
 
 ## Sjekke og rette et repo
 
@@ -50,10 +50,10 @@ claude plugin marketplace add ClankerFarm/clanker-farm-standard
 claude plugin install clanker-workflow@clanker-farm
 ```
 
-Skills kalles da som `/clanker-workflow:grill <oppgave>` osv.
+Skills kalles da som `/cw-grill <oppgave>` osv. (full form: `/clanker-workflow:cw-grill`). Prefikset `cw-` gjør at navnene ikke kolliderer med innebygde kommandoer som `/plan`, `/review` og `/resume`.
 
-Flyt: `/grill <oppgave>` → `/plan` → `/slice 1..n` → `/trial` → `/review pr` → `/handoff`.
-Ny økt: `/resume`. Små endringer: `/grill` → `/slice` → `/review small pr`.
+Flyt: `/cw-grill <oppgave>` → `/cw-plan` → `/cw-slice 1..n` → `/cw-trial` → `/cw-review pr` → `/cw-handoff`.
+Ny økt: `/cw-resume`. Små endringer: `/cw-grill` → `/cw-slice` → `/cw-review small pr`.
 
 Metoden bygger på Matt Pococks offentlige skills (`grill-me`, `to-spec`, `tdd`,
 `code-review`, `handoff`).

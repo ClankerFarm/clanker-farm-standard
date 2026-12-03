@@ -1,11 +1,11 @@
 ---
-name: review
+name: cw-review
 description: Check a change before and in its pull request - deterministic checks, a fresh-context review on four axes, then, with "pr", the pull request and its review rounds. Never merges unless asked.
 disable-model-invocation: true
 argument-hint: "[small] [pr]"
 ---
 
-# /review
+# /cw-review
 
 Input: $ARGUMENTS. Base: `origin/main`. `small` skips step 2 and combines with `pr`.
 
@@ -36,7 +36,7 @@ reports with file:line and severity on four axes:
 3. **Safety:** secrets, data, permissions, new surfaces, input handling.
 4. **Runtime evidence:** a trial that holds for HEAD (its commit is HEAD, or the diff
    since touches no code or tests). A missing trial is a blocker: the next command is
-   `/trial`.
+   `/cw-trial`.
 
 No taste and no performance nits. A finding is a sample of a class: fix every instance.
 A finding you do not take becomes a line in the pull request description, with a reason.
