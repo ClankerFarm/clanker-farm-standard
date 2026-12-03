@@ -30,7 +30,7 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 - **Runde-taket.** `/review` sa «les, ikke svar» etter runde 3, minnefilen sa «svar og
   lukk uten push». Samkjørt: svar i tråden, ikke push.
 - **«Jeg jobber alene»** er strøket. Godkjenningskravet står likevel på 0 inntil dere
-  bestemmer annet (se «Åpne spørsmål»).
+  bestemmer annet (se «Bestemt»).
 - **Lese og skrive i ett.** Forslaget hadde `gh api`-kommandoer til å lime inn. De er nå
   to skript: `audit-repo.sh` (bare lesing) og `apply-repo.sh` (viser plan, krever `--yes`,
   leser tilbake etterpå).
@@ -58,7 +58,7 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 
 ## Åpne spørsmål
 
-2. **Krev 2FA for medlemmer i organisasjonen?** Anbefaling: ja. Det er av i dag. Det er en
+1. **Krev 2FA for medlemmer i organisasjonen?** Anbefaling: ja. Det er av i dag. Det er en
    organisasjonsinnstilling og gjøres av en eier i GitHub-innstillingene.
-4. **`notes/<task>/` i hvert repo.** Arbeidsflyten committer plan- og trial-notater. Greit
+2. **`notes/<task>/` i hvert repo.** Arbeidsflyten committer plan- og trial-notater. Greit
    for små prosjekter; sier dere nei, må skillene peke et annet sted.
