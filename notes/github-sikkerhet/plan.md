@@ -9,14 +9,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Daniel eller jacber01 installerer `v1.0.13-beta.1` over dagens versjon (menyen ▸
-  Receive Beta Updates ▸ Check for Updates) og ser at appen starter som 1.0.13-beta.1 (S9).
-  R3 (signert stabil release) sjekkes ved neste merge fra `beta` til `main`. Så /cw-slice 6.
-  Kontoen `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
+- Next action: /cw-slice 6. Kontoen `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
   til de tre repoene.
-- Slice 4: Signerte oppdateringer i ExcelKeyTips
 - Slice 5: Sperre-hook for Claude i `clanker-workflow`
 - Slice 6: Standarden oppdatert — dokumenter, maler, audit/apply
 - /cw-trial
@@ -69,6 +65,11 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   PR #14 lukket og `spike/ed25519` slettet. Funn: denne økten kjørte clanker-workflow 0.3.1 uten
   sperre-hooken (0.4.0 finnes bare på denne grenen), så `gh api -X DELETE` på spike-grenen gikk
   gjennom; guard.sh stopper den når den kjøres direkte.
+- 2026-12-03 — Slice 4 ferdig. S9: Daniel og jacber01 installerte `v1.0.13-beta.1` over forrige
+  versjon. R3: PR #17 (`beta` → `main`, squash, b42fa94) med grønn `ci`; `v1.0.13` publisert som
+  latest, immutable, med `.dmg`, `.zip`, `.sha256`, `.sig`; signaturen «gyldig» mot appens nøkkel,
+  SHA-256 stemmer, Sign-steget logget bare «signert» og SHA-256. Merk: repoet tillater bare squash,
+  så `main` og `beta` har samme innhold men ulik historikk etter hver beta → main.
 
 ## Decided
 
