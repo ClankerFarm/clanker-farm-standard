@@ -9,8 +9,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: /cw-slice 3. Før slice 4: registrer kontoen `ExcelKeyTips` på GitHub (se
-  `spike.md`), lukk ExcelKeyTips PR #14 og slett grenen `spike/ed25519`.
+- Next action: Daniel merger ExcelKeyTips PR #15 (grønn `ci`), lager `beta` fra `main` og prøver
+  R1, R2, R3 og R5 (se slice 3 under «Done»); deretter lukkes Dependabot-PR #5. Før slice 4:
+  registrer kontoen `ExcelKeyTips` på GitHub (se `spike.md`), lukk ExcelKeyTips PR #14 og slett
+  grenen `spike/ed25519`. Så /cw-slice 4.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
   til de tre repoene.
@@ -40,6 +42,12 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   tillates» (46 tilfeller i `scripts/test-guard.sh`, også med bash 3.2). 250 linjer mot
   anslått 180; godtatt. Ekte økt (`claude --plugin-dir`): `gh release delete` ble stoppet
   med den norske meldingen.
+- 2026-12-03 — Slice 3, delvis: `release.yml` herdet i ExcelKeyTips PR #15 (gren
+  `sikkerhet/release-kanal`, commit ca40c64). Daniel satte ruleset `beta`, environment `release`
+  (bare `main`, `beta`) og immutable releases. Kriterium 3 og 4 sjekket: 12 av 12 OK. R4 prøvd:
+  release-jobben fra PR-grenen ble avvist av environmentet før første steg, også når en admin
+  pushet; ingen release laget; testcommitene er fjernet igjen. Gjenstår, med ekte releaser: R1
+  (`beta` finnes ikke ennå), R2, R3, R5.
 
 ## Decided
 
