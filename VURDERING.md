@@ -14,7 +14,7 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 | Ruleset for `main` | `rulesets/main.json` | Se «Endret». |
 | `ci.yml` og `dependabot.yml` | `templates/.github/` | SHA-ene er slått opp og satt inn (checkout v7.0.1, setup-python v7.1.0). |
 | Hemmeligheter, data, Claude-regler | `docs/github-standard.md`, `templates/CLAUDE.md` | Uendret i innhold. |
-| Arbeidsflyten `/grill` → `/plan` → `/slice` → `/trial` → `/review` → `/handoff`, `/resume` | `plugins/clanker-workflow/` | Pakket som Claude Code-plugin, så alle installerer samme versjon. |
+| Arbeidsflyten `/cw-grill` → `/cw-plan` → `/cw-slice` → `/cw-trial` → `/cw-review` → `/cw-handoff`, `/cw-resume` | `plugins/clanker-workflow/` | Pakket som Claude Code-plugin, så alle installerer samme versjon. |
 | Minnefilene om review-runder, én gren, slice/trial, prosa i tester | `claude/arbeidsvaner.md` | Slått sammen til én fil som repoenes `CLAUDE.md` peker til. |
 
 ## Endret
@@ -25,9 +25,9 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
   slår dem på der, og hopper over private med en melding.
 - **Statussjekken `ci`** legges bare inn i rulesetet når workflowen `ci` har kjørt minst
   én gang i repoet; ellers ville alle PR-er blokkeres (som forslaget selv advarer om).
-- **Review-tråder.** `/review` løste alle tråder automatisk. Med to personer kan en tråd
+- **Review-tråder.** `/cw-review` løste alle tråder automatisk. Med to personer kan en tråd
   være fra en kollega, så skillen løser nå bare tråder fra den automatiske reviewen.
-- **Runde-taket.** `/review` sa «les, ikke svar» etter runde 3, minnefilen sa «svar og
+- **Runde-taket.** `/cw-review` sa «les, ikke svar» etter runde 3, minnefilen sa «svar og
   lukk uten push». Samkjørt: svar i tråden, ikke push.
 - **«Jeg jobber alene»** er strøket. Godkjenningskravet står likevel på 0 inntil dere
   bestemmer annet (se «Bestemt»).
@@ -42,8 +42,8 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
   vilje. I en organisasjon skal Claude heller spørre.
 - **«Privat konto atskilt fra jobbkonto»** og andre punkter om personlig konto. Hører
   hjemme i hver persons eget oppsett, ikke i organisasjonens standard.
-- **`one-review-per-push` som eget minne.** Innholdet står allerede i `/review`.
-- **`plan-to-implementation` som eget minne.** Står i `/plan` og `/handoff`; de to
+- **`one-review-per-push` som eget minne.** Innholdet står allerede i `/cw-review`.
+- **`plan-to-implementation` som eget minne.** Står i `/cw-plan` og `/cw-handoff`; de to
   nyttige linjene (rydd opp, start fra fersk `main`) er tatt inn i `claude/arbeidsvaner.md`.
 
 ## Bestemt 2026-12-03

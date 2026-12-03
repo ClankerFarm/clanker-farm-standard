@@ -1,11 +1,11 @@
 ---
-name: trial
+name: cw-trial
 description: Run every test case end to end on HEAD, compare with the baseline, write the trial note and prepare the developer's manual check.
 disable-model-invocation: true
 argument-hint: "[runs per case]"
 ---
 
-# /trial
+# /cw-trial
 
 A trial shows what the whole thing does, on one commit. It runs after the last slice and
 is the last test: every case in the plan, plus the existing tests as regression, against
@@ -25,4 +25,4 @@ the baseline. A slice tries only its own cases, so a regression shows here first
 6. **Prepare the manual check.** List in at most ten lines: the flagged results, one or
    two cases to try by hand, and the output files to open.
 
-End with: "The manual check is yours. Then `/review pr`, or `/slice bug: ...`."
+End with: "The manual check is yours. Then `/cw-review pr`, or `/cw-slice bug: ...`."

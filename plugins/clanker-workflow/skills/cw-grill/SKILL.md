@@ -1,11 +1,11 @@
 ---
-name: grill
+name: cw-grill
 description: Start a task by grilling the developer in rounds over a design tree until every decision is settled, after a minimal read and a reuse search; writes the decisions to notes/<task>/plan.md. No code.
 disable-model-invocation: true
 argument-hint: "<task description>"
 ---
 
-# /grill
+# /cw-grill
 
 Task: $ARGUMENTS
 
@@ -58,11 +58,11 @@ it.
 After the confirmation, and not before:
 
 - **Normal and High risk:** write `notes/<task>/plan.md` with a header (*Branch*, *Goal*,
-  *What remains, in order* with `Next action: /plan` as its first line, *Out of scope*,
+  *What remains, in order* with `Next action: /cw-plan` as its first line, *Out of scope*,
   *Done* empty) and under *Decided*: the track and its trigger first, then one line per
-  decision with the date. Do not commit; `/plan` commits.
+  decision with the date. Do not commit; `/cw-plan` commits.
 - **Small:** a draft pull request description in the chat, with the decisions and the
-  branch name, and `Next action: /slice`. The Small track runs in one session from
-  `/grill` to `/review small pr`.
+  branch name, and `Next action: /cw-slice`. The Small track runs in one session from
+  `/cw-grill` to `/cw-review small pr`.
 
 End with one line: the next command to type.

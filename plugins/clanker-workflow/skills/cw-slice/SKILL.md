@@ -1,11 +1,11 @@
 ---
-name: slice
+name: cw-slice
 description: Build one approved slice test-first, run it and check the behaviour for real, fix within the run limits, commit and push. Also runs a spike or fixes a bug at its root.
 disable-model-invocation: true
 argument-hint: "<slice number> | spike: <assumption> | bug: <description>"
 ---
 
-# /slice
+# /cw-slice
 
 Input: $ARGUMENTS
 
@@ -54,7 +54,7 @@ ask the developer.
 
 No plan file. Run steps 1 and 2 for the files the change touches, then commit and push.
 If it turns out to touch behaviour, stop: the track is Normal. End with
-`/review small pr`.
+`/cw-review small pr`.
 
 ## Spike (`spike: ...`)
 
@@ -71,5 +71,5 @@ grep for the same class elsewhere.
 ## End
 
 Report in at most six lines: done, the pushed commit, cases passed, deviations from the
-plan. End with the next command: `/slice <n>` for the next unblocked slice, or `/trial`
+plan. End with the next command: `/cw-slice <n>` for the next unblocked slice, or `/cw-trial`
 when every slice is done.

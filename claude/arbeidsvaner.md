@@ -42,7 +42,7 @@
 
 ## Tester
 
-- Hver `/slice` tester sine egne tilfeller. `/trial` er siste test, hele løsningen ende til
+- Hver `/cw-slice` tester sine egne tilfeller. `/cw-trial` er siste test, hele løsningen ende til
   ende, med eksisterende tester som regresjon. Regresjon er ikke en egen slice.
 - Må en test lese fritekst (LLM-svar, håndskrevne loggmeldinger): match bare fast ordlyd
   koden selv lager, merk stedet i koden som prosa-lesing, og flagg resten for en person.
