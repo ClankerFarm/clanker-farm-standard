@@ -1,6 +1,6 @@
 ---
 name: cw-resume
-description: Resume a task in a fresh session - read Next action in notes/<task>/plan.md and say which skill to run next, in at most five lines.
+description: Resume a task in a fresh session - read Next action in notes/TASK/plan.md and say which skill to run next, in at most five lines.
 disable-model-invocation: true
 argument-hint: "[task name, optional]"
 ---

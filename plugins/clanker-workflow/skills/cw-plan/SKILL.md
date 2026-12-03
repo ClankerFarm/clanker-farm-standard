@@ -1,6 +1,6 @@
 ---
 name: cw-plan
-description: Turn grilled decisions into acceptance criteria, test cases agreed before code, tracer-bullet slices marked AFK or HITL, and run limits, in notes/<task>/plan.md. No code.
+description: Turn grilled decisions into acceptance criteria, test cases agreed before code, tracer-bullet slices marked AFK or HITL, and run limits, in notes/TASK/plan.md. No code.
 disable-model-invocation: true
 argument-hint: ""
 ---

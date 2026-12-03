@@ -2,7 +2,7 @@
 name: cw-slice
 description: Build one approved slice test-first, run it and check the behaviour for real, fix within the run limits, commit and push. Also runs a spike or fixes a bug at its root.
 disable-model-invocation: true
-argument-hint: "<slice number> | spike: <assumption> | bug: <description>"
+argument-hint: "SLICE NUMBER | spike: ASSUMPTION | bug: DESCRIPTION"
 ---
 
 # /cw-slice

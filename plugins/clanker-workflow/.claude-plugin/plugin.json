@@ -1,5 +1,5 @@
 {
   "name": "clanker-workflow",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "ClankerFarm-arbeidsflyt for Claude Code: /cw-grill, /cw-plan, /cw-slice, /cw-trial, /cw-review, /cw-handoff, /cw-resume."
 }
