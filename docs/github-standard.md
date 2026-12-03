@@ -35,13 +35,23 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 - Testdata er oppdiktet, ikke ekte data med byttede navn.
 - Logger hører ikke hjemme i git.
 
+## Repoer og lisens
+
+- Prosjekter ligger i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter), ett per
+  mappe med egen `README.md` og `ci.sh`. Et prosjekt får eget repo bare når noe er bundet til
+  repoet, for eksempel en app som oppdaterer seg selv fra repoets releaser (ExcelKeyTips).
+- Repoer er offentlige. Da gjelder ruleset og secret scanning også på Free.
+- Lisens: PolyForm Strict 1.0.0 med ClankerFarm som rettighetshaver (`templates/LICENSE.md`).
+  Andre kan laste ned og bruke, ikke endre eller dele videre.
+- Releaser i et repo med flere prosjekter tagges `<prosjekt>-vX.Y.Z`.
+
 ## Innhold i hvert repo ✓
 
 - `README.md`: hva, hvordan bygge, teste og kjøre, hvilken formatter.
 - `.gitignore` som dekker `.env`, byggmapper, editorfiler og lokale data.
 - `CLAUDE.md` (mal i `templates/`).
 - `.github/dependabot.yml` og `.github/workflows/ci.yml`.
-- Offentlige repoer: `LICENSE` og `SECURITY.md`.
+- Offentlige repoer: `LICENSE.md` (PolyForm Strict) og `SECURITY.md`.
 
 ## Repoinnstillinger ✓
 

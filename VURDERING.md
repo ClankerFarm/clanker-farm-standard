@@ -46,15 +46,19 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 - **`plan-to-implementation` som eget minne.** Står i `/plan` og `/handoff`; de to
   nyttige linjene (rydd opp, start fra fersk `main`) er tatt inn i `claude/arbeidsvaner.md`.
 
+## Bestemt 2026-12-03
+
+- **Godkjenning på `main`:** 0 godkjenninger; grønn `ci` og alle samtaler løst kreves.
+- **Synlighet:** repoer er offentlige.
+- **Struktur:** nye prosjekter i `ClankerFarm/prosjekter`, ett per mappe. ExcelKeyTips forblir eget
+  repo fordi appen oppdaterer seg fra releasene der.
+- **Lisens:** PolyForm Strict 1.0.0, rettighetshaver ClankerFarm.
+- **Releaser** i `prosjekter` tagges `<prosjekt>-vX.Y.Z`, og lages først når et prosjekt trenger det.
+- **`clanker-farm-standard`** forblir eget privat repo.
+
 ## Åpne spørsmål
 
-1. **Godkjenning fra kollega på `main`?** Anbefaling: 0 nå (2 personer, en blokkerer den
-   andre ved fravær), med automatisk review som obligatorisk steg. Endres i
-   `rulesets/main.json`.
 2. **Krev 2FA for medlemmer i organisasjonen?** Anbefaling: ja. Det er av i dag. Det er en
    organisasjonsinnstilling og gjøres av en eier i GitHub-innstillingene.
-3. **Medlemmer kan opprette offentlige repoer** (på i dag). Anbefaling: la stå, siden
-   offentlige repoer får ruleset og secret scanning gratis, men ha en regel om at data og
-   hemmeligheter aldri ligger i repo.
 4. **`notes/<task>/` i hvert repo.** Arbeidsflyten committer plan- og trial-notater. Greit
    for små prosjekter; sier dere nei, må skillene peke et annet sted.

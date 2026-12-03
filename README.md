@@ -11,7 +11,7 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | Sti | Hva |
 |---|---|
 | `docs/github-standard.md` | Reglene: innstillinger, sikkerhet, Actions, arbeidsflyt. |
-| `templates/` | Filer å kopiere inn i et nytt repo: `CLAUDE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
+| `templates/` | Filer å kopiere inn i et nytt repo: `CLAUDE.md`, `LICENSE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
 | `rulesets/main.json` | Ruleset for standardgrenen. |
 | `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
@@ -32,6 +32,8 @@ scripts/apply-repo.sh ClankerFarm/REPO --yes    # gjør det, og kjører audit et
 ```
 
 ## Nytt repo
+
+Nye prosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter) (se README der). Eget repo bare når noe er bundet til repoet, som releaser en app oppdaterer seg fra.
 
 1. Kopier innholdet i `templates/` til roten av repoet. Tilpass `ci.yml` og
    `dependabot.yml` til språket.
