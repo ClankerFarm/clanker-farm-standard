@@ -1,6 +1,6 @@
 ---
 name: cw-handoff
-description: End a session - write Next action, Done, decisions and open questions to notes/<task>/plan.md and three lines of learning to notes/<task>/learning.md; commits and pushes.
+description: End a session - write Next action, Done, decisions and open questions to notes/TASK/plan.md and three lines of learning to notes/TASK/learning.md; commits and pushes.
 disable-model-invocation: true
 argument-hint: ""
 ---

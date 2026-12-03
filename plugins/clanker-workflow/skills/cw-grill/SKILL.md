@@ -1,8 +1,8 @@
 ---
 name: cw-grill
-description: Start a task by grilling the developer in rounds over a design tree until every decision is settled, after a minimal read and a reuse search; writes the decisions to notes/<task>/plan.md. No code.
+description: Start a task by grilling the developer in rounds over a design tree until every decision is settled, after a minimal read and a reuse search; writes the decisions to notes/TASK/plan.md. No code.
 disable-model-invocation: true
-argument-hint: "<task description>"
+argument-hint: "TASK DESCRIPTION"
 ---
 
 # /cw-grill
