@@ -10,8 +10,7 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 ## What remains, in order
 
 - Next action: Merge av PR #5 (etter /cw-trial og /cw-review pr) gir 0 avvik også på
-  clanker-farm-standard (gitleaks-jobben leses fra `main`). Neste kommando: /cw-trial. Kontoen
-  `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
+  clanker-farm-standard (gitleaks-jobben leses fra `main`). Neste kommando: /cw-trial.
 - Slice 5: Sperre-hook for Claude i `clanker-workflow`
 - /cw-trial
 - /cw-review pr
@@ -130,6 +129,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   Husk: historikken blir offentlig hvis repoet blir det.
 - 2026-12-03 — Lisens: apper PolyForm Strict; forskningskode får lisens når den publiseres.
 - 2026-12-03 — Ferdig når `scripts/audit-repo.sh` viser 0 avvik på alle tre repoene.
+- 2026-12-03 — Kontoen `ExcelKeyTips` registreres ikke. Bare Daniel og jacber01 har appen, og
+  begge har 1.0.13, som henter fra `ClankerFarm/ExcelKeyTips` og krever signatur. Ingen bruker
+  1.0.12 eller eldre, som var de eneste som gikk via den gamle adressen (se `spike.md`).
 
 ## Acceptance criteria
 
