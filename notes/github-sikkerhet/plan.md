@@ -9,10 +9,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Vent på grønn `ci` på ExcelKeyTips PR #16 (mot `beta`), spør før merge. Etter
-  merge: sjekk at betaen har `.zip`, `.sha256`, `.sig` og at signaturen verifiseres (R2, kriterium
-  5); Daniel eller jacber01 installerer den over dagens versjon (S9). Så: lukk PR #14, slett
-  `spike/ed25519`. Kontoen `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
+- Next action: Daniel eller jacber01 installerer `v1.0.13-beta.1` over dagens versjon (menyen ▸
+  Receive Beta Updates ▸ Check for Updates) og ser at appen starter som 1.0.13-beta.1 (S9).
+  R3 (signert stabil release) sjekkes ved neste merge fra `beta` til `main`. Så /cw-slice 6.
+  Kontoen `ExcelKeyTips` er fortsatt ikke registrert (404); se `spike.md`.
 - Slice 2: Kontoer — 2FA og Claude-appens tilgang. Utsatt delvis: jacber01 slår på 2FA
   senere, og først da kreves 2FA i org. Claude-appen er fortsatt `all`; en eier setter den
   til de tre repoene.
@@ -61,6 +61,14 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   `UpdateKeys.swift` (rotasjon i to PR-er, ellers stopper CI-sjekken byttet); Swift Testing, ikke
   XCTest (bare Command Line Tools, som lokalt trenger `-plugin-path`, se ExcelKeyTips `CLAUDE.md`);
   meldingen er engelsk som resten av appen; ca. 400 linjer mot anslått 250. Gjenstår: R2, R3, S9.
+- 2026-12-03 — Slice 4: PR #16 merget til `beta` (778f0f4) etter at CI-jobben fikk Mac-runner på
+  andre forsøk (første ble avbrutt: «not acquired by Runner»). R2: `v1.0.13-beta.1` publisert som
+  pre-release, immutable, med `.dmg`, `.zip`, `.sha256`, `.sig`. Kriterium 5: `.sig` verifisert
+  lokalt mot appens nøkkel («gyldig»); endret kopi avvist; SHA-256 stemmer; nøkkelen ligger i
+  binæren. R6: Sign-steget logget bare «signert, SHA-256 29aafa6f…», secret vist som `***`.
+  PR #14 lukket og `spike/ed25519` slettet. Funn: denne økten kjørte clanker-workflow 0.3.1 uten
+  sperre-hooken (0.4.0 finnes bare på denne grenen), så `gh api -X DELETE` på spike-grenen gikk
+  gjennom; guard.sh stopper den når den kjøres direkte.
 
 ## Decided
 
