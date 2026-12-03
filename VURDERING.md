@@ -55,10 +55,9 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 - **Lisens:** PolyForm Strict 1.0.0, rettighetshaver ClankerFarm.
 - **Releaser** i `prosjekter` tagges `<prosjekt>-vX.Y.Z`, og lages først når et prosjekt trenger det.
 - **`clanker-farm-standard`** forblir eget privat repo.
+- **Notater** committes i `notes/<oppgave>/`, er offentlige, og slettes i oppgavens siste PR.
 
 ## Åpne spørsmål
 
 1. **Krev 2FA for medlemmer i organisasjonen?** Anbefaling: ja. Det er av i dag. Det er en
    organisasjonsinnstilling og gjøres av en eier i GitHub-innstillingene.
-2. **`notes/<task>/` i hvert repo.** Arbeidsflyten committer plan- og trial-notater. Greit
-   for små prosjekter; sier dere nei, må skillene peke et annet sted.
