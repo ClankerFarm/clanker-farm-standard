@@ -13,7 +13,8 @@ fail() {
   exit 2
 }
 # Alle andre feil i sperren stopper også kallet (exit 1 ville sluppet det gjennom).
-trap 'rc=$?; ((rc == 0 || rc == 2)) || fail "uventet feil i sperren (exit $rc)."' EXIT
+on_exit() { (($1 == 0 || $1 == 2)) || fail "uventet feil i sperren (exit $1)."; }
+trap 'on_exit $?' EXIT
 
 command -v jq >/dev/null 2>&1 || stop 'jq mangler, så sperren kan ikke lese kommandoen. Installer jq (brew install jq).'
 
@@ -188,16 +189,16 @@ scan() {
       '"')
         i=$((i + 1)); have=1
         while ((i < n)) && [[ ${s:i:1} != '"' ]]; do
-          if [[ ${s:i:1} == '\' ]]; then
+          if [[ ${s:i:1} == "\\" ]]; then
             case ${s:i+1:1} in
-              '"'|'\'|'$'|'`') word+=${s:i+1:1}; i=$((i + 2)); continue ;;
+              '"'|"\\"|'$'|'`') word+=${s:i+1:1}; i=$((i + 2)); continue ;;
               $'\n') i=$((i + 2)); continue ;;
             esac
           fi
           word+=${s:i:1}; i=$((i + 1))
         done
         i=$((i + 1)) ;;
-      '\')
+      "\\")
         if [[ ${s:i+1:1} != $'\n' ]]; then word+=${s:i+1:1}; have=1; fi
         i=$((i + 2)) ;;
       ' '|$'\t')

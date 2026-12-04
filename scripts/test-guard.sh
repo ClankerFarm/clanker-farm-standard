@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Kjører sperre-hooken i clanker-workflow mot kommandoer som skal stoppes og tillates.
 # Bruk: scripts/test-guard.sh
+# Kommandoene er tekst til sperren; $t og "$f" skal ikke utvides her.
+# shellcheck disable=SC2016
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)

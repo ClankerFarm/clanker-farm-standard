@@ -20,6 +20,8 @@ fetch() {
   printf 'FEIL    kunne ikke lese %s (ikke 404: nettverk, rettigheter eller GitHub). Ingenting er endret i dette steget; kjør på nytt.\n' "$1" >&2
   exit 2
 }
+# Variabler som fetch setter (shellcheck ser ikke printf -v).
+r='' x='' ci_runs='' n_releases='' twofa='' policies=''
 
 fetch r '' "repos/$repo"
 [[ -n $r ]] || { echo "FEIL    fant ikke repoet $repo" >&2; exit 2; }

@@ -23,6 +23,8 @@ fetch() {
   exit 2
 }
 exists() { local x; fetch x __nei "repos/$repo/contents/$1"; [[ $x != __nei ]]; }
+# Variabler som fetch setter (shellcheck ser ikke printf -v).
+x='' n_releases='' twofa='' w='' rules='' env='' names='' yml='' ci=''
 raw() { fetch "$1" __nei -H "Accept: application/vnd.github.raw+json" "repos/$repo/contents/$2"; }
 
 fetch r '' "repos/$repo"
