@@ -9,10 +9,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Merge av PR #5 (etter /cw-trial og /cw-review pr) gir 0 avvik også på
-  clanker-farm-standard (gitleaks-jobben leses fra `main`). Neste kommando: /cw-trial.
-- Slice 5: Sperre-hook for Claude i `clanker-workflow`
-- /cw-trial
+- Next action: Daniel gjør den manuelle sjekken etter `trial.md`; avgjør om funn 1
+  (`audit-repo.sh` hopper over 2FA ved nettverksfeil) rettes nå. Neste kommando: /cw-review pr,
+  eller `/cw-slice bug: …`. Merge av PR #5 gir så 0 avvik også på clanker-farm-standard.
 - /cw-review pr
 
 ## Out of scope
@@ -90,6 +89,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   `filter=2fa_disabled` er tom (Daniel slo på kravet). Kriterium 2 utgår: Claude-appen beholder
   `all` (Daniels beslutning). Audit: ExcelKeyTips 0 avvik, prosjekter 0, clanker-farm-standard 1
   (gitleaks-jobben, på `main` først etter merge av PR #5).
+- 2026-12-04 — /cw-trial på f517631: alle tester grønne (hook 46/46, audit 33/33, maler, A5 og
+  shellcheck i CI); kriterium 1, 3–5, 9 sjekket live; audit 0/0/1 som før. Funn: `audit-repo.sh`
+  hopper over 2FA-sjekken når API-kallet feiler. Se `trial.md`.
 
 ## Decided
 
