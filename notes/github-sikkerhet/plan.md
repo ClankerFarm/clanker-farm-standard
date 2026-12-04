@@ -9,10 +9,8 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Ny /cw-trial på commiten etter review (sperre-hooken og audit/apply er endret),
-  så den manuelle sjekken, så /cw-review pr igjen. Merge av PR #5 gir så 0 avvik også på
-  clanker-farm-standard.
-- /cw-trial
+- Next action: Utvikleren gjør den manuelle sjekken etter `trial.md` (ba3a0db). Neste
+  kommando: /cw-review pr. Merge av PR #5 gir så 0 avvik også på clanker-farm-standard.
 - /cw-review pr
 
 ## Out of scope
@@ -103,6 +101,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   leser innstillinger og filer; hooken følger ikke `cd x && git push`, deler heredoc-tekst på
   linjeskift (kan stoppe for mye), og bommer på `sudo -u x gh …`, `xargs -n 1 gh …` og
   `"$(gh …)"` i anførselstegn: et rekkverk, sandboxen er grensen. CI grønn på 7e922d1.
+- 2026-12-04 — /cw-trial på ba3a0db: alt grønt (hook 75/75, audit 45/45, maler, A5 og
+  shellcheck i CI); kriterium 1, 3–6, 9 live; audit 0/0/1 som før; apply uten `--yes` leser
+  alle tre uten feil. Ingen regresjon. Se `trial.md`.
 
 ## Decided
 
