@@ -98,6 +98,11 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   `git --no-pager`, `push :gren`, `core.hooksPath`) og stopper ved egne feil; 75 tilfeller.
   `audit-repo.sh`/`apply-repo.sh` godtar bare 404 som «finnes ikke» og avslutter ellers med 2.
   Ekte navn fjernet fra notatene (historikken har dem fortsatt; repoet er privat).
+  Ikke tatt, med grunn (til PR-beskrivelsen): navnene i historikken (å skrive om krever
+  force-push; utviklerens valg); notebook-regelen sjekkes av malens CI, ikke av audit, som
+  leser innstillinger og filer; hooken følger ikke `cd x && git push`, deler heredoc-tekst på
+  linjeskift (kan stoppe for mye), og bommer på `sudo -u x gh …`, `xargs -n 1 gh …` og
+  `"$(gh …)"` i anførselstegn: et rekkverk, sandboxen er grensen. CI grønn på 7e922d1.
 
 ## Decided
 
