@@ -34,9 +34,18 @@ slice is also run for real.
 4. **Fix.** On a failure, find the cause against the agreed expectation, fix it, and run
    the failing case and its neighbours again. Never change an expected result to make a
    case pass.
-5. **Commit and push** when the cases pass, with a message that says what the slice does,
-   and with `Next action:` in `notes/<task>/plan.md` updated in the same commit. Never
-   force-push.
+5. **Slice review.** When the cases pass, start one sub-agent that only reads, with a fresh
+   context. Give it the slice and its cases from `notes/<task>/plan.md`, `CLAUDE.md` and
+   the uncommitted diff, nothing of your own reasoning. It reports with file:line and
+   severity (blocker, should fix, note) on four points: errors in the changed lines; files
+   or behaviour outside the slice; a case without a test or manual check, or an expected
+   result that was changed; a claim in a comment, message or note that nothing backs.
+   Fix each blocker as a fix attempt under the run limits, then ask the same sub-agent
+   once more. A finding you do not take gets a line under *Review* in
+   `notes/<task>/plan.md`, with the evidence that refutes it.
+6. **Commit and push** when the cases pass and the review has no open blocker, with a
+   message that says what the slice does, and with `Next action:` in
+   `notes/<task>/plan.md` updated in the same commit. Never force-push.
 
 ## Stop and report when
 
@@ -50,9 +59,16 @@ slice is also run for real.
 On a stop: commit nothing half-done, write what was tried and the exact next action, and
 ask the developer.
 
+## Lessons
+
+When an assumption in the plan turns out wrong, a review finds a class of error, or the
+slice stops, add one dated line to `notes/<task>/laering.md`: what happened, and what to
+do differently next time. Commit it with the slice, or alone on a stop.
+
 ## Small
 
-No plan file. Run steps 1 and 2 for the files the change touches, then commit and push.
+No plan file and no slice review. Run steps 1 and 2 for the files the change touches,
+then commit and push.
 If it turns out to touch behaviour, stop: the track is Normal. End with
 `/cw-review small pr`.
 

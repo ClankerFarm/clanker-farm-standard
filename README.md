@@ -55,5 +55,7 @@ Skills kalles da som `/cw-grill <oppgave>` osv. (full form: `/clanker-workflow:c
 Flyt: `/cw-grill <oppgave>` → `/cw-plan` → `/cw-slice 1..n` → `/cw-trial` → `/cw-review pr` → `/cw-handoff`.
 Ny økt: `/cw-resume`. Små endringer: `/cw-grill` → `/cw-slice` → `/cw-review small pr`.
 
+Uavhengige sjekker: en agent som bare leser og starter uten forfatterens kontekst, sjekker planen i `/cw-plan`, hver slice i `/cw-slice` og hele endringen i `/cw-review`. Læring skrives underveis i `notes/<oppgave>/laering.md`.
+
 Metoden bygger på Matt Pococks offentlige skills (`grill-me`, `to-spec`, `tdd`,
 `code-review`, `handoff`).

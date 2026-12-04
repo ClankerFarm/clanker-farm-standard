@@ -40,6 +40,25 @@ plan needs is missing, ask it in one round, as `/cw-grill` does, before you writ
 Add the steps to *What remains, in order*: one line per slice, then `/cw-trial`, then
 `/cw-review pr`.
 
+## Plan check
+
+Before you show the plan, start one sub-agent that only reads, with a fresh context. Give
+it `notes/<task>/plan.md` and the path to the code the plan is about. It reports with
+evidence (file:line, or the section of the plan) and severity on four points:
+
+1. **Facts:** each statement about the code (file, line, count, name, behaviour) checked
+   against the code, with the right value where it is wrong.
+2. **Traceability:** each criterion has a test case, each test case belongs to a slice,
+   and `Blocked by:` matches what the slices need.
+3. **Testability:** each criterion and expected result can be observed and has one reading.
+4. **Assumptions:** each statement about a platform or library is marked verified (with
+   the source) or unverified. An unverified one that a slice depends on is tested by an
+   earlier slice or a spike.
+
+Fix the blockers and what should be fixed. Write the check's result under *Plan check* in
+the plan, one line each for what was fixed and what was left, with the reason. Mistakes
+the check found go in `notes/<task>/laering.md`, one dated line each.
+
 ## Approval
 
 Show the plan as a short summary: criteria, test cases by category, slices with AFK or

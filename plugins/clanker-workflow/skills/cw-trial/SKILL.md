@@ -20,7 +20,8 @@ the baseline. A slice tries only its own cases, so a regression shows here first
    for a person to read, instead of adding more patterns.
 4. Compare with the baseline: the previous trial note, or the result on `main`.
 5. Write `notes/<task>/trial.md`: the commit, a table of results, what the trial found,
-   and *For later*. Mark a run lost to the platform as unsettled, not as a fault in the
+   and *For later*. A lesson about how we work, not about this code, also gets one dated
+   line in `notes/<task>/laering.md`. Mark a run lost to the platform as unsettled, not as a fault in the
    code. Commit it with `Next action:` updated, and push.
 6. **Prepare the manual check.** List in at most ten lines: the flagged results, one or
    two cases to try by hand, and the output files to open.
