@@ -9,9 +9,10 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Daniel gjør den manuelle sjekken etter `trial.md`; avgjør om funn 1
-  (`audit-repo.sh` hopper over 2FA ved nettverksfeil) rettes nå. Neste kommando: /cw-review pr,
-  eller `/cw-slice bug: …`. Merge av PR #5 gir så 0 avvik også på clanker-farm-standard.
+- Next action: Ny /cw-trial på commiten etter review (sperre-hooken og audit/apply er endret),
+  så den manuelle sjekken, så /cw-review pr igjen. Merge av PR #5 gir så 0 avvik også på
+  clanker-farm-standard.
+- /cw-trial
 - /cw-review pr
 
 ## Out of scope
@@ -34,12 +35,12 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   anslått 180; godtatt. Ekte økt (`claude --plugin-dir`): `gh release delete` ble stoppet
   med den norske meldingen.
 - 2026-12-03 — Slice 3, delvis: `release.yml` herdet i ExcelKeyTips PR #15 (gren
-  `sikkerhet/release-kanal`, commit ca40c64). Daniel satte ruleset `beta`, environment `release`
+  `sikkerhet/release-kanal`, commit ca40c64). Eieren satte ruleset `beta`, environment `release`
   (bare `main`, `beta`) og immutable releases. Kriterium 3 og 4 sjekket: 12 av 12 OK. R4 prøvd:
   release-jobben fra PR-grenen ble avvist av environmentet før første steg, også når en admin
   pushet; ingen release laget; testcommitene er fjernet igjen.
 - 2026-12-03 — Slice 3 ferdig. PR #15 merget. R3: release 1.0.12 fra `main` med `.dmg`, `.zip`,
-  `.sha256`, immutable. `beta` laget fra `main` (e3b7ab7) av Daniel; det startet ingen release.
+  `.sha256`, immutable. `beta` laget fra `main` (e3b7ab7) av eieren; det startet ingen release.
   R1: direkte push til `beta` avvist (GH013). R5: `--clobber` på v1.0.12 avvist («Cannot delete
   asset from an immutable release»), filen urørt. Dependabot-PR #5 lukket. Avvik: R2 flyttes til
   slice 4, der første signerte release uansett går til `beta`; en beta nå ville vært en tom
@@ -48,7 +49,7 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 - 2026-12-03 — Slice 4, delvis: ExcelKeyTips PR #16 (gren `sikkerhet/signerte-oppdateringer`,
   commit 1a395a7) mot `beta`. S2–S8 og rotasjon som Swift-tester, 14 av 14 grønne. Signeringssteget
   i `release.yml` kjørt lokalt med engangsnøkler: loggen viser bare «signert» og SHA-256 (R6), feil
-  nøkkel og manglende secret stopper før publisering. Daniel laget nøkkelparet og satte
+  nøkkel og manglende secret stopper før publisering. Eieren laget nøkkelparet og satte
   `ED25519_KEY`; Claude fikk bare offentlig nøkkel. Avvik: nøklene ligger som liste i
   `UpdateKeys.swift` (rotasjon i to PR-er, ellers stopper CI-sjekken byttet); Swift Testing, ikke
   XCTest (bare Command Line Tools, som lokalt trenger `-plugin-path`, se ExcelKeyTips `CLAUDE.md`);
@@ -61,7 +62,7 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   PR #14 lukket og `spike/ed25519` slettet. Funn: denne økten kjørte clanker-workflow 0.3.1 uten
   sperre-hooken (0.4.0 finnes bare på denne grenen), så `gh api -X DELETE` på spike-grenen gikk
   gjennom; guard.sh stopper den når den kjøres direkte.
-- 2026-12-03 — Slice 4 ferdig. S9: Daniel og jacber01 installerte `v1.0.13-beta.1` over forrige
+- 2026-12-03 — Slice 4 ferdig. S9: begge utviklerne installerte `v1.0.13-beta.1` over forrige
   versjon. R3: PR #17 (`beta` → `main`, squash, b42fa94) med grønn `ci`; `v1.0.13` publisert som
   latest, immutable, med `.dmg`, `.zip`, `.sha256`, `.sig`; signaturen «gyldig» mot appens nøkkel,
   SHA-256 stemmer, Sign-steget logget bare «signert» og SHA-256. Merk: repoet tillater bare squash,
@@ -72,7 +73,7 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   `templates/forskning/`. Dokumentene har beslutningene. `scripts/test-audit.sh` (falsk gh):
   A1–A4 grønne; `scripts/test-templates.sh`: A6 grønn, A5 kjøres i CI. Ekte audit: ExcelKeyTips
   og prosjekter har bare 2FA-avvik; clanker-farm-standard har i tillegg repoinnstillinger og
-  Dependabot som aldri er satt. Avvik: ca. 710 linjer mot anslått 350 (godtatt av Daniel);
+  Dependabot som aldri er satt. Avvik: ca. 710 linjer mot anslått 350 (godtatt av eieren);
   `gitleaks` som pinnet binær fordi `gitleaks-action` krever lisens for organisasjoner; dette
   repoets `ci.yml` endret (gitleaks-jobb, nye tester); `dependabot.yml` kreves bare for apper med
   releaser.
@@ -80,18 +81,23 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   A5: gitleaks stoppet en oppdiktet nøkkel i en tidligere commit. Første kjøring fant den
   oppdiktede nøkkelen i `scripts/test-templates.sh` selv (50afb16); testen setter den nå sammen
   ved kjøring, og `.gitleaksignore` navngir den ene forekomsten.
-- 2026-12-03 — Slice 2, delvis: `filter=2fa_disabled` er tom (jacber01 har slått på 2FA;
-  medlemmer jacber01, olsendaniel). 2FA kreves ennå ikke i org; Claude-appen er fortsatt `all`.
-  `apply-repo.sh --yes` kjørt på clanker-farm-standard etter Daniels ja: merge-innstillinger og
+- 2026-12-03 — Slice 2, delvis: `filter=2fa_disabled` er tom (det andre medlemmet har slått
+  på 2FA; to medlemmer). 2FA kreves ennå ikke i org; Claude-appen er fortsatt `all`.
+  `apply-repo.sh --yes` kjørt på clanker-farm-standard etter eierens ja: merge-innstillinger og
   Dependabot nå OK. Audit: ExcelKeyTips og prosjekter 1 avvik (2FA i org); clanker-farm-standard
   2 (2FA i org, og gitleaks-jobben som først er på `main` etter merge av PR #5).
 - 2026-12-03 — Slice 2 ferdig. Kriterium 1: `two_factor_requirement_enabled` er `true`, og
-  `filter=2fa_disabled` er tom (Daniel slo på kravet). Kriterium 2 utgår: Claude-appen beholder
-  `all` (Daniels beslutning). Audit: ExcelKeyTips 0 avvik, prosjekter 0, clanker-farm-standard 1
+  `filter=2fa_disabled` er tom (eieren slo på kravet). Kriterium 2 utgår: Claude-appen beholder
+  `all` (eierens beslutning). Audit: ExcelKeyTips 0 avvik, prosjekter 0, clanker-farm-standard 1
   (gitleaks-jobben, på `main` først etter merge av PR #5).
 - 2026-12-04 — /cw-trial på f517631: alle tester grønne (hook 46/46, audit 33/33, maler, A5 og
   shellcheck i CI); kriterium 1, 3–5, 9 sjekket live; audit 0/0/1 som før. Funn: `audit-repo.sh`
   hopper over 2FA-sjekken når API-kallet feiler. Se `trial.md`.
+- 2026-12-04 — /cw-review pr, steg 1–2: sperre-hooken leser nå kommandoen som et skall
+  (anførselstegn, `\`-linjeskift, `for`/`if`, `env`, full sti, `bash -c`, `eval`, `gh -R`,
+  `git --no-pager`, `push :gren`, `core.hooksPath`) og stopper ved egne feil; 75 tilfeller.
+  `audit-repo.sh`/`apply-repo.sh` godtar bare 404 som «finnes ikke» og avslutter ellers med 2.
+  Ekte navn fjernet fra notatene (historikken har dem fortsatt; repoet er privat).
 
 ## Decided
 
@@ -103,8 +109,8 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 - 2026-12-03 — Begge slår på 2FA (passkey) på egen konto først; deretter kreves 2FA i
   organisasjonen. (Begge mangler 2FA i dag; kravet før det ville kastet begge ut.)
 - 2026-12-03 — 2FA-delen av slice 2 utsettes; de andre slicene går videre i mellomtiden.
-  2FA-kravet i org slås ikke på før `filter=2fa_disabled` er tom, så jacber01 ikke låses
-  ute. Kontoen `olsendaniel` har allerede 2FA.
+  2FA-kravet i org slås ikke på før `filter=2fa_disabled` er tom, så ingen låses
+  ute. Eierens konto har allerede 2FA.
 - 2026-12-03 — Releaser lages bare av Actions, i en jobb med environment `release` som bare
   tillater grenene `main` og `beta`. Ingen manuell godkjenning i environmentet.
 - 2026-12-03 — 0 godkjenninger kreves på PR-er, i alle repoer.
@@ -118,7 +124,7 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   slår på Claude Codes sandbox for Bash i egen `~/.claude/settings.json`. Hooken er et
   rekkverk, ikke en sikkerhetsgrense.
 - 2026-12-03 — ~~Claude GitHub-appen settes til «Only select repositories».~~ Endret samme
-  kveld av Daniel: appen beholder tilgang til alle repoer.
+  kveld av eieren: appen beholder tilgang til alle repoer.
 - 2026-12-03 — Ingen remote desktop nå; skyøkter og Remote Control brukes.
 - 2026-12-03 — `clanker-farm-standard` forblir privat; denne planen ligger i `notes/` her.
 - 2026-12-03 — Forskning i egne private repoer, ett per prosjekt, med lett arbeidsflyt (push
@@ -131,7 +137,7 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   Husk: historikken blir offentlig hvis repoet blir det.
 - 2026-12-03 — Lisens: apper PolyForm Strict; forskningskode får lisens når den publiseres.
 - 2026-12-03 — Ferdig når `scripts/audit-repo.sh` viser 0 avvik på alle tre repoene.
-- 2026-12-03 — Kontoen `ExcelKeyTips` registreres ikke. Bare Daniel og jacber01 har appen, og
+- 2026-12-03 — Kontoen `ExcelKeyTips` registreres ikke. Bare de to utviklerne har appen, og
   begge har 1.0.13, som henter fra `ClankerFarm/ExcelKeyTips` og krever signatur. Ingen bruker
   1.0.12 eller eldre, som var de eneste som gikk via den gamle adressen (se `spike.md`).
 
@@ -149,8 +155,8 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 5. Hver ny release har `ExcelKeyTips.zip.sig`, og signaturen verifiseres mot appens offentlige
    nøkkel. (Script.)
 6. Appen installerer en signert release, og nekter en med manglende, ugyldig eller feil
-   nøkkels signatur, med en melding til brukeren. (Swift-tester + utvikleren ved navn: Daniel
-   eller jacber01 installerer første signerte beta over 1.0.10/1.0.11-beta på egen Mac.)
+   nøkkels signatur, med en melding til brukeren. (Swift-tester + en av utviklerne
+   installerer første signerte beta over 1.0.10/1.0.11-beta på egen Mac.)
 7. Hooken blokkerer alle «må stoppes»-kommandoene og slipper gjennom alle «skal tillates»-
    kommandoene under, med en norsk melding som sier hva utvikleren selv må gjøre. (Testskript.)
 8. Standarden (`docs/github-standard.md`, `claude/arbeidsvaner.md`, `VURDERING.md`, `README.md`,
@@ -240,7 +246,7 @@ beskjed om å installere `jq`.
 
 ### Slice 2 — Kontoer: 2FA og Claude-appens tilgang · HITL
 
-- **Utføres av:** Daniel og jacber01 i GitHub-innstillingene. Claude leser tilbake.
+- **Utføres av:** begge utviklerne i GitHub-innstillingene. Claude leser tilbake.
 - **Tester:** kriterium 1 og 2.
 - **Hva:** (1) Hver slår på 2FA med passkey på egen konto. (2) Claude sjekker at
   `filter=2fa_disabled` er tom. (3) En eier krever 2FA i organisasjonen. (4) Claude-appen

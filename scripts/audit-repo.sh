@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Leser innstillingene til et repo og lister avvik fra docs/github-standard.md.
-# Endrer ingenting. Avslutter med 1 hvis det finnes avvik.
+# Endrer ingenting. Avslutter med 1 hvis det finnes avvik, og med 2 hvis GitHub ikke kunne
+# leses (nettverk, rettigheter): da er resultatet ukjent, ikke grønt.
 # Bruk: scripts/audit-repo.sh OWNER/REPO
 set -euo pipefail
 
@@ -11,27 +12,38 @@ ok()   { printf 'OK      %s\n' "$1"; }
 bad()  { printf 'AVVIK   %s (er: %s, skal: %s)\n' "$1" "$2" "$3"; fail=1; }
 skip() { printf 'HOPPER  %s (%s)\n' "$1" "$2"; }
 check() { if [[ "$2" == "$3" ]]; then ok "$1"; else bad "$1" "$2" "$3"; fi; }
-# gh skriver feilsvaret til stdout også ved 404, så bruk utfallet, ikke `|| echo`.
-try() { local d=$1 out; shift; if out=$(gh api "$@" 2>/dev/null); then echo "$out"; else echo "$d"; fi; }
-exists() { gh api "repos/$repo/contents/$1" --silent 2>/dev/null; }
-raw() { gh api -H "Accept: application/vnd.github.raw+json" "repos/$repo/contents/$1" 2>/dev/null; }
+# fetch VAR STANDARD gh-api-argumenter: svaret i VAR, eller STANDARD ved 404 (finnes ikke).
+# Alle andre feil stopper skriptet, så en nettfeil aldri ser ut som «av» eller «finnes ikke».
+# gh skriver feilsvaret, med "status":"404", til stdout også med --jq.
+fetch() {
+  local var=$1 d=$2 out; shift 2
+  if out=$(gh api "$@" 2>/dev/null); then printf -v "$var" '%s' "$out"; return 0; fi
+  if [[ $out == *'"status":"404"'* ]]; then printf -v "$var" '%s' "$d"; return 0; fi
+  printf 'FEIL    kunne ikke lese %s (ikke 404: nettverk, rettigheter eller GitHub). Kjør på nytt.\n' "$1" >&2
+  exit 2
+}
+exists() { local x; fetch x __nei "repos/$repo/contents/$1"; [[ $x != __nei ]]; }
+raw() { fetch "$1" __nei -H "Accept: application/vnd.github.raw+json" "repos/$repo/contents/$2"; }
 
-r=$(gh api "repos/$repo")
+fetch r '' "repos/$repo"
+[[ -n $r ]] || { echo "FEIL    fant ikke repoet $repo" >&2; exit 2; }
 get() { jq -r "$1" <<<"$r"; }
 visibility=$(get .visibility)
 default_branch=$(get .default_branch)
 echo "Repo: $repo ($visibility)"
 
 has_beta=false
-gh api "repos/$repo/branches/beta" --silent 2>/dev/null && has_beta=true
+fetch x __nei "repos/$repo/branches/beta" --jq .name
+[[ $x != __nei ]] && has_beta=true
 # Repoer med releaser (eller en release-workflow) er apper med brukere: strengere regler.
 has_releases=false
-if exists .github/workflows/release.yml || [[ $(try 0 "repos/$repo/releases?per_page=1" --jq length) -gt 0 ]]; then
+fetch n_releases 0 "repos/$repo/releases?per_page=1" --jq length
+if exists .github/workflows/release.yml || ((n_releases > 0)); then
   has_releases=true
 fi
 
 # Organisasjonen: 2FA kreves. Feltet er null for den som ikke er eier, og mangler for brukerkontoer.
-twofa=$(try null "orgs/${repo%%/*}" --jq '.two_factor_requirement_enabled')
+fetch twofa null "orgs/${repo%%/*}" --jq '.two_factor_requirement_enabled'
 if [[ "$twofa" == null ]]; then
   skip "2FA kreves i organisasjonen" "ikke en organisasjon, eller krever eierrettigheter"
 else
@@ -49,30 +61,31 @@ check "squash-tittel fra PR-tittel" "$(get .squash_merge_commit_title)" PR_TITLE
 check "squash-tekst fra PR-beskrivelse" "$(get .squash_merge_commit_message)" PR_BODY
 
 # Actions
-w=$(gh api "repos/$repo/actions/permissions/workflow")
+fetch w '{}' "repos/$repo/actions/permissions/workflow"
 check "GITHUB_TOKEN kun lesing" "$(jq -r .default_workflow_permissions <<<"$w")" read
 check "Actions kan ikke godkjenne PR" "$(jq -r .can_approve_pull_request_reviews <<<"$w")" false
 
 # Dependabot
-if gh api "repos/$repo/vulnerability-alerts" --silent 2>/dev/null; then
+fetch x __av "repos/$repo/vulnerability-alerts"
+if [[ $x != __av ]]; then
   ok "Dependabot alerts"
 else
   bad "Dependabot alerts" av på
 fi
-check "Dependabot security updates" \
-  "$(try false "repos/$repo/automated-security-fixes" --jq .enabled)" true
+fetch x false "repos/$repo/automated-security-fixes" --jq .enabled
+check "Dependabot security updates" "$x" true
 
 # Bare offentlige repoer på Free
 if [[ "$visibility" == public ]]; then
   check "secret scanning" "$(get '.security_and_analysis.secret_scanning.status // "ukjent"')" enabled
   check "push protection" "$(get '.security_and_analysis.secret_scanning_push_protection.status // "ukjent"')" enabled
-  check "private vulnerability reporting" \
-    "$(try false "repos/$repo/private-vulnerability-reporting" --jq .enabled)" true
+  fetch x false "repos/$repo/private-vulnerability-reporting" --jq .enabled
+  check "private vulnerability reporting" "$x" true
   # Reglene som faktisk gjelder for grenen, fra alle aktive rulesets. `beta` får samme regler.
   branches=("$default_branch"); $has_beta && branches+=(beta)
   for b in "${branches[@]}"; do
     label="ruleset"; [[ $b == beta ]] && label="ruleset beta"
-    rules=$(try '' "repos/$repo/rules/branches/$b" --jq '[.[].type] | unique | join(",")')
+    fetch rules '' "repos/$repo/rules/branches/$b" --jq '[.[].type] | unique | join(",")'
     for t in deletion non_fast_forward required_linear_history pull_request required_status_checks; do
       if [[ ",$rules," == *",$t,"* ]]; then ok "$label: $t"; else bad "$label: $t" mangler aktiv; fi
     done
@@ -85,19 +98,23 @@ fi
 if $has_releases; then
   want="main"; $has_beta && want="beta,main"
   label="environment release: bare ${want/beta,main/main, beta}"
-  env=$(try '' "repos/$repo/environments/release")
+  fetch env '' "repos/$repo/environments/release"
   if [[ -z "$env" ]]; then
     bad "$label" mangler finnes
   else
     custom=$(jq -r '.deployment_branch_policy | "\(.custom_branch_policies // false),\(.protected_branches // false)"' <<<"$env")
-    names=$(try '' "repos/$repo/environments/release/deployment-branch-policies" \
-      --jq '[.branch_policies[] | select((.type // "branch") == "branch") | .name] | sort | join(",")')
+    fetch names '' "repos/$repo/environments/release/deployment-branch-policies" \
+      --jq '[.branch_policies[] | select((.type // "branch") == "branch") | .name] | sort | join(",")'
     if [[ "$custom" == true,false && "$names" == "$want" ]]; then ok "$label"
     else bad "$label" "${names:-ingen grenregler} (egne regler: ${custom%%,*})" "$want"; fi
   fi
-  check "immutable releases" "$(try false "repos/$repo/immutable-releases" --jq .enabled)" true
+  fetch x false "repos/$repo/immutable-releases" --jq .enabled
+  check "immutable releases" "$x" true
 
-  if yml=$(raw .github/workflows/release.yml); then
+  raw yml .github/workflows/release.yml
+  if [[ $yml == __nei ]]; then
+    bad "release.yml (kriterium 4 sjekkes i den)" mangler "finnes, når repoet har releaser"
+  else
     if grep -q 'workflow_dispatch' <<<"$yml"; then bad "release.yml: ingen workflow_dispatch" finnes fjernet
     else ok "release.yml: ingen workflow_dispatch"; fi
     unpinned=$(grep -E '^[[:space:]-]*uses:' <<<"$yml" | grep -vE '@[0-9a-f]{40}([[:space:]]|$)' \
@@ -137,7 +154,10 @@ if $has_releases; then
 fi
 # Private repoer har ikke secret scanning på Free; gitleaks i CI erstatter den.
 if [[ "$visibility" != public ]]; then
-  if raw .github/workflows/ci.yml | grep -q 'gitleaks'; then ok "gitleaks-jobb i ci.yml"
+  raw ci .github/workflows/ci.yml
+  # Et steg som kjører gitleaks, ikke bare ordet (en kommentar teller ikke).
+  if grep -vE '^[[:space:]]*#' <<<"$ci" | grep -qE 'gitleaks"?[[:space:]]+(git|detect|dir|protect)([[:space:]]|$)|uses:[[:space:]]*gitleaks/gitleaks-action'; then
+    ok "gitleaks-jobb i ci.yml"
   else bad "gitleaks-jobb i ci.yml" mangler finnes; fi
 fi
 if [[ "$visibility" == public ]]; then

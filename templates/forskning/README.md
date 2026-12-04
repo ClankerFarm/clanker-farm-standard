@@ -28,7 +28,7 @@ Data kan ligge i git (i `data/raw/`) bare når alt dette gjelder:
 Ellers ligger dataene utenfor git, og her står hvor de er og hvordan de hentes.
 
 `data/raw/` er urørt rådata. Koden leser derfra og skriver resultater et annet sted; den
-endrer aldri en fil i `data/raw/`. Avledede data committes ikke.
+skal ikke endre en fil i `data/raw/`. Avledede data committes ikke.
 
 Husk: blir repoet offentlig, blir hele historikken det også.
 

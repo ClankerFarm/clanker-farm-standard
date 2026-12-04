@@ -36,8 +36,11 @@ slice 2 (0, 0, 1).
 1. **`audit-repo.sh` hopper over 2FA-sjekken når API-kallet feiler.** Første kjøring på
    `prosjekter` ga «HOPPER 2FA kreves i organisasjonen (… krever eierrettigheter)» og exit 0;
    andre kjøring ga OK. `try null` gjør en nettverksfeil om til `null`, som tolkes som «ikke
-   eier». En feil på nettet kan altså gi en grønn audit uten 2FA-sjekk. Andre kall i skriptet
-   stopper med `set -e` (fail closed), som på `clanker-farm-standard`.
+   eier». En feil på nettet kan altså gi en grønn audit uten 2FA-sjekk. Review av PR #5 fant
+   samme feil tre steder til (`beta`-grenen, releaser/`release.yml`, og lesing av
+   `release.yml`), som kunne hoppe over hele release-sjekken. *Rettet i review:* alle
+   API-kall går gjennom `fetch`, som bare godtar 404 som «finnes ikke» og ellers avslutter
+   med exit 2; også i `apply-repo.sh`.
 2. Testskriptene bruker `mktemp -d`, som i Claude Codes sandbox på macOS havner utenfor
    tillatt område uansett `TMPDIR`. Kjørt utenfor sandboxen; ikke en feil i koden.
 3. Denne økten kjører clanker-workflow 0.3.1. Sperre-hooken (0.4.0) virker for dere først
@@ -45,7 +48,6 @@ slice 2 (0, 0, 1).
 
 ## For later
 
-- Funn 1: la `audit-repo.sh` skille mellom 404/manglende felt og nettverksfeil i `try` for
-  2FA-sjekken, og telle en feil som avvik. Liten `/cw-slice bug:`.
+- Funn 1: rettet i review (se over); ny trial på commiten etter review.
 - Etter merge av PR #5: kjør `audit-repo.sh ClankerFarm/clanker-farm-standard` igjen
   (forventet 0 avvik), og prøv en blokkert kommando etter `claude plugin update`.

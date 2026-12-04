@@ -64,7 +64,7 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 ## Innhold i hvert repo ✓
 
 Maler: `templates/app/` for apper og offentlige repoer, `templates/forskning/` for
-forskning.
+forskning. Et repo fra `templates/app/` uten releaser sletter `dependabot.yml`.
 
 - `README.md`: hva, hvordan bygge, teste og kjøre, hvilken formatter. I forskning også hvor
   dataene er.
@@ -119,8 +119,10 @@ regler.
 - Hver workflow setter `permissions:` eksplisitt, så smalt som mulig.
 - Hver jobb har `timeout-minutes`.
 - Tredjeparts-actions pinnes til full SHA med versjon som kommentar. Dependabot oppdaterer
-  der den er slått på. Verktøy som lastes ned i en jobb, pinnes til versjon og sjekkes mot
-  SHA-256.
+  der den er slått på. Binærfiler som lastes ned i en jobb (som
+  `gitleaks`), pinnes til versjon og sjekkes mot SHA-256. Python-verktøy (`ruff`, `pytest`)
+  installeres med `pip` uten pin i malene; en app med brukere pinner dem i en
+  `requirements`-fil som Dependabot oppdaterer.
 - `pull_request`, aldri `pull_request_target`.
 - Hemmeligheter skrives aldri til loggen.
 

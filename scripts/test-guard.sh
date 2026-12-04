@@ -62,6 +62,29 @@ expect block 'git push -f'
 expect block 'git commit -nm x'
 expect block 'ls; git push origin main'
 expect block 'FOO=1 gh release create v1'
+# Varianter fra review av PR #5: løkker, innpakning, globale flagg, anførselstegn.
+expect block 'for t in v1 v2; do gh release delete $t; done'
+expect block 'if true; then gh release create v1; fi'
+expect block 'env gh release create v1'
+expect block 'time git push origin main'
+expect block '/opt/homebrew/bin/gh release create v1'
+expect block '(gh release create v1)'
+expect block 'echo $(gh release delete v1)'
+expect block 'bash -c "gh release create v1"'
+expect block "eval 'git push origin main'"
+expect block 'cd sub & gh release create v1'
+expect block 'gh -R ClankerFarm/x release create v1'
+expect block 'gh --repo ClankerFarm/x release delete v1'
+expect block $'git push \\\n  origin main'
+expect block 'git push origin "main"'
+expect block "git push origin 'beta'"
+expect block 'git -C "my dir" push origin main'
+expect block 'git --no-pager push origin main'
+expect block 'git push origin :x'
+expect block 'git push --repo=origin main'
+expect block 'gh api repos/a/b -fname=y'
+expect block 'git -c core.hooksPath=/dev/null commit -m x'
+expect block 'git config core.hooksPath /dev/null'
 
 # Skal tillates
 expect allow 'gh api repos/a/b'
@@ -80,11 +103,19 @@ expect allow 'gh api graphql -f query="{ viewer { login } }"'
 expect allow 'git commit -m "main og beta"'
 expect allow 'git config --get credential.helper'
 expect allow 'echo "gh release create" > notat.txt'
+expect allow 'git commit -m "fix -n thing"'
+expect allow 'git commit -m "Fix --no-verify docs"'
+expect allow 'git commit -m "ikke git push origin main; bare tekst"'
+expect allow 'git push origin sikkerhet/x 2>&1 | tail -3'
+expect allow 'git -C ../annen push -u origin sikkerhet/x'
+expect allow 'for f in *.sh; do shellcheck "$f"; done'
 
 # Feilhåndtering
 set +e
 err=$(printf '{"tool_input":{}}' | "$guard" 2>&1); code=$?
 if [[ $code -eq 0 ]]; then echo 'ok    allow  input uten command'; else echo "FEIL  allow  input uten command (exit $code)"; fail=1; fi
+err=$(printf 'ikke json' | "$guard" 2>&1); code=$?
+if [[ $code -eq 2 && -n $err ]]; then echo 'ok    block  input som ikke er JSON'; else echo "FEIL  block  input som ikke er JSON (exit $code)"; fail=1; fi
 mkdir "$tmp/tom-path"
 err=$(printf '{"tool_input":{"command":"ls"}}' | PATH="$tmp/tom-path" /bin/bash "$guard" 2>&1); code=$?
 set -e

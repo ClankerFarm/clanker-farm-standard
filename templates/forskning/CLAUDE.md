@@ -13,5 +13,5 @@ Kort:
 - Forskningsrepo: push rett til `main` er greit. Spør før sletting, endring av innstillinger og
   publisering, og før repoet gjøres offentlig.
 - Aldri hemmeligheter eller persondata i repo, kommandoer eller svar. Testdata er oppdiktet.
-- Rådata i `data/raw/` endres aldri. Notebooks committes uten output (`nbstripout`).
+- Rådata i `data/raw/` skal ikke endres. Notebooks committes uten output (`nbstripout`).
 - Les tilstanden tilbake etter en endring.

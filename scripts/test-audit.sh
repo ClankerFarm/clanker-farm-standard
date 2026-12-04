@@ -38,6 +38,8 @@ if [[ $method != GET ]]; then
 fi
 f="$FIXTURES/$(printf '%s' "$endpoint" | sed 's|/|__|g; s|?|_Q_|g')"
 if [[ ! -f $f ]]; then echo '{"message":"Not Found","status":"404"}'; exit 1; fi
+# En fixture med __NETTFEIL__ later som forbindelsen brøt: ingen svar, exit 1.
+if grep -qx __NETTFEIL__ "$f"; then echo 'read: connection reset by peer' >&2; exit 1; fi
 ((silent)) && exit 0
 if [[ -n $jqf ]]; then jq -r "$jqf" <"$f"; else cat "$f"; fi
 EOF
@@ -184,6 +186,9 @@ name: ci
 jobs:
   gitleaks:
     runs-on: ubuntu-latest
+    steps:
+      - name: gitleaks
+        run: "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
 EOF
 run_audit $s $r
 assert "A3 0 avvik" test "$code" -eq 0
@@ -196,6 +201,39 @@ assert "A3 dependabot.yml ikke påkrevd uten releaser" hasnt "AVVIK   fil .githu
 printf 'name: ci\njobs:\n  ci:\n    runs-on: ubuntu-latest\n' | fx $s "repos/$r/contents/.github/workflows/ci.yml"
 run_audit $s $r
 assert "A3 privat uten gitleaks gir avvik" has "AVVIK   gitleaks-jobb i ci.yml"
+
+printf 'name: ci\n# TODO: gitleaks\njobs:\n  ci:\n    runs-on: ubuntu-latest\n' \
+  | fx $s "repos/$r/contents/.github/workflows/ci.yml"
+run_audit $s $r
+assert "A3 gitleaks bare i en kommentar gir avvik" has "AVVIK   gitleaks-jobb i ci.yml"
+
+# --- Nettfeil gir exit 2 og ingen grønn audit (fail closed). Funn fra trial og review av PR #5.
+s=app-etter r=Oppdiktet/app
+echo __NETTFEIL__ | fx $s "orgs/Oppdiktet"
+run_audit $s $r
+assert "nettfeil på 2FA gir exit 2" test "$code" -eq 2
+assert "nettfeil på 2FA hoppes ikke over" hasnt "HOPPER  2FA"
+assert "nettfeil sier hva som ikke kunne leses" has "FEIL    kunne ikke lese orgs/Oppdiktet"
+echo '{"two_factor_requirement_enabled":true}' | fx $s "orgs/Oppdiktet"
+echo '{"branch_policies":[{"name":"beta","type":"branch"},{"name":"main","type":"branch"}]}' \
+  | fx $s "repos/$r/environments/release/deployment-branch-policies"
+for e in "repos/$r/releases?per_page=1" "repos/$r/branches/beta" \
+         "repos/$r/contents/.github/workflows/release.yml" "repos/$r/vulnerability-alerts"; do
+  f="$tmp/fx/$s/$(printf '%s' "$e" | sed 's|/|__|g; s|?|_Q_|g')"
+  cp "$f" "$f.bak"; echo __NETTFEIL__ >"$f"
+  run_audit $s $r
+  assert "nettfeil på $e gir exit 2" test "$code" -eq 2
+  mv "$f.bak" "$f"
+done
+run_audit $s $r
+assert "uten nettfeil igjen 0 avvik" test "$code" -eq 0
+
+# Releaser finnes, men ingen release.yml: kriterium 4 kan ikke sjekkes, så avvik.
+f="$tmp/fx/$s/repos__Oppdiktet__app__contents__.github__workflows__release.yml"
+mv "$f" "$f.bak"
+run_audit $s $r
+assert "releaser uten release.yml gir avvik" has "AVVIK   release.yml"
+mv "$f.bak" "$f"
 
 # --- A4: apply-repo.sh uten --yes endrer ingenting.
 export FIXTURES="$tmp/fx/app-foer" GH_LOG="$tmp/apply.log"; : >"$GH_LOG"
@@ -217,5 +255,12 @@ assert "--yes setter environment release" w "PUT repos/Oppdiktet/app/environment
 assert "--yes legger til grenregler" w "POST repos/Oppdiktet/app/environments/release/deployment-branch-policies"
 assert "--yes slår på immutable releases" w "PUT repos/Oppdiktet/app/immutable-releases"
 assert "--yes endrer ikke org" bash -c "! grep -q 'WRITE .* orgs/' '$GH_LOG'"
+
+# Nettfeil når rulesets leses: ingen skrivekall, heller ikke med --yes (ellers et ruleset til).
+echo __NETTFEIL__ | fx app-foer "repos/Oppdiktet/app/rulesets"
+: >"$GH_LOG"
+set +e; "$root/scripts/apply-repo.sh" Oppdiktet/app --yes >"$out" 2>&1; code=$?; set -e
+assert "apply: nettfeil gir exit 2" test "$code" -eq 2
+assert "apply: nettfeil gir ingen skrivekall" hasnt_write
 
 exit "$fail"

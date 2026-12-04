@@ -55,7 +55,8 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 - **Lisens:** PolyForm Strict 1.0.0, rettighetshaver ClankerFarm.
 - **Releaser** i `prosjekter` tagges `<prosjekt>-vX.Y.Z`, og lages først når et prosjekt trenger det.
 - **`clanker-farm-standard`** forblir eget privat repo.
-- **Notater** committes i `notes/<oppgave>/`, er offentlige, og slettes i oppgavens siste PR.
+- **Notater** committes i `notes/<oppgave>/`, er offentlige i offentlige repoer, og slettes i
+  oppgavens siste PR.
 
 ## Bestemt 2026-12-03, sikkerhet (notes/github-sikkerhet)
 

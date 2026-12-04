@@ -14,7 +14,7 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | `templates/app/` | Filer å kopiere inn i et nytt offentlig repo eller en app: `CLAUDE.md`, `LICENSE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
 | `templates/forskning/` | Filer for et privat forskningsrepo: `ci.yml` med `gitleaks` og notebook-sjekk, `.gitattributes` for `nbstripout`, `README.md` med dataregler, `data/raw/`. |
 | `rulesets/main.json` | Ruleset for standardgrenen. |
-| `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. |
+| `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. Exit 1 ved avvik, 2 hvis GitHub ikke kunne leses (da er resultatet ukjent). |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
 | `claude/arbeidsvaner.md` | Felles arbeidsvaner for Claude, lest via `CLAUDE.md`. |
 | `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Sperre-hook i `hooks/`. |
@@ -42,7 +42,8 @@ Småprosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com
 **App (offentlig):**
 
 1. Kopier innholdet i `templates/app/` til roten av repoet. Tilpass `ci.yml` og
-   `dependabot.yml` til språket.
+   `dependabot.yml` til språket. Får repoet ikke releaser, slett `dependabot.yml`
+   (ukentlige versjonsoppdateringer er bare for apper med brukere).
 2. Push, og la `ci` kjøre én gang.
 3. Kjør `apply-repo.sh` (den tar med statussjekken `ci` i rulesetet når den har kjørt). Har
    repoet releaser, setter den også `beta`-ruleset, environment `release` og immutable

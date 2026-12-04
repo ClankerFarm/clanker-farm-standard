@@ -9,29 +9,45 @@ repo=${1:?Bruk: apply-repo.sh OWNER/REPO [--yes]}
 confirm=${2:-}
 root=$(cd "$(dirname "$0")/.." && pwd)
 
-r=$(gh api "repos/$repo")
+# fetch VAR STANDARD gh-api-argumenter: svaret i VAR, eller STANDARD ved 404 (finnes ikke).
+# Alle andre feil stopper skriptet, så en nettfeil aldri ser ut som «finnes ikke»
+# (da ville --yes laget et ruleset til i stedet for å oppdatere det som finnes).
+# gh skriver feilsvaret, med "status":"404", til stdout også med --jq.
+fetch() {
+  local var=$1 d=$2 out; shift 2
+  if out=$(gh api "$@" 2>/dev/null); then printf -v "$var" '%s' "$out"; return 0; fi
+  if [[ $out == *'"status":"404"'* ]]; then printf -v "$var" '%s' "$d"; return 0; fi
+  printf 'FEIL    kunne ikke lese %s (ikke 404: nettverk, rettigheter eller GitHub). Ingenting er endret i dette steget; kjør på nytt.\n' "$1" >&2
+  exit 2
+}
+
+fetch r '' "repos/$repo"
+[[ -n $r ]] || { echo "FEIL    fant ikke repoet $repo" >&2; exit 2; }
 visibility=$(jq -r .visibility <<<"$r")
 default_branch=$(jq -r .default_branch <<<"$r")
 
-# gh skriver feilsvaret til stdout også ved 404, så bruk utfallet, ikke `|| echo`.
-try() { local out; if out=$(gh api "$@" 2>/dev/null); then echo "$out"; fi; }
-
-ci_runs=$(try "repos/$repo/actions/workflows/ci.yml/runs?per_page=1" --jq .total_count)
+fetch ci_runs 0 "repos/$repo/actions/workflows/ci.yml/runs?per_page=1" --jq .total_count
 has_ci=false
 [[ "${ci_runs:-0}" -gt 0 ]] && has_ci=true
 
-ruleset_id=$(try "repos/$repo/rulesets" --jq '.[] | select(.name == "main") | .id')
-beta_ruleset_id=$(try "repos/$repo/rulesets" --jq '.[] | select(.name == "beta") | .id')
+# Rulesets brukes bare på offentlige repoer (Free); private kan svare 403 her.
+ruleset_id='' beta_ruleset_id=''
+if [[ "$visibility" == public ]]; then
+  fetch ruleset_id '' "repos/$repo/rulesets" --jq '.[] | select(.name == "main") | .id'
+  fetch beta_ruleset_id '' "repos/$repo/rulesets" --jq '.[] | select(.name == "beta") | .id'
+fi
 
 has_beta=false
-gh api "repos/$repo/branches/beta" --silent 2>/dev/null && has_beta=true
+fetch x __nei "repos/$repo/branches/beta" --jq .name
+[[ $x != __nei ]] && has_beta=true
 has_releases=false
-if gh api "repos/$repo/contents/.github/workflows/release.yml" --silent 2>/dev/null ||
-   [[ $(try "repos/$repo/releases?per_page=1" --jq length) -gt 0 ]]; then
+fetch x __nei "repos/$repo/contents/.github/workflows/release.yml"
+fetch n_releases 0 "repos/$repo/releases?per_page=1" --jq length
+if [[ $x != __nei ]] || ((n_releases > 0)); then
   has_releases=true
 fi
 release_branches=(main); $has_beta && release_branches+=(beta)
-twofa=$(try "orgs/${repo%%/*}" --jq '.two_factor_requirement_enabled')
+fetch twofa null "orgs/${repo%%/*}" --jq '.two_factor_requirement_enabled'
 
 echo "Plan for $repo ($visibility):"
 echo "  - merge-innstillinger: bare squash, PR-tittel/-tekst, slett gren, foreslå oppdatering"
@@ -101,8 +117,8 @@ fi
 if $has_releases; then
   gh api -X PUT "repos/$repo/environments/release" --silent --input - \
     <<<'{"deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}'
-  policies=$(try "repos/$repo/environments/release/deployment-branch-policies" \
-    --jq '.branch_policies[] | "\(.id) \(.type // "branch") \(.name)"')
+  fetch policies '' "repos/$repo/environments/release/deployment-branch-policies" \
+    --jq '.branch_policies[] | "\(.id) \(.type // "branch") \(.name)"'
   for b in "${release_branches[@]}"; do
     grep -q " branch $b\$" <<<"$policies" ||
       gh api -X POST "repos/$repo/environments/release/deployment-branch-policies" --silent \

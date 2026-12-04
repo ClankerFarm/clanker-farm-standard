@@ -9,7 +9,7 @@
 - Ikke `--no-verify` uten at du blir bedt om det.
 - Releaser lages bare av GitHub Actions. Claude lager aldri releaser for hånd, setter aldri
   secrets og endrer ikke organisasjonsinnstillinger; det gjør utvikleren. En privat nøkkel
-  lages og settes av utvikleren i egen terminal, og Claude ser den aldri.
+  lages og settes av utvikleren i egen terminal, og Claude skal aldri se den.
 - Stopper sperre-hooken en kommando: si hva utvikleren må gjøre selv. Ikke prøv en omvei.
 - Avvises en push for manglende token-scope: si det og be utvikleren kjøre
   `gh auth refresh -s <scope>`. Ikke bytt credential helper for å komme rundt det.
@@ -46,7 +46,7 @@
 
 ## Data og notebooks
 
-- Rådata i `data/raw/` endres aldri. Data i git bare etter reglene i
+- Rådata i `data/raw/` skal ikke endres. Data i git bare etter reglene i
   `docs/github-standard.md` (ingen persondata, delbar lisens, under ca. 50 MB).
 - Notebooks committes uten output. Feiler CI på det, kjør `nbstripout` på filen.
 
