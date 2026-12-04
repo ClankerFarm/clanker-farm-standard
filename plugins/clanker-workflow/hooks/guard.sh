@@ -13,6 +13,8 @@ fail() {
   exit 2
 }
 # Alle andre feil i sperren stopper også kallet (exit 1 ville sluppet det gjennom).
+# Kalles fra trap; shellcheck ser ikke det.
+# shellcheck disable=SC2329
 on_exit() { (($1 == 0 || $1 == 2)) || fail "uventet feil i sperren (exit $1)."; }
 trap 'on_exit $?' EXIT
 
