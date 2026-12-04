@@ -95,16 +95,21 @@ når workflowen har kjørt én gang.
 - Formatter og tester lokalt før PR.
 - Gå gjennom egen endring: hemmeligheter, data, tester og dokumentasjon oppdatert, samme
   feil andre steder.
-- Uavhengig sjekk før PR: en agent som bare leser, og som starter uten noe av forfatterens
-  kontekst, sjekker planen før den godkjennes, og hver slice før den committes.
+- Uavhengig sjekk på sporene Normal og Høy risiko: en agent som ikke kan skrive, og som ikke
+  får noe av forfatterens resonnement, sjekker planen før den godkjennes, hver slice før den
+  committes og hele endringen før PR.
 - Review: én automatisk gjennomgang per push. Svar på hvert funn med fiks, eller med bevis
   på at funnet ikke holder (fil:linje, en kjøring eller dokumentasjon). Stopp når en
-  gjennomgang ikke finner noe, eller etter tre runder. Har plattformen ingen automatisk
-  review, som GitLab, er hver runde en ny uavhengig agent.
+  gjennomgang ikke finner noe, eller etter tre runder. Er det ingen automatisk review
+  (plattformen mangler det, som GitLab, eller forespørselen ble ikke registrert), er hver
+  runde en ny uavhengig agent.
 - Kommentarer fra en kollega løses av kollegaen, ikke av den som svarer.
 - Merge bare når CI er grønn og siste gjennomgang har lest siste commit.
 - Notater fra arbeidsflyten committes i `notes/<oppgave>/` og er offentlige. De slettes i
   oppgavens siste PR; git-historikken beholder dem.
+- Læring skrives underveis i `notes/<oppgave>/learning.md`, én datert linje per hendelse. Før
+  notatene slettes, foreslås linjer som kan bli regler i denne standarden. Utvikleren
+  bestemmer.
 
 ## Regler for Claude
 

@@ -60,7 +60,8 @@ After the confirmation, and not before:
 - **Normal and High risk:** write `notes/<task>/plan.md` with a header (*Branch*, *Goal*,
   *What remains, in order* with `Next action: /cw-plan` as its first line, *Out of scope*,
   *Done* empty) and under *Decided*: the track and its trigger first, then one line per
-  decision with the date. Do not commit; `/cw-plan` commits.
+  decision with the date. End it with *Plan check* and *Review*, both empty; `/cw-plan`
+  and the reviews fill them. Do not commit; `/cw-plan` commits.
 - **Small:** a draft pull request description in the chat, with the decisions and the
   branch name, and `Next action: /cw-slice`. The Small track runs in one session from
   `/cw-grill` to `/cw-review small pr`.

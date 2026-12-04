@@ -18,19 +18,20 @@
 
 ## Review-runder
 
-- Én automatisk review per push. Fiks funn som holder, svar på de andre med begrunnelse i
-  tråden, løs trådene den automatiske reviewen åpnet, push og be om neste.
+- Én automatisk review per push. Fiks funn som holder, svar på de andre i tråden med bevis
+  (fil:linje, en kjøring eller dokumentasjon), ikke med en mening. Løs trådene den
+  automatiske reviewen åpnet, push og be om neste.
 - En tråd fra en kollega besvares, men løses av kollegaen.
 - Etter tredje runde: svar på funnene uten å pushe, og spør om dere skal avslutte, ta én
   runde til eller dele PR-en. Siste review må ha lest siste commit før merge.
-- Uavhengig sjekk underveis: `/cw-plan` lar en agent som bare leser og starter uten
-  kontekst, sjekke planen mot koden (fakta, sporbarhet, testbarhet, antagelser).
-  `/cw-slice` lar en slik agent sjekke diffen før hver commit. Agenten får bare
-  oppgaveteksten, `CLAUDE.md` og diffen, ikke forfatterens resonnement.
-- Et funn som ikke tas, avvises med bevis (fil:linje, en kjøring eller dokumentasjon),
-  ikke med en mening.
-- Uten automatisk review på plattformen (GitLab) er hver runde en ny uavhengig agent på hele
-  diffen. Funnene skrives i planen og postes bare på PR-en når utvikleren ber om det.
+- Uavhengig sjekk på sporene Normal og Høy risiko: en agent av en type uten skrivetilgang
+  (ikke en fork) får ingenting av forfatterens resonnement. I `/cw-plan` får den planen og
+  stien til koden, og sjekker fakta, sporbarhet, testbarhet og antagelser. I `/cw-slice` får
+  den slicen, `CLAUDE.md` og diffen før hver commit, høyst to runder per slice. I
+  `/cw-review` får den hele diffen og planen før PR.
+- Er det ingen automatisk review (plattformen mangler det, som GitLab, eller forespørselen ble
+  ikke registrert), er hver runde en ny uavhengig agent på hele diffen. Funnene skrives i
+  planen og postes bare på PR-en når utvikleren ber om det.
 
 ## Én fil, én gren
 
@@ -43,7 +44,7 @@
 ## Notater i `notes/`
 
 - Arbeidsflyten committer plan, trial og læring i `notes/<oppgave>/` i roten av repoet.
-- Læring skrives underveis i `notes/<oppgave>/laering.md`, én datert linje per hendelse: hva
+- Læring skrives underveis i `notes/<oppgave>/learning.md`, én datert linje per hendelse: hva
   som skjedde og hva vi gjør annerledes neste gang. Det gjelder når en antagelse var feil, når
   en review fant en klasse feil, og når en slice stopper. Før notatene slettes, foreslår
   `/cw-review` hvilke linjer som skal inn i denne filen. Utvikleren bestemmer.

@@ -42,9 +42,11 @@ Add the steps to *What remains, in order*: one line per slice, then `/cw-trial`,
 
 ## Plan check
 
-Before you show the plan, start one sub-agent that only reads, with a fresh context. Give
-it `notes/<task>/plan.md` and the path to the code the plan is about. It reports with
-evidence (file:line, or the section of the plan) and severity on four points:
+Before you show the plan, start one sub-agent of a type without Edit or Write
+(`Explore`), never a fork. Its prompt holds only the path to `notes/<task>/plan.md` and
+the path to the code the plan is about: none of your own reasoning. It reports with
+evidence (file:line, or the section of the plan) and severity (**blocker**: the plan
+cannot be followed or a case cannot pass; **should fix**; **note**) on four points:
 
 1. **Facts:** each statement about the code (file, line, count, name, behaviour) checked
    against the code, with the right value where it is wrong.
@@ -55,9 +57,11 @@ evidence (file:line, or the section of the plan) and severity on four points:
    the source) or unverified. An unverified one that a slice depends on is tested by an
    earlier slice or a spike.
 
-Fix the blockers and what should be fixed. Write the check's result under *Plan check* in
-the plan, one line each for what was fixed and what was left, with the reason. Mistakes
-the check found go in `notes/<task>/laering.md`, one dated line each.
+Fix the blockers and what should be fixed. A fix that changes a line under *Decided* is a
+question for the developer, asked as `/cw-grill` does, not a fix you make. Write the
+check's result under *Plan check* in the plan, one line each for what was fixed and what
+was left, with the evidence. A class of mistake the check found gets one dated line in
+`notes/<task>/learning.md`.
 
 ## Approval
 
@@ -65,7 +69,8 @@ Show the plan as a short summary: criteria, test cases by category, slices with 
 HITL and their blockers, limits. Fix what the developer asks for. When they approve:
 
 1. Create the branch from `origin/main` (name from *Branch*) and switch to it.
-2. Set `Next action: /cw-slice 1`, commit `notes/<task>/plan.md` and push.
+2. Set `Next action: /cw-slice 1`, commit `notes/<task>/plan.md` and
+   `notes/<task>/learning.md` if it exists, and push.
 
 If the repository wants plans reviewed, open a draft pull request now instead, and start
 slicing when it is approved.
