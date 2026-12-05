@@ -18,7 +18,8 @@
 
 ## PR-er
 
-- PR-er skrives på engelsk: tittel og beskrivelse. De blir squash-commiten på `main`.
+- PR-er skrives på engelsk: tittel, beskrivelse, commit-meldinger og svar i review-tråder.
+  Tittel og beskrivelse blir squash-commiten på `main`.
 
 ## Review-runder
 
