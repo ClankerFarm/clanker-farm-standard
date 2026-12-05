@@ -45,7 +45,8 @@ Add the steps to *What remains, in order*: one line per slice, then `/cw-trial`,
 Show the plan as a short summary: criteria, test cases by category, slices with AFK or
 HITL and their blockers, limits. Fix what the developer asks for. When they approve:
 
-1. Create the branch from `origin/main` (name from *Branch*) and switch to it.
+1. Create the branch from `origin/main` (name from *Branch*; if that number is taken by now,
+   take the next free one and update *Branch*), switch to it and push it.
 2. Set `Next action: /cw-slice 1`, commit `notes/<task>/plan.md` and push.
 
 If the repository wants plans reviewed, open a draft pull request now instead, and start

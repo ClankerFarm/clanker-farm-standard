@@ -108,6 +108,10 @@ når workflowen har kjørt én gang.
 ## Arbeidsflyt
 
 - Én gren per endring, én PR per gren, med `main` som base.
+- Grener heter `NNNN-navn` (f.eks. `0003-ny-meny`): fire sifre som teller per repo fra `0000`,
+  så små bokstaver a-z, tall og bindestreker. Grener fra Dependabot er unntatt.
+  `scripts/neste-gren.sh NAVN` gir neste navn. Steget `grennavn` i `ci` stopper en PR med feil
+  format eller et nummer som er brukt av en annen PR ✓.
 - PR-beskrivelsen begynner med hva endringen gjør, i en setning som gir mening uten
   kontekst.
 - Formatter og tester lokalt før PR.
