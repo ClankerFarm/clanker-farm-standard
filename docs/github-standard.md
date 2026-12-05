@@ -44,6 +44,12 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 - Lisens: PolyForm Strict 1.0.0 med ClankerFarm som rettighetshaver (`templates/LICENSE.md`).
   Andre kan laste ned og bruke, ikke endre eller dele videre.
 - Releaser i et repo med flere prosjekter tagges `<prosjekt>-vX.Y.Z`.
+- Nytt eget repo lages med `scripts/new-repo.sh NAVN`: malene, første push og innstillingene i
+  ett.
+- **Unntak, kopi av andres prosjekt** (for eksempel siril, kopi av Siril under GPL-3): beholder
+  upstream-lisensen og upstream-standardgrenen, så endringer kan sendes tilbake. Ikke bytt til
+  PolyForm. Resten av standarden gjelder, og avvik `audit-repo.sh` melder om lisens eller
+  standardgren er da ventet.
 
 ## Innhold i hvert repo ✓
 
@@ -52,6 +58,18 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 - `CLAUDE.md` (mal i `templates/`).
 - `.github/dependabot.yml` og `.github/workflows/ci.yml`.
 - Offentlige repoer: `LICENSE.md` (PolyForm Strict) og `SECURITY.md`.
+
+## Organisasjonen
+
+Settes én gang i organisasjonens innstillinger på GitHub, så nye repoer starter riktig også
+før `apply-repo.sh` har kjørt:
+
+- *Settings → Code security → Configurations:* bruk *GitHub recommended* på alle repoer og sett
+  den som standard for nye repoer (Dependabot, secret scanning, push protection).
+- *Settings → Actions → General → Workflow permissions:* *Read repository contents*, og slå av
+  *Allow GitHub Actions to create and approve pull requests*.
+- `scripts/audit-org.sh` sjekker alle repoer som ikke er arkivert. Kjør den når et repo er
+  lagt til, og ellers av og til.
 
 ## Repoinnstillinger ✓
 
