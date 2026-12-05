@@ -17,6 +17,7 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. Exit 1 ved avvik, 2 hvis GitHub ikke kunne leses (da er resultatet ukjent). |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
 | `scripts/audit-org.sh` | Kjører `audit-repo.sh` på alle repoer i organisasjonen. Endrer ingenting. |
+| `scripts/neste-gren.sh` | Skriver neste grennavn, `NNNN-navn`, for repoet du står i. |
 | `scripts/new-repo.sh` | Lager et nytt offentlig app-repo etter standarden (`templates/app/`). Viser planen, krever `--yes`. |
 | `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Hooks i `hooks/`: én laster arbeidsvanene inn i hver økt, sperre-hooken stopper kommandoer som er vanskelige å angre. |
 | `plugins/clanker-workflow/arbeidsvaner.md` | Felles arbeidsvaner for Claude. |

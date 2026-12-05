@@ -154,9 +154,10 @@ done
 if $has_releases; then
   if exists .github/dependabot.yml; then ok "fil .github/dependabot.yml"; else bad "fil .github/dependabot.yml" mangler finnes; fi
 fi
+raw ci .github/workflows/ci.yml
+if grep -q 'name: grennavn' <<<"$ci"; then ok "ci sjekker grennavn"; else bad "ci sjekker grennavn" mangler finnes; fi
 # Private repoer har ikke secret scanning på Free; gitleaks i CI erstatter den.
 if [[ "$visibility" != public ]]; then
-  raw ci .github/workflows/ci.yml
   # Et steg som kjører gitleaks, ikke bare ordet (en kommentar teller ikke).
   if grep -vE '^[[:space:]]*#' <<<"$ci" | grep -qE 'gitleaks"?[[:space:]]+(git|detect|dir|protect)([[:space:]]|$)|uses:[[:space:]]*gitleaks/gitleaks-action'; then
     ok "gitleaks-jobb i ci.yml"

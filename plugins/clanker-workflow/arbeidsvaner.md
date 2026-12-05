@@ -30,6 +30,20 @@
 
 ## Én fil, én gren
 
+- Grener heter `NNNN-navn`: fire sifre, bindestrek, og et navn med små bokstaver a-z, tall og
+  bindestreker, f.eks. `0003-ny-meny`. Nummeret teller per repo fra `0000`, og hver ny gren får
+  neste nummer. Unntak: grener Dependabot lager. CI-sjekken `ci` stopper en PR med feil navn eller
+  et nummer som er brukt før. Finn navnet slik, i repoet, før grenen lages:
+
+  ```bash
+  siste=$( { git ls-remote --heads origin | sed 's|.*refs/heads/||'
+             gh api "repos/{owner}/{repo}/pulls?state=all&per_page=100" --paginate --jq '.[].head.ref'
+           } | grep -oE '^[0-9]{4}-' | tr -d - | sort -n | tail -1 || true)
+  printf '%04d-%s\n' "$(( ${siste:+10#$siste + 1} ))" NAVN
+  ```
+
+  Lag grenen og push den med en gang, så nummeret er tatt før noen andre regner ut sitt.
+
 - Kjør en oppgave som én gren med slices etter hverandre. Parallelliser bare med
   sub-agenter som leser, og uavhengige testkjøringer. Foreslår du parallelle grener: oppgi
   kostnaden i PR-er og review-runder mot tiden spart.

@@ -86,7 +86,7 @@ common() { # scenario repo synlighet
   for f in README.md .gitignore CLAUDE.md SECURITY.md .github/dependabot.yml; do
     echo "oppdiktet" | fx "$s" "repos/$r/contents/$f"
   done
-  printf 'name: ci\njobs:\n  ci:\n    runs-on: ubuntu-latest\n' | fx "$s" "repos/$r/contents/.github/workflows/ci.yml"
+  printf 'name: ci\njobs:\n  ci:\n    runs-on: ubuntu-latest\n    steps:\n      - name: grennavn\n' | fx "$s" "repos/$r/contents/.github/workflows/ci.yml"
 }
 rules_all='[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"required_linear_history"},{"type":"pull_request"},{"type":"required_status_checks"}]'
 
@@ -184,6 +184,10 @@ rm "$tmp/fx/$s/repos__Oppdiktet__forskning-x__contents__.github__dependabot.yml"
 fx $s "repos/$r/contents/.github/workflows/ci.yml" <<'EOF'
 name: ci
 jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: grennavn
   gitleaks:
     runs-on: ubuntu-latest
     steps:
@@ -197,10 +201,12 @@ assert "A3 gitleaks-jobb sjekket" has "OK      gitleaks-jobb i ci.yml"
 assert "A3 .gitignore sjekket" has "OK      fil .gitignore"
 assert "A3 ingen releaser: ingen release-sjekker" hasnt "environment release"
 assert "A3 dependabot.yml ikke påkrevd uten releaser" hasnt "AVVIK   fil .github/dependabot.yml"
+assert "A3 grennavn-steget sjekket" has "OK      ci sjekker grennavn"
 
 printf 'name: ci\njobs:\n  ci:\n    runs-on: ubuntu-latest\n' | fx $s "repos/$r/contents/.github/workflows/ci.yml"
 run_audit $s $r
 assert "A3 privat uten gitleaks gir avvik" has "AVVIK   gitleaks-jobb i ci.yml"
+assert "A3 ci uten grennavn gir avvik" has "AVVIK   ci sjekker grennavn"
 
 printf 'name: ci\n# TODO: gitleaks\njobs:\n  ci:\n    runs-on: ubuntu-latest\n' \
   | fx $s "repos/$r/contents/.github/workflows/ci.yml"
