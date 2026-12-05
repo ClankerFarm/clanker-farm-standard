@@ -15,8 +15,8 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | `rulesets/main.json` | Ruleset for standardgrenen. |
 | `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
-| `claude/arbeidsvaner.md` | Felles arbeidsvaner for Claude, lest via `CLAUDE.md`. |
-| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. |
+| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`, og en hook som laster arbeidsvanene inn i hver økt. |
+| `plugins/clanker-workflow/arbeidsvaner.md` | Felles arbeidsvaner for Claude. |
 
 ## Sjekke og rette et repo
 
@@ -40,15 +40,37 @@ Nye prosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com
 2. Push, og la `ci` kjøre én gang.
 3. Kjør `apply-repo.sh` (den tar med statussjekken `ci` i rulesetet når den har kjørt).
 
-## Installere arbeidsflyten i Claude Code
+## Arbeidsflyten i Claude Code
+
+Pluginen `clanker-workflow` gir skillene `/cw-grill` osv. og en hook som laster
+[arbeidsvanene](plugins/clanker-workflow/arbeidsvaner.md) inn i starten av hver økt, også
+etter `/clear` og komprimering. Reglene gjelder da uten at noen ber om dem.
+
+Hvert medlem installerer den én gang, på kontoen sin, ikke per repo:
+
+**Skyøkter (claude.ai/code og Claude-appen):** gå til
+[claude.ai/customize/plugins](https://claude.ai/customize/plugins), legg til markedsplassen
+`ClankerFarm/clanker-farm-standard` og skru på `clanker-workflow`. Gjelder alle nye skyøkter,
+med eller uten repo.
+
+**Egen maskin (Claude Code i terminal eller desktop):**
 
 ```bash
 claude plugin marketplace add ClankerFarm/clanker-farm-standard
 ```
 
 ```bash
-claude plugin install clanker-workflow@clanker-farm
+claude plugin install clanker-workflow@clanker-farm --scope user
 ```
+
+Oppdatere til siste versjon:
+
+```bash
+claude plugin marketplace update clanker-farm
+```
+
+En plugin som bare er nevnt i et repos `.claude/settings.json` lastes ikke inn i skyøkter, så
+det brukes ikke. Repoet er offentlig, så alle kan hente markedsplassen uten egen tilgang.
 
 Skills kalles da som `/cw-grill <oppgave>` osv. (full form: `/clanker-workflow:cw-grill`). Prefikset `cw-` gjør at navnene ikke kolliderer med innebygde kommandoer som `/plan`, `/review` og `/resume`.
 

@@ -104,4 +104,6 @@ når workflowen har kjørt én gang.
 
 ## Regler for Claude
 
-Står i `claude/arbeidsvaner.md`, og hvert repos `CLAUDE.md` henviser dit.
+Står i `plugins/clanker-workflow/arbeidsvaner.md`. Hvert medlem installerer pluginen
+`clanker-workflow` (se README), og dens hook laster reglene inn i starten av hver økt. Hvert
+repos `CLAUDE.md` har et kort utdrag og henviser dit.
