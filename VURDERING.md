@@ -15,7 +15,7 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 | `ci.yml` og `dependabot.yml` | `templates/.github/` | SHA-ene er slått opp og satt inn (checkout v7.0.1, setup-python v7.1.0). |
 | Hemmeligheter, data, Claude-regler | `docs/github-standard.md`, `templates/CLAUDE.md` | Uendret i innhold. |
 | Arbeidsflyten `/cw-grill` → `/cw-plan` → `/cw-slice` → `/cw-trial` → `/cw-review` → `/cw-handoff`, `/cw-resume` | `plugins/clanker-workflow/` | Pakket som Claude Code-plugin, så alle installerer samme versjon. |
-| Minnefilene om review-runder, én gren, slice/trial, prosa i tester | `claude/arbeidsvaner.md` | Slått sammen til én fil som repoenes `CLAUDE.md` peker til. |
+| Minnefilene om review-runder, én gren, slice/trial, prosa i tester | `plugins/clanker-workflow/arbeidsvaner.md` | Slått sammen til én fil som repoenes `CLAUDE.md` peker til. |
 
 ## Endret
 
@@ -44,7 +44,7 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
   hjemme i hver persons eget oppsett, ikke i organisasjonens standard.
 - **`one-review-per-push` som eget minne.** Innholdet står allerede i `/cw-review`.
 - **`plan-to-implementation` som eget minne.** Står i `/cw-plan` og `/cw-handoff`; de to
-  nyttige linjene (rydd opp, start fra fersk `main`) er tatt inn i `claude/arbeidsvaner.md`.
+  nyttige linjene (rydd opp, start fra fersk `main`) er tatt inn i `plugins/clanker-workflow/arbeidsvaner.md`.
 
 ## Bestemt 2026-12-03
 

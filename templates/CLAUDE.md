@@ -7,8 +7,9 @@
 - Linter: <!-- f.eks. `ruff check .` -->
 - Tester: <!-- f.eks. `pytest` -->
 
-Følg ClankerFarm-standarden:
-https://github.com/ClankerFarm/clanker-farm-standard/blob/main/claude/arbeidsvaner.md
+Følg ClankerFarm-standarden. Pluginen `clanker-workflow` laster arbeidsvanene inn i starten av
+hver økt:
+https://github.com/ClankerFarm/clanker-farm-standard/blob/main/plugins/clanker-workflow/arbeidsvaner.md
 
 Kort:
 - Spør før push til `main`, merge, sletting, endring av innstillinger og publisering.
