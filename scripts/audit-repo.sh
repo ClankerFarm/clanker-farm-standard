@@ -64,6 +64,8 @@ fi
 for f in README.md .gitignore CLAUDE.md .github/dependabot.yml .github/workflows/ci.yml; do
   if exists "$f"; then ok "fil $f"; else bad "fil $f" mangler finnes; fi
 done
+ci_yml=$(try '' "repos/$repo/contents/.github/workflows/ci.yml" --jq .content | base64 -d 2>/dev/null || true)
+if grep -q 'name: grennavn' <<<"$ci_yml"; then ok "ci sjekker grennavn"; else bad "ci sjekker grennavn" mangler finnes; fi
 if [[ "$visibility" == public ]]; then
   check "lisens" "$(get 'if .license then "ja" else "nei" end')" ja
   if exists SECURITY.md || exists .github/SECURITY.md; then ok "fil SECURITY.md"; else bad "fil SECURITY.md" mangler finnes; fi
