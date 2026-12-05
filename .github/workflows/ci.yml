@@ -9,7 +9,7 @@ permissions:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,3 +39,28 @@ jobs:
         run: shellcheck scripts/*.sh plugins/*/hooks/*.sh
       - name: JSON er gyldig
         run: for f in rulesets/*.json .claude-plugin/*.json plugins/*/.claude-plugin/*.json plugins/*/hooks/*.json; do jq empty "$f"; done
+      - name: Sperre-hooken
+        run: scripts/test-guard.sh
+      - name: audit- og apply-skriptene (falsk gh)
+        run: scripts/test-audit.sh
+      - name: Malene (notebook-sjekk og gitleaks)
+        run: scripts/test-templates.sh
+  # Repoet er privat: ingen secret scanning på Free. Samme jobb som i templates/forskning.
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: gitleaks
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose .

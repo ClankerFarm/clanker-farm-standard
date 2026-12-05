@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lager et nytt offentlig repo i ClankerFarm etter standarden: filene i templates/,
+# Lager et nytt offentlig app-repo i ClankerFarm etter standarden: filene i templates/app/,
 # første push til main, og innstillingene via apply-repo.sh (som leser tilbake etterpå).
 # Uten --yes viser skriptet bare planen.
 # Bruk: scripts/new-repo.sh NAVN [--yes]
@@ -22,7 +22,7 @@ fi
 
 echo "Plan for $repo:"
 echo "  - opprett offentlig repo"
-echo "  - første commit på main: innholdet i templates/ og en README.md"
+echo "  - første commit på main: innholdet i templates/app/ og en README.md"
 echo "  - innstillinger og ruleset med apply-repo.sh"
 echo
 echo "Husk: nye prosjekter skal som hovedregel være en mappe i $org/prosjekter."
@@ -41,7 +41,7 @@ gh repo create "$repo" --public
 gh repo clone "$repo" "$tmp/$name" -- --quiet
 cd "$tmp/$name"
 git checkout -q -B main
-cp -R "$root/templates/." .
+cp -R "$root/templates/app/." .
 printf '# %s\n\n<!-- Hva, hvordan bygge, teste og kjøre, og hvilken formatter. -->\n' "$name" > README.md
 git add -A
 git commit -q -m "Start fra ClankerFarm-standarden"

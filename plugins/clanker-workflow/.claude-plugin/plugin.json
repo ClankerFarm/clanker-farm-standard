@@ -1,5 +1,5 @@
 {
   "name": "clanker-workflow",
   "version": "0.5.0",
-  "description": "ClankerFarm-arbeidsflyt for Claude Code: /cw-grill, /cw-plan, /cw-slice, /cw-trial, /cw-review, /cw-handoff, /cw-resume, og arbeidsvanene lastet inn i hver økt."
+  "description": "ClankerFarm-arbeidsflyt for Claude Code: /cw-grill, /cw-plan, /cw-slice, /cw-trial, /cw-review, /cw-handoff, /cw-resume, og arbeidsvanene lastet inn i hver økt. Sperre-hook som stopper handlinger som er vanskelige å angre."
 }
