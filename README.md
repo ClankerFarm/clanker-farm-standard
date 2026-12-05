@@ -15,6 +15,8 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | `rulesets/main.json` | Ruleset for standardgrenen. |
 | `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
+| `scripts/audit-org.sh` | Kjører `audit-repo.sh` på alle repoer i organisasjonen. Endrer ingenting. |
+| `scripts/new-repo.sh` | Lager et nytt repo etter standarden. Viser planen, krever `--yes`. |
 | `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`, og en hook som laster arbeidsvanene inn i hver økt. |
 | `plugins/clanker-workflow/arbeidsvaner.md` | Felles arbeidsvaner for Claude. |
 
@@ -33,12 +35,21 @@ scripts/apply-repo.sh ClankerFarm/REPO --yes    # gjør det, og kjører audit et
 
 ## Nytt repo
 
-Nye prosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter) (se README der). Eget repo bare når noe er bundet til repoet, som releaser en app oppdaterer seg fra.
+Nye prosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter) (se README der), og arver da alt fra det repoet. Eget repo bare når noe er bundet til repoet, som releaser en app oppdaterer seg fra:
 
-1. Kopier innholdet i `templates/` til roten av repoet. Tilpass `ci.yml` og
-   `dependabot.yml` til språket.
-2. Push, og la `ci` kjøre én gang.
-3. Kjør `apply-repo.sh` (den tar med statussjekken `ci` i rulesetet når den har kjørt).
+```bash
+scripts/new-repo.sh NAVN          # viser planen
+scripts/new-repo.sh NAVN --yes    # lager repoet, pusher malene, setter innstillingene
+```
+
+Fyll så inn `CLAUDE.md` og `README.md`, og tilpass `ci.yml` og `dependabot.yml` til språket
+(malen er for Python) i første PR.
+
+## Sjekke alle repoer
+
+```bash
+scripts/audit-org.sh
+```
 
 ## Arbeidsflyten i Claude Code
 
