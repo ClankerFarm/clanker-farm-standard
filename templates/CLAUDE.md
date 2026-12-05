@@ -14,5 +14,6 @@ https://github.com/ClankerFarm/clanker-farm-standard/blob/main/plugins/clanker-w
 Kort:
 - Spør før push til `main`, merge, sletting, endring av innstillinger og publisering.
 - Commit og push bare når du blir bedt om det; lag gren først hvis du står på `main`.
+- PR-er skrives på engelsk: tittel og beskrivelse.
 - Aldri hemmeligheter eller ekte persondata i repo, kommandoer eller svar. Testdata er oppdiktet.
 - Les tilstanden tilbake etter en endring.

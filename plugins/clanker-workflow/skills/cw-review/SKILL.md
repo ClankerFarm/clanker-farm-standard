@@ -45,9 +45,10 @@ A finding you do not take becomes a line in the pull request description, with a
 
 Only after steps 1 and 2 are clean, and the developer has done the manual check:
 
-- Open it with `gh pr create --base main`. The description opens with what the change
-  does, in a sentence that makes sense without context, then open questions. Nothing
-  about its review. One paragraph per line. Read it back after opening.
+- Open it with `gh pr create --base main`. Title and description are in English. The
+  description opens with what the change does, in a sentence that makes sense without
+  context, then open questions. Nothing about its review. One paragraph per line. Read
+  it back after opening.
 - Review rounds: ask for one automated review after each push. When it comes back, fix
   each finding that holds, answer the others with why in their thread, resolve the
   threads the automated reviewer opened, push and ask again. A thread a colleague opened
