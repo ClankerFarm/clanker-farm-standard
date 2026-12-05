@@ -60,6 +60,12 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
   rettighetshaver (`templates/app/LICENSE.md`). Andre kan laste ned og bruke, ikke endre
   eller dele videre. Forskningskode får lisens når den publiseres.
 - Releaser i et repo med flere prosjekter tagges `<prosjekt>-vX.Y.Z`.
+- Nytt eget repo lages med `scripts/new-repo.sh NAVN`: malene, første push og innstillingene i
+  ett.
+- **Unntak, kopi av andres prosjekt** (for eksempel siril, kopi av Siril under GPL-3): beholder
+  upstream-lisensen og upstream-standardgrenen, så endringer kan sendes tilbake. Ikke bytt til
+  PolyForm. Resten av standarden gjelder, og avvik `audit-repo.sh` melder om lisens eller
+  standardgren er da ventet.
 
 ## Innhold i hvert repo ✓
 
@@ -73,6 +79,18 @@ forskning. Et repo fra `templates/app/` uten releaser sletter `dependabot.yml`.
 - `.github/workflows/ci.yml`. Private repoer: med en `gitleaks`-jobb.
 - Apper med releaser: `.github/dependabot.yml`.
 - Offentlige repoer: `LICENSE.md` (PolyForm Strict) og `SECURITY.md`.
+
+## Organisasjonen
+
+Settes én gang i organisasjonens innstillinger på GitHub, så nye repoer starter riktig også
+før `apply-repo.sh` har kjørt:
+
+- *Settings → Code security → Configurations:* bruk *GitHub recommended* på alle repoer og sett
+  den som standard for nye repoer (Dependabot, secret scanning, push protection).
+- *Settings → Actions → General → Workflow permissions:* *Read repository contents*, og slå av
+  *Allow GitHub Actions to create and approve pull requests*.
+- `scripts/audit-org.sh` sjekker alle repoer som ikke er arkivert. Kjør den når et repo er
+  lagt til, og ellers av og til.
 
 ## Repoinnstillinger ✓
 
