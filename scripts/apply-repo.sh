@@ -27,6 +27,16 @@ fetch r '' "repos/$repo"
 [[ -n $r ]] || { echo "FEIL    fant ikke repoet $repo" >&2; exit 2; }
 visibility=$(jq -r .visibility <<<"$r")
 default_branch=$(jq -r .default_branch <<<"$r")
+# Kopier av andres prosjekt (unntaket i docs/github-standard.md): lista i rulesets/.
+# Navnet slik GitHub skriver det, og uten å skille store og små bokstaver, som GitHub.
+# Mangler lista, stopper skriptet: ellers ville unntaket stille falle bort.
+kopier=${UPSTREAM_KOPIER:-$root/rulesets/upstream-kopier.txt}
+[[ -r $kopier ]] || { echo "FEIL    fant ikke lista over upstream-kopier: $kopier" >&2; exit 2; }
+full_name=$(jq -r '.full_name // empty' <<<"$r"); full_name=${full_name:-$repo}
+upstream=false
+if grep -vE '^[[:space:]]*(#|$)' "$kopier" | grep -qixF "$full_name"; then
+  upstream=true
+fi
 
 fetch ci_runs 0 "repos/$repo/actions/workflows/ci.yml/runs?per_page=1" --jq .total_count
 has_ci=false
@@ -52,7 +62,12 @@ release_branches=(main); $has_beta && release_branches+=(beta)
 fetch twofa null "orgs/${repo%%/*}" --jq '.two_factor_requirement_enabled'
 
 echo "Plan for $repo ($visibility):"
-echo "  - merge-innstillinger: bare squash, PR-tittel/-tekst, slett gren, foreslå oppdatering"
+if $upstream; then
+  echo "  - upstream-kopi: squash og merge-commit tillatt, ingen krav om lineær historikk"
+  echo "  - merge-innstillinger: PR-tittel/-tekst ved squash, slett gren, foreslå oppdatering"
+else
+  echo "  - merge-innstillinger: bare squash, PR-tittel/-tekst, slett gren, foreslå oppdatering"
+fi
 echo "  - Actions: GITHUB_TOKEN kun lesing, kan ikke godkjenne PR"
 echo "  - Dependabot alerts og security updates på"
 if [[ "$visibility" == public ]]; then
@@ -71,7 +86,7 @@ if $has_releases; then
 fi
 [[ "$twofa" == true ]] || echo "  ! 2FA kreves ikke i organisasjonen. En eier slår det på i innstillingene," \
   "når 'orgs/${repo%%/*}/members?filter=2fa_disabled' er tom. Skriptet endrer ikke organisasjonen."
-[[ "$default_branch" == main ]] || echo "  ! standardgren er '$default_branch'. Gi den nytt navn for hånd; skriptet gjør det ikke."
+$upstream || [[ "$default_branch" == main ]] || echo "  ! standardgren er '$default_branch'. Gi den nytt navn for hånd; skriptet gjør det ikke."
 
 if [[ "$confirm" != --yes ]]; then
   echo
@@ -80,7 +95,7 @@ if [[ "$confirm" != --yes ]]; then
 fi
 
 gh api -X PATCH "repos/$repo" --silent \
-  -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
+  -F allow_squash_merge=true -F allow_merge_commit="$upstream" -F allow_rebase_merge=false \
   -F delete_branch_on_merge=true -F allow_update_branch=true \
   -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
 
@@ -98,9 +113,13 @@ if [[ "$visibility" == public ]]; then
 EOF
   gh api -X PUT "repos/$repo/private-vulnerability-reporting" --silent
 
-  body=$(jq --argjson ci "$has_ci" \
-    'if $ci then . else .rules |= map(select(.type != "required_status_checks")) end' \
-    "$root/rulesets/main.json")
+  body=$(jq --argjson ci "$has_ci" --argjson up "$upstream" '
+    (if $ci then . else .rules |= map(select(.type != "required_status_checks")) end)
+    | if $up then
+        .rules |= (map(select(.type != "required_linear_history"))
+          | map(if .type == "pull_request"
+                then .parameters.allowed_merge_methods = ["squash", "merge"] else . end))
+      else . end' "$root/rulesets/main.json")
   if [[ -n "$ruleset_id" ]]; then
     gh api -X PUT "repos/$repo/rulesets/$ruleset_id" --silent --input - <<<"$body"
   else

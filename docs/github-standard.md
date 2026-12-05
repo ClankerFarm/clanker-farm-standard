@@ -62,10 +62,17 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 - Releaser i et repo med flere prosjekter tagges `<prosjekt>-vX.Y.Z`.
 - Nytt eget repo lages med `scripts/new-repo.sh NAVN`: malene, første push og innstillingene i
   ett.
-- **Unntak, kopi av andres prosjekt** (for eksempel siril, kopi av Siril under GPL-3): beholder
-  upstream-lisensen og upstream-standardgrenen, så endringer kan sendes tilbake. Ikke bytt til
-  PolyForm. Resten av standarden gjelder, og avvik `audit-repo.sh` melder om lisens eller
-  standardgren er da ventet.
+- **Unntak, kopi av andres prosjekt** (for eksempel siril, kopi av Siril under GPL-3), listet i
+  `rulesets/upstream-kopier.txt`:
+  - upstream-lisensen og upstream-standardgrenen beholdes, så endringer kan sendes tilbake.
+    Ikke bytt til PolyForm;
+  - merge-commit er tillatt i tillegg til squash, og rulesetet krever ikke lineær historikk.
+    Endringer fra upstream hentes inn med en PR som merges med merge-commit, så historikken
+    deres blir med. Egne endringer bør squashes som ellers; rulesetet tillater begge, så det
+    er opp til den som merger;
+  - resten av rulesetet gjelder: PR kreves, statussjekken `ci`, ingen force push eller sletting.
+  `apply-repo.sh` og `audit-repo.sh` leser lista og setter og sjekker unntaket. Resten av
+  standarden gjelder.
 
 ## Innhold i hvert repo ✓
 
@@ -97,7 +104,7 @@ før `apply-repo.sh` har kjørt:
 | Innstilling | Verdi |
 |---|---|
 | Standardgren | `main` |
-| Merge-metoder | bare squash |
+| Merge-metoder | bare squash (upstream-kopier: også merge-commit) |
 | Squash-commit | tittel fra PR-tittel, tekst fra PR-beskrivelse |
 | Slett gren etter merge | på |
 | Foreslå oppdatering av PR-gren | på |
@@ -108,7 +115,7 @@ før `apply-repo.sh` har kjørt:
 `rulesets/main.json`: PR kreves, 0 godkjenninger, alle samtaler løst, bare squash, ingen
 force push eller sletting, lineær historikk, ingen bypass. Statussjekken `ci` legges til
 når workflowen har kjørt én gang. Finnes grenen `beta`, får den et eget ruleset med samme
-regler.
+regler. For upstream-kopier fjernes lineær historikk, og merge-commit er tillatt i PR-regelen.
 
 ## Releaser ✓ (repoer med releaser)
 

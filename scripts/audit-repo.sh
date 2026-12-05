@@ -6,6 +6,7 @@
 set -euo pipefail
 
 repo=${1:?Bruk: audit-repo.sh OWNER/REPO}
+root=$(cd "$(dirname "$0")/.." && pwd)
 fail=0
 
 ok()   { printf 'OK      %s\n' "$1"; }
@@ -24,7 +25,7 @@ fetch() {
 }
 exists() { local x; fetch x __nei "repos/$repo/contents/$1"; [[ $x != __nei ]]; }
 # Variabler som fetch setter (shellcheck ser ikke printf -v).
-x='' n_releases='' twofa='' w='' rules='' env='' names='' yml='' ci=''
+x='' n_releases='' twofa='' w='' rules='' methods='' env='' names='' yml='' ci=''
 raw() { fetch "$1" __nei -H "Accept: application/vnd.github.raw+json" "repos/$repo/contents/$2"; }
 
 fetch r '' "repos/$repo"
@@ -33,6 +34,17 @@ get() { jq -r "$1" <<<"$r"; }
 visibility=$(get .visibility)
 default_branch=$(get .default_branch)
 echo "Repo: $repo ($visibility)"
+# Kopier av andres prosjekt (unntaket i docs/github-standard.md): lista i rulesets/.
+# Navnet slik GitHub skriver det, og uten å skille store og små bokstaver, som GitHub.
+# Mangler lista, stopper skriptet: ellers ville unntaket stille falle bort.
+kopier=${UPSTREAM_KOPIER:-$root/rulesets/upstream-kopier.txt}
+[[ -r $kopier ]] || { echo "FEIL    fant ikke lista over upstream-kopier: $kopier" >&2; exit 2; }
+full_name=$(jq -r '.full_name // empty' <<<"$r"); full_name=${full_name:-$repo}
+upstream=false
+if grep -vE '^[[:space:]]*(#|$)' "$kopier" | grep -qixF "$full_name"; then
+  upstream=true
+fi
+$upstream && echo "Upstream-kopi: standardgren og lisens fra upstream, merge-commit tillatt"
 
 has_beta=false
 fetch x __nei "repos/$repo/branches/beta" --jq .name
@@ -53,9 +65,14 @@ else
 fi
 
 # Repoinnstillinger
-check "standardgren" "$default_branch" main
+if $upstream; then
+  ok "standardgren fra upstream ($default_branch)"
+  check "merge commit på (upstream-kopi)" "$(get .allow_merge_commit)" true
+else
+  check "standardgren" "$default_branch" main
+  check "merge commit av" "$(get .allow_merge_commit)" false
+fi
 check "squash merge tillatt" "$(get .allow_squash_merge)" true
-check "merge commit av" "$(get .allow_merge_commit)" false
 check "rebase merge av" "$(get .allow_rebase_merge)" false
 check "slett gren etter merge" "$(get .delete_branch_on_merge)" true
 check "foreslå oppdatering av PR-gren" "$(get .allow_update_branch)" true
@@ -88,9 +105,24 @@ if [[ "$visibility" == public ]]; then
   for b in "${branches[@]}"; do
     label="ruleset"; [[ $b == beta ]] && label="ruleset beta"
     fetch rules '' "repos/$repo/rules/branches/$b" --jq '[.[].type] | unique | join(",")'
-    for t in deletion non_fast_forward required_linear_history pull_request required_status_checks; do
+    want_rules=(deletion non_fast_forward pull_request required_status_checks)
+    $upstream || want_rules+=(required_linear_history)
+    for t in "${want_rules[@]}"; do
       if [[ ",$rules," == *",$t,"* ]]; then ok "$label: $t"; else bad "$label: $t" mangler aktiv; fi
     done
+    # Merge-metodene PR-regelen tillater: bare squash, og for upstream-kopier også merge-commit.
+    if [[ ",$rules," == *",pull_request,"* ]]; then
+      fetch methods '' "repos/$repo/rules/branches/$b" \
+        --jq '[.[] | select(.type == "pull_request") | .parameters.allowed_merge_methods[]?] | unique | join(",")'
+      want_methods=squash; $upstream && want_methods=merge,squash
+      check "$label: merge-metoder i PR-regelen" "${methods:-ingen}" "$want_methods"
+    fi
+    # Lineær historikk stopper merge-commiten som henter endringer fra upstream.
+    if $upstream; then
+      if [[ ",$rules," == *",required_linear_history,"* ]]; then
+        bad "$label: ingen required_linear_history (upstream-kopi)" aktiv av
+      else ok "$label: ingen required_linear_history (upstream-kopi)"; fi
+    fi
   done
 else
   skip "secret scanning, push protection, ruleset" "krever offentlig repo på Free"
