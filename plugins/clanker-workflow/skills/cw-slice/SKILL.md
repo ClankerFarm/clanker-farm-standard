@@ -34,9 +34,9 @@ slice is also run for real.
 4. **Fix.** On a failure, find the cause against the agreed expectation, fix it, and run
    the failing case and its neighbours again. Never change an expected result to make a
    case pass.
-5. **Commit and push** when the cases pass, with a message that says what the slice does,
-   and with `Next action:` in `notes/<task>/plan.md` updated in the same commit. Never
-   force-push.
+5. **Commit and push** when the cases pass, with a message in English that says what the
+   slice does, and with `Next action:` in `notes/<task>/plan.md` updated in the same
+   commit. Never force-push.
 
 ## Stop and report when
 

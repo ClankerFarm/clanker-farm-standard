@@ -16,6 +16,11 @@
 - Etter en forespørsel om review: sjekk at reviewen faktisk ble registrert på PR-en. En
   forespørsel kan lykkes og ikke gjøre noe når en kvote er brukt opp.
 
+## PR-er
+
+- PR-er skrives på engelsk: tittel, beskrivelse, commit-meldinger og svar i review-tråder.
+  Tittel og beskrivelse blir squash-commiten på `main`.
+
 ## Review-runder
 
 - Én automatisk review per push. Fiks funn som holder, svar på de andre med begrunnelse i
