@@ -144,7 +144,8 @@ regler.
 
 ## Regler for Claude
 
-Står i `claude/arbeidsvaner.md`, og hvert repos `CLAUDE.md` henviser dit. Sperre-hooken i
-`clanker-workflow` stopper Claude før kommandoer som er vanskelige å angre
-(`scripts/test-guard.sh` tester den). Den er et rekkverk, ikke en sikkerhetsgrense: hver
-person slår også på Claude Codes sandbox for Bash.
+Står i `plugins/clanker-workflow/arbeidsvaner.md`. Hvert medlem installerer pluginen
+`clanker-workflow` (se README), og dens hook laster reglene inn i starten av hver økt. Hvert
+repos `CLAUDE.md` har et kort utdrag og henviser dit. Sperre-hooken i samme plugin stopper
+Claude før kommandoer som er vanskelige å angre (`scripts/test-guard.sh` tester den). Den er
+et rekkverk, ikke en sikkerhetsgrense: hver person slår også på Claude Codes sandbox for Bash.

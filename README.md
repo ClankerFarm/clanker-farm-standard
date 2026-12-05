@@ -16,8 +16,8 @@ Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
 | `rulesets/main.json` | Ruleset for standardgrenen. |
 | `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. Exit 1 ved avvik, 2 hvis GitHub ikke kunne leses (da er resultatet ukjent). |
 | `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
-| `claude/arbeidsvaner.md` | Felles arbeidsvaner for Claude, lest via `CLAUDE.md`. |
-| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Sperre-hook i `hooks/`. |
+| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Hooks i `hooks/`: én laster arbeidsvanene inn i hver økt, sperre-hooken stopper kommandoer som er vanskelige å angre. |
+| `plugins/clanker-workflow/arbeidsvaner.md` | Felles arbeidsvaner for Claude. |
 | `scripts/test-guard.sh` | Tester sperre-hooken mot kommandoer som skal stoppes og tillates. |
 | `scripts/test-audit.sh` | Tester `audit-repo.sh` og `apply-repo.sh` mot en falsk `gh` med oppdiktede repoer. |
 | `scripts/test-templates.sh` | Kjører notebook-sjekken og `gitleaks`-jobben fra forskningsmalen mot oppdiktede repoer. |
@@ -57,15 +57,37 @@ Småprosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com
 3. Kjør `apply-repo.sh`. Den hopper over ruleset og secret scanning (krever offentlig repo
    på Free); `gitleaks`-jobben i `ci.yml` tar det siste.
 
-## Installere arbeidsflyten i Claude Code
+## Arbeidsflyten i Claude Code
+
+Pluginen `clanker-workflow` gir skillene `/cw-grill` osv. og en hook som laster
+[arbeidsvanene](plugins/clanker-workflow/arbeidsvaner.md) inn i starten av hver økt, også
+etter `/clear` og komprimering. Reglene gjelder da uten at noen ber om dem.
+
+Hvert medlem installerer den én gang, på kontoen sin, ikke per repo:
+
+**Skyøkter (claude.ai/code og Claude-appen):** gå til
+[claude.ai/customize/plugins](https://claude.ai/customize/plugins), legg til markedsplassen
+`ClankerFarm/clanker-farm-standard` og skru på `clanker-workflow`. Gjelder alle nye skyøkter,
+med eller uten repo.
+
+**Egen maskin (Claude Code i terminal eller desktop):**
 
 ```bash
 claude plugin marketplace add ClankerFarm/clanker-farm-standard
 ```
 
 ```bash
-claude plugin install clanker-workflow@clanker-farm
+claude plugin install clanker-workflow@clanker-farm --scope user
 ```
+
+Oppdatere til siste versjon:
+
+```bash
+claude plugin marketplace update clanker-farm
+```
+
+En plugin som bare er nevnt i et repos `.claude/settings.json` lastes ikke inn i skyøkter, så
+det brukes ikke. Repoet er offentlig, så alle kan hente markedsplassen uten egen tilgang.
 
 Skills kalles da som `/cw-grill <oppgave>` osv. (full form: `/clanker-workflow:cw-grill`). Prefikset `cw-` gjør at navnene ikke kolliderer med innebygde kommandoer som `/plan`, `/review` og `/resume`.
 
