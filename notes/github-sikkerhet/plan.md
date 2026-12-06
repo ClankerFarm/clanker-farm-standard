@@ -114,7 +114,7 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
   en feil er fjernet; dokumentene sier nå at repoet er offentlig; unntaket for upstream-kopier
   står også i `arbeidsvaner.md` og `VURDERING.md`; «aldri» i `arbeidsvaner.md` viser til
   sperre-hooken; rulesets gjelder bare offentlige repoer på Free; planen er oppdatert.
-  Ikke tatt, med grunn: navnene i historikken (utviklerens valg, se Decided); live audit (krever
+  Ikke tatt, med grunn: navnene i historikken (utviklerens valg, se Next action); live audit (krever
   utviklerens tilgang); environment `release` antar `main` også i upstream-kopier (siril har
   ingen releaser; tas når en kopi får releaser).
 
