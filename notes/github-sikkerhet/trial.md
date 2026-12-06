@@ -21,8 +21,10 @@
 | A1–A4 | `scripts/test-audit.sh` (falsk gh), nå også upstream-kopier | lokalt | 71/71 | 45/45 |
 | A6 | `scripts/test-templates.sh` | lokalt | OK | OK |
 | A5 | gitleaks stopper en oppdiktet nøkkel | CI | hoppes over lokalt, kjøres i CI | OK |
-| Krit. 1, 9 | `audit-repo.sh ClankerFarm/clanker-farm-standard` | live | ikke kjørt ferdig: exit 2, «kunne ikke lese orgs/ClankerFarm» (skyøkten når ikke org-API-et). Skriptet stoppet med feil i stedet for å melde grønt, som funn 1 fra forrige trial krevde. | 1 avvik |
-| Krit. 3–6, 9 | ExcelKeyTips og prosjekter | live | ikke kjørt (utenfor skyøktens tilgang) | 0 avvik |
+| Krit. 1, 9 | `audit-repo.sh ClankerFarm/clanker-farm-standard` fra skyøkten | live | exit 2, «kunne ikke lese orgs/ClankerFarm» (skyøkten når ikke org-API-et). Skriptet stoppet med feil i stedet for å melde grønt, som funn 1 fra forrige trial krevde. | — |
+| Krit. 1, 3, 4, 9 | `audit-repo.sh ClankerFarm/ExcelKeyTips`, kjørt av utvikleren fra en fersk klone av grenen på 1e32597 | live | 0 avvik (43 OK), med 2FA, beta-ruleset, environment `release`, immutable releases og `release.yml` | 0 avvik |
+| Krit. 1, 9 | `audit-repo.sh ClankerFarm/prosjekter`, samme | live | 0 avvik (29 OK) | 0 avvik |
+| Krit. 1, 9 | `audit-repo.sh ClankerFarm/clanker-farm-standard`, samme | live | 0 avvik (29 OK) | 1 avvik |
 
 Sammenlignet med baseline: ingen regresjon i testene som kunne kjøres. `test-audit.sh` har
 26 flere tilfeller (fra `main`-sammenslåingene og `c5b20d7`), alle grønne.
@@ -30,7 +32,8 @@ Sammenlignet med baseline: ingen regresjon i testene som kunne kjøres. `test-au
 ## Funn
 
 1. Live-delen av trialen kan ikke kjøres fra en skyøkt: org-API-et og de andre repoene er
-   utenfor rekkevidde. Den må kjøres lokalt av utvikleren (se under).
+   utenfor rekkevidde. Utvikleren kjørte den lokalt 2026-12-06 på 1e32597: 0 avvik på alle tre.
+   Kriterium 9, planens «ferdig»-betingelse, er oppfylt.
 2. Repoet er nå offentlig (`visibility: public`). Planens beslutning 2026-12-03 sa at det
    forblir privat; `docs/github-standard.md` sier at repoer er offentlige. Gitleaks-kravet i
    audit gjelder da ikke, så forrige trials ene avvik på dette repoet bør være borte.
