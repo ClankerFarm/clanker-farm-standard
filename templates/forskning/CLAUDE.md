@@ -15,4 +15,5 @@ Kort:
   publisering, og før repoet gjøres offentlig.
 - Aldri hemmeligheter eller persondata i repo, kommandoer eller svar. Testdata er oppdiktet.
 - Rådata i `data/raw/` skal ikke endres. Notebooks committes uten output (`nbstripout`).
+- PR-er skrives på engelsk: tittel, beskrivelse, commit-meldinger og svar i review-tråder.
 - Les tilstanden tilbake etter en endring.

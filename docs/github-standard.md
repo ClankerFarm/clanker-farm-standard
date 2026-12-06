@@ -160,6 +160,8 @@ regler. For upstream-kopier fjernes lineær historikk, og merge-commit er tillat
   format eller et nummer som er brukt av en annen PR ✓.
 - PR-beskrivelsen begynner med hva endringen gjør, i en setning som gir mening uten
   kontekst.
+- PR-er skrives på engelsk: tittel, beskrivelse, commit-meldinger og svar i review-tråder.
+  Tittel og beskrivelse blir squash-commiten på `main`.
 - Formatter og tester lokalt før PR.
 - Gå gjennom egen endring: hemmeligheter, data, tester og dokumentasjon oppdatert, samme
   feil andre steder.
