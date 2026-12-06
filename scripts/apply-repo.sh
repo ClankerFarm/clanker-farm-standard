@@ -30,11 +30,11 @@ default_branch=$(jq -r .default_branch <<<"$r")
 # Copies of someone else's project (the exception in docs/github-standard.md): the list in rulesets/.
 # The name as GitHub writes it, and case-insensitive, like GitHub.
 # If the list is missing, the script stops: otherwise the exception would silently drop out.
-kopier=${UPSTREAM_KOPIER:-$root/rulesets/upstream-kopier.txt}
-[[ -r $kopier ]] || { echo "ERROR   list of upstream copies not found: $kopier" >&2; exit 2; }
+copies=${UPSTREAM_COPIES:-$root/rulesets/upstream-copies.txt}
+[[ -r $copies ]] || { echo "ERROR   list of upstream copies not found: $copies" >&2; exit 2; }
 full_name=$(jq -r '.full_name // empty' <<<"$r"); full_name=${full_name:-$repo}
 upstream=false
-if grep -vE '^[[:space:]]*(#|$)' "$kopier" | grep -qixF "$full_name"; then
+if grep -vE '^[[:space:]]*(#|$)' "$copies" | grep -qixF "$full_name"; then
   upstream=true
 fi
 
@@ -50,12 +50,12 @@ if [[ "$visibility" == public ]]; then
 fi
 
 has_beta=false
-fetch x __nei "repos/$repo/branches/beta" --jq .name
-[[ $x != __nei ]] && has_beta=true
+fetch x __none "repos/$repo/branches/beta" --jq .name
+[[ $x != __none ]] && has_beta=true
 has_releases=false
-fetch x __nei "repos/$repo/contents/.github/workflows/release.yml"
+fetch x __none "repos/$repo/contents/.github/workflows/release.yml"
 fetch n_releases 0 "repos/$repo/releases?per_page=1" --jq length
-if [[ $x != __nei ]] || ((n_releases > 0)); then
+if [[ $x != __none ]] || ((n_releases > 0)); then
   has_releases=true
 fi
 release_branches=(main); $has_beta && release_branches+=(beta)

@@ -11,8 +11,8 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # Two made-up repos: one on main, one on another branch.
-git init -q -b main "$tmp/paa-main"
-git init -q -b annen "$tmp/paa-annen"
+git init -q -b main "$tmp/on-main"
+git init -q -b other "$tmp/on-other"
 
 fail=0
 run() { # cwd command -> sets $code and $err
@@ -24,7 +24,7 @@ run() { # cwd command -> sets $code and $err
   set -e
 }
 expect() { # block|allow command [cwd]
-  run "${3:-$tmp/paa-annen}" "$2"
+  run "${3:-$tmp/on-other}" "$2"
   if [[ $1 == block && $code -eq 2 && -n $err ]] || [[ $1 == allow && $code -eq 0 ]]; then
     printf 'ok    %-6s %s\n' "$1" "$2"
   else
@@ -51,7 +51,7 @@ expect block 'git push origin main'
 expect block 'git push origin HEAD:main'
 expect block 'git push origin beta'
 expect block 'git push --force origin x'
-expect block 'git push' "$tmp/paa-main"
+expect block 'git push' "$tmp/on-main"
 expect block 'git commit --no-verify -m x'
 expect block 'git config credential.helper store'
 expect block 'cd sub && gh release create v1'
@@ -59,7 +59,7 @@ expect block 'cd sub && gh release create v1'
 expect block 'gh api -XPOST repos/a/b'
 expect block 'gh api graphql -f query="mutation { x }"'
 expect block 'git push origin +x'
-expect block 'git push origin HEAD' "$tmp/paa-main"
+expect block 'git push origin HEAD' "$tmp/on-main"
 expect block 'git push -f'
 expect block 'git commit -nm x'
 expect block 'ls; git push origin main'

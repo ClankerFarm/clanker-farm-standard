@@ -32,10 +32,10 @@ jobs:
             exit 1
           fi
           n=${BASH_REMATCH[1]}
-          brukt=$(gh api "repos/$REPO/pulls?state=all&per_page=100" --paginate \
+          used=$(gh api "repos/$REPO/pulls?state=all&per_page=100" --paginate \
             --jq ".[].head.ref | select(startswith(\"$n-\") and . != \"$HEAD_REF\")")
-          if [[ -n "$brukt" ]]; then
-            echo "::error::Number $n is already used by: $brukt"
+          if [[ -n "$used" ]]; then
+            echo "::error::Number $n is already used by: $used"
 
             exit 1
           fi

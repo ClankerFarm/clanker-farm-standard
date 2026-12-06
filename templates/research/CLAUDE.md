@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-<!-- Template from ClankerFarm/clanker-farm-standard (templates/forskning). Fill in and delete the comments. -->
+<!-- Template from ClankerFarm/clanker-farm-standard (templates/research). Fill in and delete the comments. -->
 
 - Language: <!-- e.g. Python 3.12 -->
 - Linter: <!-- e.g. `ruff check .` -->
@@ -8,7 +8,7 @@
 
 Follow the ClankerFarm standard. The `clanker-workflow` plugin loads the working habits at the start of
 every session:
-https://github.com/ClankerFarm/clanker-farm-standard/blob/main/plugins/clanker-workflow/arbeidsvaner.md
+https://github.com/ClankerFarm/clanker-farm-standard/blob/main/plugins/clanker-workflow/working-habits.md
 
 In short:
 - Research repo: pushing straight to `main` is fine. Ask before a deletion, a change of settings and

@@ -31,7 +31,7 @@
 
 - PRs are written in English: title, description, commit messages and replies in review threads.
   Title and description become the squash commit on `main`.
-- PRs are merged with squash. Exception: in a copy of someone else's project (`rulesets/upstream-kopier.txt`)
+- PRs are merged with squash. Exception: in a copy of someone else's project (`rulesets/upstream-copies.txt`)
   a PR that brings in changes from upstream is merged with a merge commit.
 
 ## Review rounds
@@ -50,10 +50,10 @@
   a number used before. Find the name like this, in the repo, before the branch is created:
 
   ```bash
-  siste=$( { git ls-remote --heads origin | sed 's|.*refs/heads/||'
+  latest=$( { git ls-remote --heads origin | sed 's|.*refs/heads/||'
              gh api "repos/{owner}/{repo}/pulls?state=all&per_page=100" --paginate --jq '.[].head.ref'
            } | grep -oE '^[0-9]{4}-' | tr -d - | sort -n | tail -1 || true)
-  printf '%04d-%s\n' "$(( ${siste:+10#$siste + 1} ))" NAME
+  printf '%04d-%s\n' "$(( ${latest:+10#$latest + 1} ))" NAME
   ```
 
   Create the branch and push it at once, so the number is taken before anyone else works out theirs.

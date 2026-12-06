@@ -29,10 +29,10 @@ jobs:
             exit 1
           fi
           n=${BASH_REMATCH[1]}
-          brukt=$(gh api "repos/$REPO/pulls?state=all&per_page=100" --paginate \
+          used=$(gh api "repos/$REPO/pulls?state=all&per_page=100" --paginate \
             --jq ".[].head.ref | select(startswith(\"$n-\") and . != \"$HEAD_REF\")")
-          if [[ -n "$brukt" ]]; then
-            echo "::error::Number $n is already used by: $brukt"
+          if [[ -n "$used" ]]; then
+            echo "::error::Number $n is already used by: $used"
 
             exit 1
           fi
@@ -46,7 +46,7 @@ jobs:
         run: scripts/test-audit.sh
       - name: Templates (notebook check and gitleaks)
         run: scripts/test-templates.sh
-  # The same job as in templates/forskning. Required in private repos, which have no secret scanning
+  # The same job as in templates/research. Required in private repos, which have no secret scanning
   # on Free; this repo is public now, but the job stays as an extra check of the history.
 
   gitleaks:

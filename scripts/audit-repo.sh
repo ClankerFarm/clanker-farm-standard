@@ -23,10 +23,10 @@ fetch() {
   printf 'ERROR   could not read %s (not 404: network, permissions or GitHub). Run again.\n' "$1" >&2
   exit 2
 }
-exists() { local x; fetch x __nei "repos/$repo/contents/$1"; [[ $x != __nei ]]; }
+exists() { local x; fetch x __none "repos/$repo/contents/$1"; [[ $x != __none ]]; }
 # Variables that fetch sets (shellcheck does not see printf -v).
 x='' n_releases='' twofa='' w='' rules='' methods='' env='' names='' yml='' ci=''
-raw() { fetch "$1" __nei -H "Accept: application/vnd.github.raw+json" "repos/$repo/contents/$2"; }
+raw() { fetch "$1" __none -H "Accept: application/vnd.github.raw+json" "repos/$repo/contents/$2"; }
 
 fetch r '' "repos/$repo"
 [[ -n $r ]] || { echo "ERROR   repo not found: $repo" >&2; exit 2; }
@@ -37,18 +37,18 @@ echo "Repo: $repo ($visibility)"
 # Copies of someone else's project (the exception in docs/github-standard.md): the list in rulesets/.
 # The name as GitHub writes it, and case-insensitive, like GitHub.
 # If the list is missing, the script stops: otherwise the exception would silently drop out.
-kopier=${UPSTREAM_KOPIER:-$root/rulesets/upstream-kopier.txt}
-[[ -r $kopier ]] || { echo "ERROR   list of upstream copies not found: $kopier" >&2; exit 2; }
+copies=${UPSTREAM_COPIES:-$root/rulesets/upstream-copies.txt}
+[[ -r $copies ]] || { echo "ERROR   list of upstream copies not found: $copies" >&2; exit 2; }
 full_name=$(jq -r '.full_name // empty' <<<"$r"); full_name=${full_name:-$repo}
 upstream=false
-if grep -vE '^[[:space:]]*(#|$)' "$kopier" | grep -qixF "$full_name"; then
+if grep -vE '^[[:space:]]*(#|$)' "$copies" | grep -qixF "$full_name"; then
   upstream=true
 fi
 $upstream && echo "Upstream copy: default branch and license from upstream, merge commit allowed"
 
 has_beta=false
-fetch x __nei "repos/$repo/branches/beta" --jq .name
-[[ $x != __nei ]] && has_beta=true
+fetch x __none "repos/$repo/branches/beta" --jq .name
+[[ $x != __none ]] && has_beta=true
 # Repos with releases (or a release workflow) are apps with users: stricter rules.
 has_releases=false
 fetch n_releases 0 "repos/$repo/releases?per_page=1" --jq length
@@ -85,8 +85,8 @@ check "GITHUB_TOKEN read-only" "$(jq -r .default_workflow_permissions <<<"$w")" 
 check "Actions cannot approve PRs" "$(jq -r .can_approve_pull_request_reviews <<<"$w")" false
 
 # Dependabot
-fetch x __av "repos/$repo/vulnerability-alerts"
-if [[ $x != __av ]]; then
+fetch x __off "repos/$repo/vulnerability-alerts"
+if [[ $x != __off ]]; then
   ok "Dependabot alerts"
 else
   bad "Dependabot alerts" off on
@@ -146,7 +146,7 @@ if $has_releases; then
   check "immutable releases" "$x" true
 
   raw yml .github/workflows/release.yml
-  if [[ $yml == __nei ]]; then
+  if [[ $yml == __none ]]; then
     bad "release.yml (criterion 4 is checked in it)" missing "exists, when the repo has releases"
   else
     if grep -q 'workflow_dispatch' <<<"$yml"; then bad "release.yml: no workflow_dispatch" exists removed
