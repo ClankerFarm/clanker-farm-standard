@@ -45,7 +45,8 @@ jobs:
         run: scripts/test-audit.sh
       - name: Malene (notebook-sjekk og gitleaks)
         run: scripts/test-templates.sh
-  # Repoet er privat: ingen secret scanning på Free. Samme jobb som i templates/forskning.
+  # Samme jobb som i templates/forskning. Kreves i private repoer, som ikke har secret scanning
+  # på Free; repoet er offentlig nå, men jobben beholdes som ekstra sjekk av historikken.
   gitleaks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
