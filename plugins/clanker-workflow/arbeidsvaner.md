@@ -6,7 +6,12 @@
   av repo eller gren, endring av innstillinger, publisering.
 - Commit og push bare når du blir bedt om det. Lag gren først hvis du står på `main`.
 - Aldri hemmeligheter i kommandoer, filer eller svar.
-- Ikke `--no-verify` eller hopp over signering uten at du blir bedt om det.
+- Ikke `--no-verify` uten at du blir bedt om det.
+- Releaser lages bare av GitHub Actions. Claude skal ikke lage releaser for hånd, sette
+  secrets eller endre organisasjonsinnstillinger; det gjør utvikleren. Sperre-hooken stopper
+  `gh release create`, `gh secret set` og `gh api`-kall som skriver. En privat nøkkel
+  lages og settes av utvikleren i egen terminal, og Claude skal aldri se den.
+- Stopper sperre-hooken en kommando: si hva utvikleren må gjøre selv. Ikke prøv en omvei.
 - Avvises en push for manglende token-scope: si det og be utvikleren kjøre
   `gh auth refresh -s <scope>`. Ikke bytt credential helper for å komme rundt det.
 
@@ -20,6 +25,8 @@
 
 - PR-er skrives på engelsk: tittel, beskrivelse, commit-meldinger og svar i review-tråder.
   Tittel og beskrivelse blir squash-commiten på `main`.
+- PR-er merges med squash. Unntak: i en kopi av andres prosjekt (`rulesets/upstream-kopier.txt`)
+  merges en PR som henter inn endringer fra upstream med merge-commit.
 
 ## Review-runder
 
@@ -54,10 +61,16 @@
 ## Notater i `notes/`
 
 - Arbeidsflyten committer plan, trial og læring i `notes/<oppgave>/` i roten av repoet.
-- Repoene er offentlige, så notatene er det også: ingen hemmeligheter, persondata, ekte navn
-  eller noe dere ikke vil publisere.
+- I et offentlig repo er notatene offentlige: ingen hemmeligheter, persondata, ekte navn
+  eller noe dere ikke vil publisere. Det samme i et privat repo, fordi det kan bli offentlig.
 - Når oppgavens siste PR skal merges, slettes `notes/<oppgave>/` i en egen commit i den PR-en.
   Git-historikken beholder notatene.
+
+## Data og notebooks
+
+- Rådata i `data/raw/` skal ikke endres. Data i git bare etter reglene i
+  `docs/github-standard.md` (ingen persondata, delbar lisens, under ca. 50 MB).
+- Notebooks committes uten output. Feiler CI på det, kjør `nbstripout` på filen.
 
 ## Tester
 
