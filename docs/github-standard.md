@@ -21,8 +21,8 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 - Tokens er *fine-grained*, gjelder bare repoene de trengs for, og har utløpsdato.
 - `gh` lagrer innloggingen i operativsystemets nøkkelring.
 - Claude GitHub-appen har tilgang til alle repoene i organisasjonen. Det som stopper Claude
-  fra å gjøre skade, er rulesets, environment `release`, sperre-hooken og at secrets og
-  organisasjonsinnstillinger bare endres av en eier.
+  fra å gjøre skade, er rulesets (bare i offentlige repoer på Free), environment `release`,
+  sperre-hooken og at secrets og organisasjonsinnstillinger bare endres av en eier.
 
 ## Hemmeligheter
 
@@ -55,7 +55,7 @@ virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punkten
 - Forskning ligger i egne private repoer, ett per prosjekt (mal: `templates/forskning/`).
   Lett arbeidsflyt: push rett til `main` er greit, og det finnes ikke noe ruleset (krever
   Team-plan). `gitleaks` i CI erstatter secret scanning.
-- `clanker-farm-standard` er privat.
+- `clanker-farm-standard` er offentlig.
 - Lisens for apper og småprosjekter: PolyForm Strict 1.0.0 med ClankerFarm som
   rettighetshaver (`templates/app/LICENSE.md`). Andre kan laste ned og bruke, ikke endre
   eller dele videre. Forskningskode får lisens når den publiseres.

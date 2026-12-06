@@ -8,7 +8,7 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
 
 | Forslag | Hvor | Merknad |
 |---|---|---|
-| Repoinnstillinger (bare squash, slett gren etter merge, PR-tittel/-tekst) | `scripts/apply-repo.sh` | Uendret. |
+| Repoinnstillinger (bare squash, slett gren etter merge, PR-tittel/-tekst) | `scripts/apply-repo.sh` | Uendret. Kopier av andres prosjekt tillater også merge-commit (`rulesets/upstream-kopier.txt`). |
 | Actions: `GITHUB_TOKEN` kun lesing, Actions kan ikke godkjenne PR | `scripts/apply-repo.sh` | Uendret. |
 | Dependabot alerts og security updates | `scripts/apply-repo.sh` | Virker på Free, også private repoer. |
 | Ruleset for `main` | `rulesets/main.json` | Se «Endret». |
@@ -54,7 +54,7 @@ Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasj
   repo fordi appen oppdaterer seg fra releasene der.
 - **Lisens:** PolyForm Strict 1.0.0, rettighetshaver ClankerFarm.
 - **Releaser** i `prosjekter` tagges `<prosjekt>-vX.Y.Z`, og lages først når et prosjekt trenger det.
-- **`clanker-farm-standard`** forblir eget privat repo.
+- **`clanker-farm-standard`** forblir eget repo, og er offentlig.
 - **Notater** committes i `notes/<oppgave>/`, er offentlige i offentlige repoer, og slettes i
   oppgavens siste PR.
 

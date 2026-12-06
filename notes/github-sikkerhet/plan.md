@@ -1,6 +1,6 @@
 # GitHub-sikkerhet og oppsett for ClankerFarm
 
-**Branch:** `sikkerhet/github-oppsett` (dette repoet). Slices som endrer ExcelKeyTips får egen
+**Branch:** `0001-github-sikkerhet` (dette repoet; før #8 `sikkerhet/github-oppsett`). Slices som endrer ExcelKeyTips får egen
 gren der, navngitt i slicen.
 
 **Goal:** Ingen kan få kode installert på vennenes Maker via ExcelKeyTips-oppdatereren uten å
@@ -9,9 +9,9 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 
 ## What remains, in order
 
-- Next action: Utvikleren gjør den manuelle sjekken etter `trial.md` (ba3a0db). Neste
-  kommando: /cw-review pr. Merge av PR #5 gir så 0 avvik også på clanker-farm-standard.
-- /cw-review pr
+- Next action: Utvikleren kjører de tre audit-kommandoene i `trial.md` (966535c) og svarer
+  på om navnene i den offentlige historikken kan bli. Så merge av PR #9.
+- Merge av PR #9, med notatene slettet i en egen commit først.
 
 ## Out of scope
 
@@ -104,6 +104,19 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 - 2026-12-04 — /cw-trial på ba3a0db: alt grønt (hook 75/75, audit 45/45, maler, A5 og
   shellcheck i CI); kriterium 1, 3–6, 9 live; audit 0/0/1 som før; apply uten `--yes` leser
   alle tre uten feil. Ingen regresjon. Se `trial.md`.
+- 2026-12-05 — `c5b20d7`: unntak for kopier av andres prosjekt (siril): merge-commit tillatt,
+  ingen lineær historikk, upstream-lisens og -standardgren beholdes. `main` slått sammen inn
+  (#6, #7, #8), grenen flyttet til `0001-github-sikkerhet` og PR #5 erstattet av #9.
+- 2026-12-06 — `main` slått sammen inn (#10, engelske PR-er); plugin 0.7.0. /cw-trial på
+  966535c: alle tester grønne lokalt (hook 75/75, audit 71/71, maler, shellcheck, JSON); live
+  audit ikke mulig fra skyøkten, gitt til utvikleren. Se `trial.md`.
+- 2026-12-06 — /cw-review pr, steg 1–2 på bc0e18f. Rettet: en wheel-fil som ble committet ved
+  en feil er fjernet; dokumentene sier nå at repoet er offentlig; unntaket for upstream-kopier
+  står også i `arbeidsvaner.md` og `VURDERING.md`; «aldri» i `arbeidsvaner.md` viser til
+  sperre-hooken; rulesets gjelder bare offentlige repoer på Free; planen er oppdatert.
+  Ikke tatt, med grunn: navnene i historikken (utviklerens valg, se Decided); live audit (krever
+  utviklerens tilgang); environment `release` antar `main` også i upstream-kopier (siril har
+  ingen releaser; tas når en kopi får releaser).
 
 ## Decided
 
@@ -132,7 +145,8 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
 - 2026-12-03 — ~~Claude GitHub-appen settes til «Only select repositories».~~ Endret samme
   kveld av eieren: appen beholder tilgang til alle repoer.
 - 2026-12-03 — Ingen remote desktop nå; skyøkter og Remote Control brukes.
-- 2026-12-03 — `clanker-farm-standard` forblir privat; denne planen ligger i `notes/` her.
+- 2026-12-03 — ~~`clanker-farm-standard` forblir privat~~; denne planen ligger i `notes/` her.
+  2026-12-06: repoet er offentlig på GitHub, og dokumentene sier det samme.
 - 2026-12-03 — Forskning i egne private repoer, ett per prosjekt, med lett arbeidsflyt (push
   rett til `main` er greit). Småprosjekter i `prosjekter`.
 - 2026-12-03 — Private repoer får `gitleaks` i CI og `nbstripout` for notebooks.
@@ -165,7 +179,7 @@ før handlinger som er vanskelige å angre; standarden dekker også småprosjekt
    installerer første signerte beta over 1.0.10/1.0.11-beta på egen Mac.)
 7. Hooken blokkerer alle «må stoppes»-kommandoene og slipper gjennom alle «skal tillates»-
    kommandoene under, med en norsk melding som sier hva utvikleren selv må gjøre. (Testskript.)
-8. Standarden (`docs/github-standard.md`, `claude/arbeidsvaner.md`, `VURDERING.md`, `README.md`,
+8. Standarden (`docs/github-standard.md`, `plugins/clanker-workflow/arbeidsvaner.md`, `VURDERING.md`, `README.md`,
    `templates/`) beskriver beslutningene over, og `shellcheck` og JSON-sjekken i CI er grønne.
    (CI + utvikleren leser `VURDERING.md`.)
 9. `scripts/audit-repo.sh` viser 0 avvik på `ExcelKeyTips`, `prosjekter` og
@@ -314,7 +328,7 @@ beskjed om å installere `jq`.
 - **Repo/gren:** dette repoet, `sikkerhet/github-oppsett`.
 - **Tester:** A1–A6, Reg, kriterium 8 og 9.
 - **Hva:**
-  - `docs/github-standard.md`, `claude/arbeidsvaner.md`, `VURDERING.md`: beslutningene over;
+  - `docs/github-standard.md`, `plugins/clanker-workflow/arbeidsvaner.md`, `VURDERING.md`: beslutningene over;
     stryk «Commits signeres»; «Repoer er offentlige» blir «apper og småprosjekter offentlige,
     forskning privat»; data-regelen; lisens; Dependabot.
   - `templates/`: delt i `templates/app/` og `templates/forskning/`. Forskning får
