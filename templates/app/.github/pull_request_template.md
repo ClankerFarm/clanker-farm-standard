@@ -1,4 +1,4 @@
-<!-- Første setning: hva endringen gjør, forståelig uten kontekst. -->
+<!-- Write the pull request in English. First sentence: what the change does, understandable without context. -->
 
 
-<!-- Åpne spørsmål, hvis noen. Ikke beskriv hvordan endringen ble gjennomgått. -->
+<!-- Open questions, if any. Do not describe how the change was reviewed. -->
