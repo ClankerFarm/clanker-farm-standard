@@ -1,37 +1,37 @@
 #!/usr/bin/env bash
-# Setter innstillingene i docs/github-standard.md på et repo.
-# Uten --yes viser skriptet bare hva det vil gjøre. Etterpå kjøres audit-repo.sh,
-# slik at innstillingene leses tilbake.
-# Bruk: scripts/apply-repo.sh OWNER/REPO [--yes]
+# Sets the settings in docs/github-standard.md on a repo.
+# Without --yes the script only shows what it would do. Afterwards audit-repo.sh runs,
+# so the settings are read back.
+# Usage: scripts/apply-repo.sh OWNER/REPO [--yes]
 set -euo pipefail
 
-repo=${1:?Bruk: apply-repo.sh OWNER/REPO [--yes]}
+repo=${1:?Usage: apply-repo.sh OWNER/REPO [--yes]}
 confirm=${2:-}
 root=$(cd "$(dirname "$0")/.." && pwd)
 
-# fetch VAR STANDARD gh-api-argumenter: svaret i VAR, eller STANDARD ved 404 (finnes ikke).
-# Alle andre feil stopper skriptet, så en nettfeil aldri ser ut som «finnes ikke»
-# (da ville --yes laget et ruleset til i stedet for å oppdatere det som finnes).
-# gh skriver feilsvaret, med "status":"404", til stdout også med --jq.
+# fetch VAR DEFAULT gh-api-arguments: the response in VAR, or DEFAULT on 404 (does not exist).
+# Every other error stops the script, so a network error never looks like "does not exist"
+# (then --yes would create another ruleset instead of updating the existing one).
+# gh writes the error response, with "status":"404", to stdout even with --jq.
 fetch() {
   local var=$1 d=$2 out; shift 2
   if out=$(gh api "$@" 2>/dev/null); then printf -v "$var" '%s' "$out"; return 0; fi
   if [[ $out == *'"status":"404"'* ]]; then printf -v "$var" '%s' "$d"; return 0; fi
-  printf 'FEIL    kunne ikke lese %s (ikke 404: nettverk, rettigheter eller GitHub). Ingenting er endret i dette steget; kjør på nytt.\n' "$1" >&2
+  printf 'ERROR   could not read %s (not 404: network, permissions or GitHub). Nothing was changed in this step; run again.\n' "$1" >&2
   exit 2
 }
-# Variabler som fetch setter (shellcheck ser ikke printf -v).
+# Variables that fetch sets (shellcheck does not see printf -v).
 r='' x='' ci_runs='' n_releases='' twofa='' policies=''
 
 fetch r '' "repos/$repo"
-[[ -n $r ]] || { echo "FEIL    fant ikke repoet $repo" >&2; exit 2; }
+[[ -n $r ]] || { echo "ERROR   repo not found: $repo" >&2; exit 2; }
 visibility=$(jq -r .visibility <<<"$r")
 default_branch=$(jq -r .default_branch <<<"$r")
-# Kopier av andres prosjekt (unntaket i docs/github-standard.md): lista i rulesets/.
-# Navnet slik GitHub skriver det, og uten å skille store og små bokstaver, som GitHub.
-# Mangler lista, stopper skriptet: ellers ville unntaket stille falle bort.
+# Copies of someone else's project (the exception in docs/github-standard.md): the list in rulesets/.
+# The name as GitHub writes it, and case-insensitive, like GitHub.
+# If the list is missing, the script stops: otherwise the exception would silently drop out.
 kopier=${UPSTREAM_KOPIER:-$root/rulesets/upstream-kopier.txt}
-[[ -r $kopier ]] || { echo "FEIL    fant ikke lista over upstream-kopier: $kopier" >&2; exit 2; }
+[[ -r $kopier ]] || { echo "ERROR   list of upstream copies not found: $kopier" >&2; exit 2; }
 full_name=$(jq -r '.full_name // empty' <<<"$r"); full_name=${full_name:-$repo}
 upstream=false
 if grep -vE '^[[:space:]]*(#|$)' "$kopier" | grep -qixF "$full_name"; then
@@ -42,7 +42,7 @@ fetch ci_runs 0 "repos/$repo/actions/workflows/ci.yml/runs?per_page=1" --jq .tot
 has_ci=false
 [[ "${ci_runs:-0}" -gt 0 ]] && has_ci=true
 
-# Rulesets brukes bare på offentlige repoer (Free); private kan svare 403 her.
+# Rulesets are only used on public repos (Free); private ones may answer 403 here.
 ruleset_id='' beta_ruleset_id=''
 if [[ "$visibility" == public ]]; then
   fetch ruleset_id '' "repos/$repo/rulesets" --jq '.[] | select(.name == "main") | .id'
@@ -63,34 +63,34 @@ fetch twofa null "orgs/${repo%%/*}" --jq '.two_factor_requirement_enabled'
 
 echo "Plan for $repo ($visibility):"
 if $upstream; then
-  echo "  - upstream-kopi: squash og merge-commit tillatt, ingen krav om lineær historikk"
-  echo "  - merge-innstillinger: PR-tittel/-tekst ved squash, slett gren, foreslå oppdatering"
+  echo "  - upstream copy: squash and merge commit allowed, no linear history required"
+  echo "  - merge settings: PR title/description on squash, delete branch, suggest updating"
 else
-  echo "  - merge-innstillinger: bare squash, PR-tittel/-tekst, slett gren, foreslå oppdatering"
+  echo "  - merge settings: squash only, PR title/description, delete branch, suggest updating"
 fi
-echo "  - Actions: GITHUB_TOKEN kun lesing, kan ikke godkjenne PR"
-echo "  - Dependabot alerts og security updates på"
+echo "  - Actions: GITHUB_TOKEN read-only, cannot approve PRs"
+echo "  - Dependabot alerts and security updates on"
 if [[ "$visibility" == public ]]; then
-  echo "  - secret scanning, push protection og private vulnerability reporting på"
-  echo "  - ruleset 'main' $([[ -n "$ruleset_id" ]] && echo "oppdateres (id $ruleset_id)" || echo opprettes)" \
-       "$($has_ci && echo "med statussjekk ci" || echo "uten statussjekk ci (workflowen har ikke kjørt)")"
+  echo "  - secret scanning, push protection and private vulnerability reporting on"
+  echo "  - ruleset 'main' $([[ -n "$ruleset_id" ]] && echo "updated (id $ruleset_id)" || echo created)" \
+       "$($has_ci && echo "with status check ci" || echo "without status check ci (the workflow has not run)")"
   if $has_beta; then
-    echo "  - ruleset 'beta' $([[ -n "$beta_ruleset_id" ]] && echo "oppdateres (id $beta_ruleset_id)" || echo opprettes), samme regler som 'main'"
+    echo "  - ruleset 'beta' $([[ -n "$beta_ruleset_id" ]] && echo "updated (id $beta_ruleset_id)" || echo created), same rules as 'main'"
   fi
 else
-  echo "  - hopper over secret scanning og ruleset: krever offentlig repo på Free"
+  echo "  - skips secret scanning and ruleset: needs a public repo on Free"
 fi
 if $has_releases; then
-  echo "  - environment 'release' som bare ${release_branches[*]} kan bruke; andre grenregler fjernes"
-  echo "  - immutable releases på"
+  echo "  - environment 'release' that only ${release_branches[*]} can use; other branch rules removed"
+  echo "  - immutable releases on"
 fi
-[[ "$twofa" == true ]] || echo "  ! 2FA kreves ikke i organisasjonen. En eier slår det på i innstillingene," \
-  "når 'orgs/${repo%%/*}/members?filter=2fa_disabled' er tom. Skriptet endrer ikke organisasjonen."
-$upstream || [[ "$default_branch" == main ]] || echo "  ! standardgren er '$default_branch'. Gi den nytt navn for hånd; skriptet gjør det ikke."
+[[ "$twofa" == true ]] || echo "  ! 2FA is not required in the organization. An owner turns it on in the settings," \
+  "when 'orgs/${repo%%/*}/members?filter=2fa_disabled' is empty. The script does not change the organization."
+$upstream || [[ "$default_branch" == main ]] || echo "  ! default branch is '$default_branch'. Rename it by hand; the script does not."
 
 if [[ "$confirm" != --yes ]]; then
   echo
-  echo "Ingenting er endret. Kjør med --yes for å gjøre endringene."
+  echo "Nothing was changed. Run with --yes to make the changes."
   exit 0
 fi
 
@@ -154,5 +154,5 @@ if $has_releases; then
 fi
 
 echo
-echo "Leser tilbake:"
+echo "Reading back:"
 "$root/scripts/audit-repo.sh" "$repo"

@@ -1,182 +1,185 @@
-# GitHub-standard for ClankerFarm
+# GitHub standard for ClankerFarm
 
-Gjelder alle repoer i organisasjonen. Organisasjonen er på GitHub Free; der noe bare
-virker på offentlige repoer, står det. `scripts/audit-repo.sh` sjekker punktene merket ✓.
+Applies to every repo in the organization. The organization is on GitHub Free; where something only
+works on public repos, it says so. `scripts/audit-repo.sh` checks the items marked ✓.
 
-## Prinsipper
+## Principles
 
-- **Hold det enkelt.** Få deler, få avhengigheter. Bruk det prosjektet allerede bruker.
-- **Automatiser det som gjentas.** Formatering, tester og avhengighetsoppdateringer kjøres
-  av CI.
-- **Små leveranser, ofte.** Én endring per gren, små PR-er.
-- **En påstand peker på det som håndhever den.** «Hindrer», «sikrer», «aldri» i kode eller
-  dokumentasjon skal vise til en sjekk, et ruleset eller en test. Ellers er det en regel
-  («skal»).
+- **Keep it simple.** Few parts, few dependencies. Use what the project already uses.
+- **Automate what repeats.** Formatting, tests and dependency updates are run
+  by CI.
+- **Small deliveries, often.** One change per branch, small PRs.
+- **A claim points to what enforces it.** "Prevents", "ensures", "never" in code or
+  documentation must point to a check, a ruleset or a test. Otherwise it is a rule
+  ("must").
 
-## Konto og tilgang
+## Accounts and access
 
-- Totrinnsinnlogging på for alle medlemmer, helst passkey. Organisasjonen krever 2FA ✓; kravet
-  slås på av en eier først når `orgs/ClankerFarm/members?filter=2fa_disabled` er tom, så ingen
-  låses ute.
-- Tokens er *fine-grained*, gjelder bare repoene de trengs for, og har utløpsdato.
-- `gh` lagrer innloggingen i operativsystemets nøkkelring.
-- Claude GitHub-appen har tilgang til alle repoene i organisasjonen. Det som stopper Claude
-  fra å gjøre skade, er rulesets (bare i offentlige repoer på Free), environment `release`,
-  sperre-hooken og at secrets og organisasjonsinnstillinger bare endres av en eier.
+- Two-factor sign-in on for all members, preferably a passkey. The organization requires 2FA ✓; the
+  requirement is turned on by an owner only once `orgs/ClankerFarm/members?filter=2fa_disabled` is empty, so nobody
+  is locked out.
+- Tokens are *fine-grained*, apply only to the repos they are needed for, and have an expiry date.
+- `gh` stores the sign-in in the operating system's keychain.
+- The Claude GitHub app has access to every repo in the organization. What stops Claude
+  from doing harm is rulesets (only in public repos on Free), environment `release`,
+  the guard hook, and that secrets and organization settings are changed only by an owner.
 
-## Hemmeligheter
+## Secrets
 
-- Aldri i et repo, en issue, en PR, en release, en logg eller på kommandolinjen.
-  Git-historikken beholder en slettet fil.
-- Lagres i *Actions secrets*, i nøkkelringen lokalt, eller i `.env` som står i `.gitignore`.
-- Sendes via miljøvariabel, fil eller standard input: `gh secret set NAVN < fil`.
-- Har en hemmelighet lekket: trekk den tilbake først, rydd etterpå.
+- Never in a repo, an issue, a PR, a release, a log or on the command line.
+  Git history keeps a deleted file.
+- Stored in *Actions secrets*, in the keychain locally, or in `.env` listed in `.gitignore`.
+- Passed via an environment variable, a file or standard input: `gh secret set NAME < file`.
+- If a secret has leaked: revoke it first, clean up afterwards.
 
 ## Data
 
-- Ingen persondata i et repo, heller ikke som eksempel. Testdata er oppdiktet, ikke ekte
-  data med byttede navn.
-- Data kan ligge i git når alt dette gjelder: ingen persondata, lisensen tillater deling,
-  filene er under ca. 50 MB, og rådata ligger urørt i `data/raw/`. Ellers ligger dataene
-  utenfor git, og `README.md` sier hvor og hvordan de hentes.
-- Avledede data lages på nytt fra koden og committes ikke.
-- Historikken følger repoet: blir et privat repo offentlig, blir alt som noen gang er
-  committet, offentlig.
-- Notebooks committes uten output (`nbstripout`); CI i forskningsmalen stopper en med output.
-- Logger hører ikke hjemme i git.
+- No personal data in a repo, not even as an example. Test data is made up, not real
+  data with swapped names.
+- Data may be in git when all of this holds: no personal data, the license allows sharing,
+  the files are under about 50 MB, and raw data lies untouched in `data/raw/`. Otherwise the data lives
+  outside git, and `README.md` says where and how to get it.
+- Derived data is regenerated from the code and not committed.
+- The history follows the repo: if a private repo becomes public, everything ever
+  committed becomes public.
+- Notebooks are committed without output (`nbstripout`); CI in the research template stops one with output.
+- Logs do not belong in git.
 
-## Repoer og lisens
+## Repos and license
 
-- Småprosjekter ligger i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter),
-  ett per mappe med egen `README.md` og `ci.sh`. Et prosjekt får eget repo bare når noe er
-  bundet til repoet, for eksempel en app som oppdaterer seg selv fra repoets releaser
+- Small projects live in [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter),
+  one per folder with its own `README.md` and `ci.sh`. A project gets a repo of its own only when something is
+  bound to the repo, for example an app that updates itself from the repo's releases
   (ExcelKeyTips).
-- Apper og småprosjekter er offentlige. Da gjelder ruleset og secret scanning også på Free.
-- Forskning ligger i egne private repoer, ett per prosjekt (mal: `templates/forskning/`).
-  Lett arbeidsflyt: push rett til `main` er greit, og det finnes ikke noe ruleset (krever
-  Team-plan). `gitleaks` i CI erstatter secret scanning.
-- `clanker-farm-standard` er offentlig.
-- Lisens for apper og småprosjekter: PolyForm Strict 1.0.0 med ClankerFarm som
-  rettighetshaver (`templates/app/LICENSE.md`). Andre kan laste ned og bruke, ikke endre
-  eller dele videre. Forskningskode får lisens når den publiseres.
-- Releaser i et repo med flere prosjekter tagges `<prosjekt>-vX.Y.Z`.
-- Nytt eget repo lages med `scripts/new-repo.sh NAVN`: malene, første push og innstillingene i
-  ett.
-- **Unntak, kopi av andres prosjekt** (for eksempel siril, kopi av Siril under GPL-3), listet i
+- Apps and small projects are public. Then ruleset and secret scanning apply on Free too.
+- Research lives in private repos of its own, one per project (template: `templates/forskning/`).
+  Light workflow: pushing straight to `main` is fine, and there is no ruleset (needs a
+  Team plan). `gitleaks` in CI replaces secret scanning.
+- `clanker-farm-standard` is public.
+- License for apps and small projects: PolyForm Strict 1.0.0 with ClankerFarm as
+  licensor (`templates/app/LICENSE.md`). Others may download and use, not change
+  or share further. Research code gets a license when it is published.
+- Releases in a repo with several projects are tagged `<project>-vX.Y.Z`.
+- A new repo of its own is made with `scripts/new-repo.sh NAME`: the templates, the first push and the settings in
+  one.
+- **Exception, copy of someone else's project** (for example siril, a copy of Siril under GPL-3), listed in
   `rulesets/upstream-kopier.txt`:
-  - upstream-lisensen og upstream-standardgrenen beholdes, så endringer kan sendes tilbake.
-    Ikke bytt til PolyForm;
-  - merge-commit er tillatt i tillegg til squash, og rulesetet krever ikke lineær historikk.
-    Endringer fra upstream hentes inn med en PR som merges med merge-commit, så historikken
-    deres blir med. Egne endringer bør squashes som ellers; rulesetet tillater begge, så det
-    er opp til den som merger;
-  - resten av rulesetet gjelder: PR kreves, statussjekken `ci`, ingen force push eller sletting.
-  `apply-repo.sh` og `audit-repo.sh` leser lista og setter og sjekker unntaket. Resten av
-  standarden gjelder.
+  - the upstream license and the upstream default branch are kept, so changes can be sent back.
+    Do not switch to PolyForm;
+  - merge commit is allowed in addition to squash, and the ruleset does not require linear history.
+    Changes from upstream are brought in with a PR merged with a merge commit, so their
+    history comes along. Our own changes should be squashed as usual; the ruleset allows both, so it
+    is up to whoever merges;
+  - the rest of the ruleset applies: a PR is required, the status check `ci`, no force push or deletion.
+  `apply-repo.sh` and `audit-repo.sh` read the list and set and check the exception. The rest of
+  the standard applies.
 
-## Innhold i hvert repo ✓
+## Contents of every repo ✓
 
-Maler: `templates/app/` for apper og offentlige repoer, `templates/forskning/` for
-forskning. Et repo fra `templates/app/` uten releaser sletter `dependabot.yml`.
+Templates: `templates/app/` for apps and public repos, `templates/forskning/` for
+research. A repo from `templates/app/` without releases deletes `dependabot.yml`.
 
-- `README.md`: hva, hvordan bygge, teste og kjøre, hvilken formatter. I forskning også hvor
-  dataene er.
-- `.gitignore` som dekker `.env`, byggmapper, editorfiler og lokale data.
+- `README.md`: what it is, how to build, test and run it, which formatter. In research also where
+  the data is.
+- `.gitignore` that covers `.env`, build folders, editor files and local data.
 - `CLAUDE.md`.
-- `.github/workflows/ci.yml`. Private repoer: med en `gitleaks`-jobb.
-- Apper med releaser: `.github/dependabot.yml`.
-- Offentlige repoer: `LICENSE.md` (PolyForm Strict) og `SECURITY.md`.
+- `.github/workflows/ci.yml`. Private repos: with a `gitleaks` job.
+- Apps with releases: `.github/dependabot.yml`.
+- Public repos: `LICENSE.md` (PolyForm Strict) and `SECURITY.md`.
 
-## Organisasjonen
+## The organization
 
-Settes én gang i organisasjonens innstillinger på GitHub, så nye repoer starter riktig også
-før `apply-repo.sh` har kjørt:
+Set once in the organization's settings on GitHub, so new repos start right even
+before `apply-repo.sh` has run:
 
-- *Settings → Code security → Configurations:* bruk *GitHub recommended* på alle repoer og sett
-  den som standard for nye repoer (Dependabot, secret scanning, push protection).
-- *Settings → Actions → General → Workflow permissions:* *Read repository contents*, og slå av
+- *Settings → Code security → Configurations:* apply *GitHub recommended* to all repos and set
+  it as the default for new repos (Dependabot, secret scanning, push protection).
+- *Settings → Actions → General → Workflow permissions:* *Read repository contents*, and turn off
   *Allow GitHub Actions to create and approve pull requests*.
-- `scripts/audit-org.sh` sjekker alle repoer som ikke er arkivert. Kjør den når et repo er
-  lagt til, og ellers av og til.
+- `scripts/audit-org.sh` checks every repo that is not archived. Run it when a repo has been
+  added, and otherwise now and then.
 
-## Repoinnstillinger ✓
+## Repo settings ✓
 
-| Innstilling | Verdi |
+| Setting | Value |
 |---|---|
-| Standardgren | `main` |
-| Merge-metoder | bare squash (upstream-kopier: også merge-commit) |
-| Squash-commit | tittel fra PR-tittel, tekst fra PR-beskrivelse |
-| Slett gren etter merge | på |
-| Foreslå oppdatering av PR-gren | på |
-| Wiki, Projects | av hvis de ikke brukes |
+| Default branch | `main` |
+| Merge methods | squash only (upstream copies: also merge commit) |
+| Squash commit | title from PR title, message from PR description |
+| Delete branch after merge | on |
+| Suggest updating PR branch | on |
+| Wiki, Projects | off if not used |
 
-## Ruleset for `main` og `beta` ✓ (bare offentlige repoer på Free)
+## Ruleset for `main` and `beta` ✓ (public repos on Free only)
 
-`rulesets/main.json`: PR kreves, 0 godkjenninger, alle samtaler løst, bare squash, ingen
-force push eller sletting, lineær historikk, ingen bypass. Statussjekken `ci` legges til
-når workflowen har kjørt én gang. Finnes grenen `beta`, får den et eget ruleset med samme
-regler. For upstream-kopier fjernes lineær historikk, og merge-commit er tillatt i PR-regelen.
+`rulesets/main.json`: PR required, 0 approvals, all conversations resolved, squash only, no
+force push or deletion, linear history, no bypass. The status check `ci` is added
+once the workflow has run once. If the branch `beta` exists, it gets a ruleset of its own with the same
+rules. For upstream copies linear history is removed, and merge commit is allowed in the PR rule.
 
-## Releaser ✓ (repoer med releaser)
+## Releases ✓ (repos with releases)
 
-- Releaser lages bare av GitHub Actions, i en jobb med `environment: release`. Environmentet
-  tillater bare grenene `main` og `beta`, så en workflow endret på en annen gren får ikke
-  secrets. Ingen manuell godkjenning.
-- *Immutable releases* er på: en publisert release kan ikke endres.
-- `release.yml` har ingen `workflow_dispatch`, pinner alle actions til full SHA, bruker
-  `persist-credentials: false`, og sender `${{ … }}` til skript bare via `env:`.
-- En app som oppdaterer seg selv, installerer bare filer med gyldig signatur. ExcelKeyTips
-  bruker Ed25519; privat nøkkel er secret i environmentet `release` og reservekopi i
-  passordhåndtereren, offentlig nøkkel er bygd inn i appen. Rutine og rotasjon:
+- Releases are made only by GitHub Actions, in a job with `environment: release`. The environment
+  allows only the branches `main` and `beta`, so a workflow changed on another branch does not get
+  secrets. No manual approval.
+- *Immutable releases* is on: a published release cannot be changed.
+- `release.yml` has no `workflow_dispatch`, pins all actions to a full SHA, uses
+  `persist-credentials: false`, and passes `${{ … }}` to scripts only via `env:`.
+- An app that updates itself installs only files with a valid signature. ExcelKeyTips
+  uses Ed25519; the private key is a secret in the environment `release` with a backup copy in the
+  password manager, the public key is built into the app. Routine and rotation:
   ExcelKeyTips' `SECURITY.md`.
 
-## Sikkerhetsfunksjoner ✓
+## Security features ✓
 
-- Dependabot alerts og security updates: på (alle repoer).
-- Dependabot version updates, ukentlig: bare for apper med brukere (repoer med releaser).
-- Secret scanning og push protection: på (offentlige repoer). Private repoer: `gitleaks` i CI.
-- Private vulnerability reporting: på (offentlige repoer).
-- CodeQL standardoppsett: på offentlige repoer med kode CodeQL støtter.
+- Dependabot alerts and security updates: on (all repos).
+- Dependabot version updates, weekly: only for apps with users (repos with releases).
+- Secret scanning and push protection: on (public repos). Private repos: `gitleaks` in CI.
+- Private vulnerability reporting: on (public repos).
+- CodeQL default setup: on public repos with code CodeQL supports.
 
 ## GitHub Actions
 
-- `GITHUB_TOKEN` har kun lesing som standard ✓, og Actions kan ikke godkjenne PR-er ✓.
-- Hver workflow setter `permissions:` eksplisitt, så smalt som mulig.
-- Hver jobb har `timeout-minutes`.
-- Tredjeparts-actions pinnes til full SHA med versjon som kommentar. Dependabot oppdaterer
-  der den er slått på. Binærfiler som lastes ned i en jobb (som
-  `gitleaks`), pinnes til versjon og sjekkes mot SHA-256. Python-verktøy (`ruff`, `pytest`)
-  installeres med `pip` uten pin i malene; en app med brukere pinner dem i en
-  `requirements`-fil som Dependabot oppdaterer.
-- `pull_request`, aldri `pull_request_target`.
-- Hemmeligheter skrives aldri til loggen.
+- `GITHUB_TOKEN` is read-only by default ✓, and Actions cannot approve PRs ✓.
+- Every workflow sets `permissions:` explicitly, as narrow as possible.
+- Every job has `timeout-minutes`.
+- Third-party actions are pinned to a full SHA with the version as a comment. Dependabot updates
+  them where it is turned on. Binaries downloaded in a job (such as
+  `gitleaks`) are pinned to a version and checked against SHA-256. Python tools (`ruff`, `pytest`)
+  are installed with `pip` without a pin in the templates; an app with users pins them in a
+  `requirements` file that Dependabot updates.
+- `pull_request`, never `pull_request_target`.
+- Secrets are never written to the log.
 
-## Arbeidsflyt
+## Workflow
 
-- Én gren per endring, én PR per gren, med `main` som base.
-- Grener heter `NNNN-navn` (f.eks. `0003-ny-meny`): fire sifre som teller per repo fra `0000`,
-  så små bokstaver a-z, tall og bindestreker. Grener fra Dependabot er unntatt.
-  `scripts/neste-gren.sh NAVN` gir neste navn. Steget `grennavn` i `ci` stopper en PR med feil
-  format eller et nummer som er brukt av en annen PR ✓.
-- PR-beskrivelsen begynner med hva endringen gjør, i en setning som gir mening uten
-  kontekst.
-- PR-er skrives på engelsk: tittel, beskrivelse, commit-meldinger og svar i review-tråder.
-  Tittel og beskrivelse blir squash-commiten på `main`.
-- Formatter og tester lokalt før PR.
-- Gå gjennom egen endring: hemmeligheter, data, tester og dokumentasjon oppdatert, samme
-  feil andre steder.
-- Review: én automatisk gjennomgang per push. Svar på hvert funn med fiks eller begrunnelse.
-  Stopp når en gjennomgang ikke finner noe, eller etter tre runder.
-- Kommentarer fra en kollega løses av kollegaen, ikke av den som svarer.
-- Merge bare når CI er grønn og siste gjennomgang har lest siste commit.
-- Notater fra arbeidsflyten committes i `notes/<oppgave>/`, og er offentlige i et offentlig
-  repo. De slettes i oppgavens siste PR; git-historikken beholder dem.
-- Forskningsrepoer: push rett til `main` er greit; PR når dere vil ha en gjennomgang.
+- One branch per change, one PR per branch, with `main` as the base.
+- Branches are named `NNNN-name` (e.g. `0003-new-menu`): four digits that count per repo from `0000`,
+  then lowercase letters a-z, digits and hyphens. Branches from Dependabot are exempt.
+  `scripts/neste-gren.sh NAME` gives the next name. The step `grennavn` in `ci` stops a PR with a wrong
+  format or a number used by another PR ✓.
+- The PR description starts with what the change does, in a sentence that makes sense without
+  context.
+- Everything that ends up on GitHub is in English: code, comments, docs, templates, script
+  output, PRs and issues, and notes in `notes/<task>/` (plan, trial, spike, learning). Chat
+  with the developer may be in any language.
+- PRs are written in English: title, description, commit messages and replies in review threads.
+  Title and description become the squash commit on `main`.
+- Formatter and tests locally before a PR.
+- Go through your own change: secrets, data, tests and documentation updated, the same
+  mistake elsewhere.
+- Review: one automated review per push. Answer each finding with a fix or a reason.
+  Stop when a review finds nothing, or after three rounds.
+- Comments from a colleague are resolved by the colleague, not by the one who answers.
+- Merge only when CI is green and the last review has read the last commit.
+- Notes from the workflow are committed in `notes/<task>/`, and are public in a public
+  repo. They are deleted in the task's last PR; git history keeps them.
+- Research repos: pushing straight to `main` is fine; a PR when you want a review.
 
-## Regler for Claude
+## Rules for Claude
 
-Står i `plugins/clanker-workflow/arbeidsvaner.md`. Hvert medlem installerer pluginen
-`clanker-workflow` (se README), og dens hook laster reglene inn i starten av hver økt. Hvert
-repos `CLAUDE.md` har et kort utdrag og henviser dit. Sperre-hooken i samme plugin stopper
-Claude før kommandoer som er vanskelige å angre (`scripts/test-guard.sh` tester den). Den er
-et rekkverk, ikke en sikkerhetsgrense: hver person slår også på Claude Codes sandbox for Bash.
+In `plugins/clanker-workflow/arbeidsvaner.md`. Every member installs the plugin
+`clanker-workflow` (see the README), and its hook loads the rules at the start of every session. Every
+repo's `CLAUDE.md` has a short excerpt and points there. The guard hook in the same plugin stops
+Claude before commands that are hard to undo (`scripts/test-guard.sh` tests it). It is
+a guardrail, not a security boundary: each person also turns on Claude Code's sandbox for Bash.

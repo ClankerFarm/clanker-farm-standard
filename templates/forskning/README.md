@@ -1,41 +1,41 @@
-# <!-- Prosjektnavn -->
+# <!-- Project name -->
 
-<!-- Mal fra ClankerFarm/clanker-farm-standard (templates/forskning). Fyll inn og slett kommentarene. -->
+<!-- Template from ClankerFarm/clanker-farm-standard (templates/forskning). Fill in and delete the comments. -->
 
-<!-- Ett avsnitt: spørsmålet prosjektet undersøker. -->
+<!-- One paragraph: the question the project investigates. -->
 
-## Kjøre
+## Running
 
-<!-- Hvordan sette opp miljøet og kjøre analysen, f.eks. `pip install -r requirements.txt`. -->
+<!-- How to set up the environment and run the analysis, e.g. `pip install -r requirements.txt`. -->
 
-Første gang i en ny klone, så notebooks committes uten output:
+The first time in a new clone, so notebooks are committed without output:
 
 ```bash
 pip install nbstripout
 nbstripout --install
 ```
 
-CI stopper en notebook med output. Rett det med `nbstripout FILNAVN.ipynb` og commit på nytt.
+CI stops a notebook with output. Fix it with `nbstripout FILENAME.ipynb` and commit again.
 
 ## Data
 
-Data kan ligge i git (i `data/raw/`) bare når alt dette gjelder:
+Data may be in git (in `data/raw/`) only when all of this holds:
 
-- ingen persondata;
-- lisensen tillater deling;
-- hver fil er under ca. 50 MB.
+- no personal data;
+- the license allows sharing;
+- each file is under about 50 MB.
 
-Ellers ligger dataene utenfor git, og her står hvor de er og hvordan de hentes.
+Otherwise the data lives outside git, and this section says where it is and how to get it.
 
-`data/raw/` er urørt rådata. Koden leser derfra og skriver resultater et annet sted; den
-skal ikke endre en fil i `data/raw/`. Avledede data committes ikke.
+`data/raw/` is untouched raw data. The code reads from there and writes results elsewhere; it
+must not change a file in `data/raw/`. Derived data is not committed.
 
-Husk: blir repoet offentlig, blir hele historikken det også.
+Remember: if the repo becomes public, so does its whole history.
 
-| Fil eller kilde | Hvor | Lisens | Hentet |
+| File or source | Where | License | Fetched |
 |---|---|---|---|
 | <!-- data/raw/... --> | | | |
 
-## Lisens
+## License
 
-Ingen ennå. Koden får lisens når den publiseres.
+None yet. The code gets a license when it is published.

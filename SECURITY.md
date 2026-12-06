@@ -1,4 +1,4 @@
-# Sikkerhet
+# Security
 
-Fant du en sårbarhet? Ikke opprett en offentlig issue. Bruk **Report a vulnerability** under
-fanen *Security* i dette repoet (GitHub private vulnerability reporting).
+Found a vulnerability? Do not open a public issue. Use **Report a vulnerability** under
+the *Security* tab in this repo (GitHub private vulnerability reporting).

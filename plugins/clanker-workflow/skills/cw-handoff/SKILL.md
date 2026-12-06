@@ -10,7 +10,7 @@ argument-hint: ""
 Method inspired by Matt Pocock's public `handoff` and `retro`. `notes/<task>/plan.md` is
 the only place the state is kept (on the Small track: the pull request description).
 
-The notes are committed, and the repositories are public: write nothing in them you would not
+The notes are committed and written in English, and the repositories are public: write nothing in them you would not
 publish, and never secrets, personal data or real names. If `notes/<task>/` is gone from
 `main`, the task is done and `/cw-review` removed the notes: say so, and stop.
 

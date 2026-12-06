@@ -1,9 +1,9 @@
 # CLAUDE.md
 
-Dette repoet er ClankerFarm sin standard: dokumentasjon, maler, skript og en Claude Code-plugin.
+This repo is ClankerFarm's standard: documentation, templates, scripts and a Claude Code plugin.
 
-- Skript: bash med `set -euo pipefail`, krever `gh` og `jq`. Sjekk med `shellcheck scripts/*.sh`.
-- `audit-repo.sh` skal aldri endre noe. `apply-repo.sh` skal aldri endre noe uten `--yes`.
-- Endrer du en regel, oppdater både `docs/github-standard.md`, `plugins/clanker-workflow/arbeidsvaner.md` og skriptene der regelen står.
-- Følg [plugins/clanker-workflow/arbeidsvaner.md](plugins/clanker-workflow/arbeidsvaner.md). Pluginens `SessionStart`-hook laster den inn i hver økt.
-- Endrer du pluginen, øk `version` i `plugins/clanker-workflow/.claude-plugin/plugin.json`.
+- Scripts: bash with `set -euo pipefail`, need `gh` and `jq`. Check with `shellcheck scripts/*.sh`.
+- `audit-repo.sh` must never change anything. `apply-repo.sh` must never change anything without `--yes`.
+- If you change a rule, update `docs/github-standard.md`, `plugins/clanker-workflow/arbeidsvaner.md` and the scripts where the rule appears.
+- Follow [plugins/clanker-workflow/arbeidsvaner.md](plugins/clanker-workflow/arbeidsvaner.md). The plugin's `SessionStart` hook loads it into every session.
+- If you change the plugin, bump `version` in `plugins/clanker-workflow/.claude-plugin/plugin.json`.

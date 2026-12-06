@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# SessionStart-hook: legger ClankerFarm-arbeidsvanene inn som kontekst i hver økt,
-# også etter /clear og komprimering. Det som skrives til stdout, leser Claude.
+# SessionStart hook: adds the ClankerFarm working habits as context in every session,
+# also after /clear and compaction. What is written to stdout, Claude reads.
 set -euo pipefail
 
-printf '%s\n\n' "ClankerFarm-standarden gjelder i denne økten. Reglene under er krav, ikke forslag. Repoets egen CLAUDE.md kommer i tillegg og går foran ved konflikt."
+printf '%s\n\n' "The ClankerFarm standard applies in this session. The rules below are requirements, not suggestions. The repo's own CLAUDE.md comes in addition and takes precedence on conflict."
 cat "${CLAUDE_PLUGIN_ROOT:?}/arbeidsvaner.md"

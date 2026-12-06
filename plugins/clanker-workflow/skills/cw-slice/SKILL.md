@@ -59,7 +59,7 @@ If it turns out to touch behaviour, stop: the track is Normal. End with
 ## Spike (`spike: ...`)
 
 The smallest end-to-end path on one made-up case that decides the assumption. No polish.
-Write `notes/<task>/spike.md` with the commit, the result and a recommendation: go on,
+Write `notes/<task>/spike.md` in English with the commit, the result and a recommendation: go on,
 change direction or stop.
 
 ## Bug (`bug: ...`)

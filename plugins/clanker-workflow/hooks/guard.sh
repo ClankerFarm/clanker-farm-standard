@@ -1,27 +1,27 @@
 #!/usr/bin/env bash
-# PreToolUse-hook for Bash: stopper handlinger som er vanskelige å angre, før de kjøres.
-# Et rekkverk, ikke en sikkerhetsgrense. Exit 2 stopper kallet og viser meldingen til Claude.
+# PreToolUse hook for Bash: stops actions that are hard to undo, before they run.
+# A guardrail, not a security boundary. Exit 2 stops the call and shows the message to Claude.
 set -euo pipefail
-export LC_ALL=C # tegn for tegn, raskt også for lange kommandoer
+export LC_ALL=C # character by character, fast even for long commands
 
 stop() {
-  printf 'Stoppet av clanker-workflow: %s\nDette gjør utvikleren selv, i egen terminal, hvis det er riktig. Ikke prøv en omvei.\n' "$1" >&2
+  printf 'Stopped by clanker-workflow: %s\nThe developer does this themselves, in their own terminal, if it is right. Do not try a workaround.\n' "$1" >&2
   exit 2
 }
 fail() {
-  printf 'Stoppet av clanker-workflow: %s\nSi fra til utvikleren; sperren må rettes.\n' "$1" >&2
+  printf 'Stopped by clanker-workflow: %s\nTell the developer; the guard must be fixed.\n' "$1" >&2
   exit 2
 }
-# Alle andre feil i sperren stopper også kallet (exit 1 ville sluppet det gjennom).
-# Kalles fra trap; shellcheck ser ikke det.
+# Every other error in the guard also stops the call (exit 1 would let it through).
+# Called from trap; shellcheck does not see that.
 # shellcheck disable=SC2329
-on_exit() { (($1 == 0 || $1 == 2)) || fail "uventet feil i sperren (exit $1)."; }
+on_exit() { (($1 == 0 || $1 == 2)) || fail "unexpected error in the guard (exit $1)."; }
 trap 'on_exit $?' EXIT
 
-command -v jq >/dev/null 2>&1 || stop 'jq mangler, så sperren kan ikke lese kommandoen. Installer jq (brew install jq).'
+command -v jq >/dev/null 2>&1 || stop 'jq is missing, so the guard cannot read the command. Install jq (brew install jq).'
 
 input=$(cat)
-cmd=$(jq -r '.tool_input.command // empty' <<<"$input" 2>/dev/null) || fail 'hook-input er ikke gyldig JSON.'
+cmd=$(jq -r '.tool_input.command // empty' <<<"$input" 2>/dev/null) || fail 'hook input is not valid JSON.'
 cwd=$(jq -r '.cwd // empty' <<<"$input" 2>/dev/null) || cwd=''
 [[ -n $cmd ]] || exit 0
 [[ $cmd == *gh* || $cmd == *git* ]] || exit 0
@@ -32,7 +32,7 @@ protected() { [[ $1 == main || $1 == beta ]]; }
 lower() { tr '[:upper:]' '[:lower:]' <<<"$1"; }
 
 check_gh() {
-  # Globale flagg (-R/--repo) kan stå før underkommandoen.
+  # Global flags (-R/--repo) can come before the subcommand.
   local -a a=()
   while (($#)); do
     case $1 in
@@ -45,11 +45,11 @@ check_gh() {
   set -- "${a[@]}"
   case "${1:-} ${2:-}" in
     'release create'|'release upload'|'release delete'|'release edit'|'release delete-asset')
-      stop "gh release $2. Releaser lages bare av Actions fra main og beta." ;;
-    'workflow run') stop 'gh workflow run. Workflows startes av push og PR, ikke for hånd.' ;;
-    'secret set'|'secret delete'|'secret remove') stop "gh secret $2. Secrets settes bare av utvikleren." ;;
+      stop "gh release $2. Releases are made only by Actions from main and beta." ;;
+    'workflow run') stop 'gh workflow run. Workflows are started by push and PR, not by hand.' ;;
+    'secret set'|'secret delete'|'secret remove') stop "gh secret $2. Secrets are set only by the developer." ;;
     'repo create'|'repo delete'|'repo edit'|'repo rename'|'repo archive'|'repo unarchive')
-      stop "gh repo $2. Repoer opprettes og endres av utvikleren." ;;
+      stop "gh repo $2. Repos are created and changed by the developer." ;;
   esac
   [[ ${1:-} == api ]] || return 0
   shift
@@ -67,11 +67,11 @@ check_gh() {
   done
   method=$(tr '[:lower:]' '[:upper:]' <<<"$method")
   if ((graphql)); then
-    [[ $cmd == *mutation* ]] && stop 'gh api graphql med mutation endrer data på GitHub.'
+    [[ $cmd == *mutation* ]] && stop 'gh api graphql with mutation changes data on GitHub.'
     return 0
   fi
-  [[ -n $method && $method != GET ]] && stop "gh api -X $method endrer data på GitHub."
-  [[ -z $method && $body -eq 1 ]] && stop 'gh api med -f, -F eller --input blir POST og endrer data på GitHub.'
+  [[ -n $method && $method != GET ]] && stop "gh api -X $method changes data on GitHub."
+  [[ -z $method && $body -eq 1 ]] && stop 'gh api with -f, -F or --input becomes POST and changes data on GitHub.'
   return 0
 }
 
@@ -81,9 +81,9 @@ check_push() {
   while (($#)); do
     x=$1; shift
     case "$x" in
-      -f|--force|--force-with-lease*|--force-if-includes) stop 'git push --force skriver over historikk.' ;;
-      -d|--delete|--mirror|--prune) stop "git push $x sletter grener på origin." ;;
-      --no-verify) stop 'git push --no-verify hopper over hooks.' ;;
+      -f|--force|--force-with-lease*|--force-if-includes) stop 'git push --force overwrites history.' ;;
+      -d|--delete|--mirror|--prune) stop "git push $x deletes branches on origin." ;;
+      --no-verify) stop 'git push --no-verify skips hooks.' ;;
       --repo) repo=1; (($#)) && shift ;;
       --repo=*) repo=1 ;;
       -o|--push-option|--receive-pack|--exec) (($#)) && shift ;;
@@ -91,35 +91,35 @@ check_push() {
       *) pos+=("$x") ;;
     esac
   done
-  # Uten --repo er første posisjonelle argument remote; resten er refspecs.
+  # Without --repo the first positional argument is the remote; the rest are refspecs.
   if ((repo)); then
     ((${#pos[@]})) && refs=("${pos[@]}")
   elif ((${#pos[@]} > 1)); then
     refs=("${pos[@]:1}")
   fi
   if ((${#refs[@]} == 0)); then
-    protected "$(branch)" && stop "git push fra $(branch). Endringer går til main og beta bare via PR."
+    protected "$(branch)" && stop "git push from $(branch). Changes go to main and beta only through a PR."
     return 0
   fi
   for ref in "${refs[@]}"; do
-    [[ $ref == +* ]] && stop 'git push med + skriver over historikk.'
-    [[ $ref == :* ]] && stop "git push $ref sletter en gren på origin."
+    [[ $ref == +* ]] && stop 'git push with + overwrites history.'
+    [[ $ref == :* ]] && stop "git push $ref deletes a branch on origin."
     ref=${ref##*:}; ref=${ref#refs/heads/}
     [[ $ref == HEAD ]] && ref=$(branch)
-    protected "$ref" && stop "git push til $ref. Endringer går til main og beta bare via PR."
+    protected "$ref" && stop "git push to $ref. Changes go to main and beta only through a PR."
   done
   return 0
 }
 
 check_git() {
   gdir=${cwd:-.}
-  # Globale flagg før underkommandoen.
+  # Global flags before the subcommand.
   while (($#)); do
     case $1 in
       -C) shift; if (($#)); then if [[ $1 == /* ]]; then gdir=$1; else gdir=$gdir/$1; fi; shift; fi ;;
       -c) shift
         if (($#)); then
-          [[ $(lower "$1") == core.hookspath* ]] && stop 'git -c core.hooksPath hopper over hooks.'
+          [[ $(lower "$1") == core.hookspath* ]] && stop 'git -c core.hooksPath skips hooks.'
           shift
         fi ;;
       --git-dir|--work-tree|--namespace) shift; (($#)) && shift ;;
@@ -136,23 +136,23 @@ check_git() {
       for x in "$@"; do
         ((skip)) && { skip=0; continue; }
         case "$x" in
-          --no-verify) stop 'git commit --no-verify hopper over hooks.' ;;
+          --no-verify) stop 'git commit --no-verify skips hooks.' ;;
           -m|-F|-C|-c|--author|--date) skip=1 ;;
           --*) ;;
-          -*n*) stop 'git commit -n hopper over hooks.' ;;
+          -*n*) stop 'git commit -n skips hooks.' ;;
         esac
       done ;;
     config)
       for x in "$@"; do [[ $x == --get* || $x == -l || $x == --list ]] && return 0; done
       for x in "$@"; do
-        [[ $x == credential.* ]] && stop 'git config credential.* endrer hvor passord og tokens lagres.'
-        [[ $(lower "$x") == core.hookspath* ]] && stop 'git config core.hooksPath endrer hvilke hooks som kjøres.'
+        [[ $x == credential.* ]] && stop 'git config credential.* changes where passwords and tokens are stored.'
+        [[ $(lower "$x") == core.hookspath* ]] && stop 'git config core.hooksPath changes which hooks run.'
       done ;;
   esac
   return 0
 }
 
-# Én enkeltkommando, som ord. Fjern det som står foran selve programmet.
+# One simple command, as words. Remove what comes before the program itself.
 check_words() {
   local -a w=("$@")
   while ((${#w[@]})); do
@@ -169,15 +169,16 @@ check_words() {
     gh) ((${#rest[@]})) && check_gh "${rest[@]}" ;;
     git) ((${#rest[@]})) && check_git "${rest[@]}" ;;
     bash|sh|zsh|dash)
-      # bash -c 'kommando': sjekk strengen også.
+      # bash -c 'command': check the string too.
       [[ ${#w[@]} -gt 2 && ${w[1]} == -*c* ]] && scan "${w[2]}" ;;
     eval) ((${#rest[@]})) && scan "${rest[*]}" ;;
   esac
   return 0
 }
 
-# Les kommandoen omtrent som et skall: '…', "…", \-escape og \-linjeskift. Del i
-# enkeltkommandoer ved ; & | ( ) ` $( og linjeskift, og sjekk hver for seg.
+# Read the command roughly like a shell: '…', "…", \-escape and \-newline. Split into
+# simple commands at ; & | ( ) ` $( and newline, and check each one.
+
 scan() {
   local s=$1 i=0 c word='' have=0 rest part
   local n=${#s}

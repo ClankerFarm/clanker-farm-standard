@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Skriver neste grennavn etter standarden: NNNN-navn, der NNNN er én høyere enn det høyeste
-# nummeret blant grenene på origin og alle PR-er (også merge-de, der grenen er slettet).
-# Kjøres i repoet grenen skal lages i. Endrer ingenting.
-# Bruk: scripts/neste-gren.sh NAVN      (f.eks. ny-meny  ->  0003-ny-meny)
+# Prints the next branch name by the standard: NNNN-name, where NNNN is one higher than the
+# highest number among the branches on origin and all PRs (merged ones too, whose branch is deleted).
+# Run in the repo the branch is to be created in. Changes nothing.
+# Usage: scripts/neste-gren.sh NAME      (e.g. new-menu  ->  0003-new-menu)
 set -euo pipefail
 
-navn=${1:?Bruk: neste-gren.sh NAVN}
+navn=${1:?Usage: neste-gren.sh NAME}
 if [[ ! "$navn" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
-  echo "Navnet kan bare ha små bokstaver a-z, tall og enkle bindestreker: $navn" >&2
+  echo "The name may only have lowercase letters a-z, digits and single hyphens: $navn" >&2
   exit 1
 fi
 

@@ -1,6 +1,6 @@
-# Mal for forskningsrepoer (private). Bytt Python-stegene for andre språk, men behold
-# jobbene `Notebooks` og `gitleaks`: de håndhever reglene for private repoer i
-# docs/github-standard.md. audit-repo.sh sjekker at gitleaks-jobben finnes.
+# Template for research repos (private). Swap the Python steps for other languages, but keep
+# the `Notebooks` step and the `gitleaks` job: they enforce the rules for private repos in
+# docs/github-standard.md. audit-repo.sh checks that the gitleaks job exists.
 name: ci
 on:
   pull_request:
@@ -24,22 +24,23 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
           REPO: ${{ github.repository }}
         run: |
-          # ClankerFarm-standarden: grener heter NNNN-navn, nummerert per repo fra 0000.
+          # The ClankerFarm standard: branches are named NNNN-name, numbered per repo from 0000.
           case "$HEAD_REF" in dependabot/*) exit 0 ;; esac
           if [[ ! "$HEAD_REF" =~ ^([0-9]{4})-[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
-            echo "::error::Grennavnet må være NNNN-navn, for eksempel 0003-ny-meny. Er: $HEAD_REF"
+            echo "::error::The branch name must be NNNN-name, for example 0003-new-menu. Is: $HEAD_REF"
             exit 1
           fi
           n=${BASH_REMATCH[1]}
           brukt=$(gh api "repos/$REPO/pulls?state=all&per_page=100" --paginate \
             --jq ".[].head.ref | select(startswith(\"$n-\") and . != \"$HEAD_REF\")")
           if [[ -n "$brukt" ]]; then
-            echo "::error::Nummer $n er allerede brukt av: $brukt"
+            echo "::error::Number $n is already used by: $brukt"
+
             exit 1
           fi
       - name: Notebooks
         run: |
-          # En committet notebook skal være uten output (nbstripout, se README).
+          # A committed notebook must have no output (nbstripout, see README).
           bad=""
           while IFS= read -r -d '' f; do
             if jq -e '[.cells[]? | select(.cell_type == "code" and
@@ -49,21 +50,22 @@ jobs:
             fi
           done < <(git ls-files -z -- '*.ipynb')
           if [ -n "$bad" ]; then
-            echo "::error::Notebook med output er committet. Kjør nbstripout på filene og commit på nytt (se README):"
+            echo "::error::A notebook with output is committed. Run nbstripout on the files and commit again (see README):"
             printf '%s' "$bad"
             exit 1
           fi
-          echo "Ingen notebooks med output."
+          echo "No notebooks with output."
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install ruff pytest
       - run: ruff check .
-      - name: Tester
-        run: pytest || [ $? -eq 5 ]   # 5: ingen tester funnet, greit i et forskningsrepo
-  # Private repoer har ikke GitHub secret scanning på Free. gitleaks leser hele historikken.
-  # Binærfilen lastes ned med fast versjon og sjekkes mot SHA-256 (gitleaks-action krever
-  # lisens for organisasjoner).
+      - name: Tests
+        run: pytest || [ $? -eq 5 ]   # 5: no tests found, fine in a research repo
+  # Private repos do not have GitHub secret scanning on Free. gitleaks reads the whole history.
+  # The binary is downloaded at a fixed version and checked against SHA-256 (gitleaks-action
+  # needs a license for organizations).
+
   gitleaks:
     runs-on: ubuntu-latest
     timeout-minutes: 10

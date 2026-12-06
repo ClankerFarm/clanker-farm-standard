@@ -1,88 +1,88 @@
 # clanker-farm-standard
 
-Felles standard for repoer i ClankerFarm: GitHub-innstillinger, maler, skript som sjekker
-og retter innstillinger, og arbeidsflyten for Claude Code som plugin.
+Shared standard for repos in ClankerFarm: GitHub settings, templates, scripts that check
+and fix settings, and the Claude Code workflow as a plugin.
 
-Hvorfor det ser slik ut: [VURDERING.md](VURDERING.md). Selve standarden:
+Why it looks like this: [VURDERING.md](VURDERING.md). The standard itself:
 [docs/github-standard.md](docs/github-standard.md).
 
-## Innhold
+## Contents
 
-| Sti | Hva |
+| Path | What |
 |---|---|
-| `docs/github-standard.md` | Reglene: innstillinger, sikkerhet, Actions, arbeidsflyt. |
-| `templates/app/` | Filer å kopiere inn i et nytt offentlig repo eller en app: `CLAUDE.md`, `LICENSE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
-| `templates/forskning/` | Filer for et privat forskningsrepo: `ci.yml` med `gitleaks` og notebook-sjekk, `.gitattributes` for `nbstripout`, `README.md` med dataregler, `data/raw/`. |
-| `rulesets/main.json` | Ruleset for standardgrenen. |
-| `scripts/audit-repo.sh` | Leser et repo og lister avvik. Endrer ingenting. Exit 1 ved avvik, 2 hvis GitHub ikke kunne leses (da er resultatet ukjent). |
-| `scripts/apply-repo.sh` | Retter innstillingene. Viser planen, krever `--yes`, sjekker etterpå. |
-| `scripts/audit-org.sh` | Kjører `audit-repo.sh` på alle repoer i organisasjonen. Endrer ingenting. |
-| `scripts/neste-gren.sh` | Skriver neste grennavn, `NNNN-navn`, for repoet du står i. |
-| `scripts/new-repo.sh` | Lager et nytt offentlig app-repo etter standarden (`templates/app/`). Viser planen, krever `--yes`. |
-| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Hooks i `hooks/`: én laster arbeidsvanene inn i hver økt, sperre-hooken stopper kommandoer som er vanskelige å angre. |
-| `plugins/clanker-workflow/arbeidsvaner.md` | Felles arbeidsvaner for Claude. |
-| `scripts/test-guard.sh` | Tester sperre-hooken mot kommandoer som skal stoppes og tillates. |
-| `scripts/test-audit.sh` | Tester `audit-repo.sh` og `apply-repo.sh` mot en falsk `gh` med oppdiktede repoer. |
-| `scripts/test-templates.sh` | Kjører notebook-sjekken og `gitleaks`-jobben fra forskningsmalen mot oppdiktede repoer. |
+| `docs/github-standard.md` | The rules: settings, security, Actions, workflow. |
+| `templates/app/` | Files to copy into a new public repo or an app: `CLAUDE.md`, `LICENSE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
+| `templates/forskning/` | Files for a private research repo: `ci.yml` with `gitleaks` and a notebook check, `.gitattributes` for `nbstripout`, `README.md` with data rules, `data/raw/`. |
+| `rulesets/main.json` | Ruleset for the default branch. |
+| `scripts/audit-repo.sh` | Reads a repo and lists deviations. Changes nothing. Exit 1 on deviations, 2 if GitHub could not be read (then the result is unknown). |
+| `scripts/apply-repo.sh` | Fixes the settings. Shows the plan, needs `--yes`, checks afterwards. |
+| `scripts/audit-org.sh` | Runs `audit-repo.sh` on every repo in the organization. Changes nothing. |
+| `scripts/neste-gren.sh` | Prints the next branch name, `NNNN-name`, for the repo you are in. |
+| `scripts/new-repo.sh` | Creates a new public app repo by the standard (`templates/app/`). Shows the plan, needs `--yes`. |
+| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Hooks in `hooks/`: one loads the working habits into every session, the guard hook stops commands that are hard to undo. |
+| `plugins/clanker-workflow/arbeidsvaner.md` | Shared working habits for Claude. |
+| `scripts/test-guard.sh` | Tests the guard hook against commands that must be stopped and allowed. |
+| `scripts/test-audit.sh` | Tests `audit-repo.sh` and `apply-repo.sh` against a fake `gh` with made-up repos. |
+| `scripts/test-templates.sh` | Runs the notebook check and the `gitleaks` job from the research template against made-up repos. |
 
-## Sjekke og rette et repo
+## Checking and fixing a repo
 
-Krever `gh` innlogget med adminrett på repoet, og `jq`.
+Needs `gh` signed in with admin rights on the repo, and `jq`.
 
 ```bash
 scripts/audit-repo.sh ClankerFarm/REPO
 ```
 
 ```bash
-scripts/apply-repo.sh ClankerFarm/REPO          # viser hva som endres
-scripts/apply-repo.sh ClankerFarm/REPO --yes    # gjør det, og kjører audit etterpå
+scripts/apply-repo.sh ClankerFarm/REPO          # shows what will change
+scripts/apply-repo.sh ClankerFarm/REPO --yes    # does it, and runs the audit afterwards
 ```
 
-## Nytt repo
+## New repo
 
-Småprosjekter legges som en mappe i [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter) (se README der), og arver da alt fra det repoet. Eget repo bare når noe er bundet til repoet, som releaser en app oppdaterer seg fra, eller for forskning.
+Small projects go as a folder in [ClankerFarm/prosjekter](https://github.com/ClankerFarm/prosjekter) (see the README there), and then inherit everything from that repo. A repo of its own only when something is bound to the repo, such as releases an app updates itself from, or for research.
 
-**App (offentlig):**
+**App (public):**
 
 ```bash
-scripts/new-repo.sh NAVN          # viser planen
-scripts/new-repo.sh NAVN --yes    # lager repoet, pusher templates/app/, setter innstillingene
+scripts/new-repo.sh NAME          # shows the plan
+scripts/new-repo.sh NAME --yes    # creates the repo, pushes templates/app/, sets the settings
 ```
 
-Fyll så inn `CLAUDE.md` og `README.md`, og tilpass `ci.yml` og `dependabot.yml` til språket
-(malen er for Python) i første PR. Får repoet ikke releaser, slett `dependabot.yml`
-(ukentlige versjonsoppdateringer er bare for apper med brukere). Når `ci` har kjørt én gang,
-kjør `apply-repo.sh` igjen, så kommer statussjekken `ci` med i rulesetet. Har repoet releaser,
-setter den også `beta`-ruleset, environment `release` og immutable releases.
+Then fill in `CLAUDE.md` and `README.md`, and adapt `ci.yml` and `dependabot.yml` to the language
+(the template is for Python) in the first PR. If the repo will not have releases, delete `dependabot.yml`
+(weekly version updates are only for apps with users). Once `ci` has run once,
+run `apply-repo.sh` again, so the status check `ci` is added to the ruleset. If the repo has releases,
+it also sets the `beta` ruleset, the environment `release` and immutable releases.
 
-**Forskning (privat):**
+**Research (private):**
 
-1. Lag et privat repo og kopier innholdet i `templates/forskning/` til roten. Fyll inn
-   `README.md`, særlig avsnittet om data.
-2. Kjør `pip install nbstripout && nbstripout --install` i klonen.
-3. Kjør `apply-repo.sh`. Den hopper over ruleset og secret scanning (krever offentlig repo
-   på Free); `gitleaks`-jobben i `ci.yml` tar det siste.
+1. Create a private repo and copy the contents of `templates/forskning/` to the root. Fill in
+   `README.md`, especially the section on data.
+2. Run `pip install nbstripout && nbstripout --install` in the clone.
+3. Run `apply-repo.sh`. It skips ruleset and secret scanning (they need a public repo
+   on Free); the `gitleaks` job in `ci.yml` covers the latter.
 
-## Sjekke alle repoer
+## Checking all repos
 
 ```bash
 scripts/audit-org.sh
 ```
 
-## Arbeidsflyten i Claude Code
+## The workflow in Claude Code
 
-Pluginen `clanker-workflow` gir skillene `/cw-grill` osv. og en hook som laster
-[arbeidsvanene](plugins/clanker-workflow/arbeidsvaner.md) inn i starten av hver økt, også
-etter `/clear` og komprimering. Reglene gjelder da uten at noen ber om dem.
+The `clanker-workflow` plugin provides the skills `/cw-grill` etc. and a hook that loads
+[the working habits](plugins/clanker-workflow/arbeidsvaner.md) at the start of every session, also
+after `/clear` and compaction. The rules then apply without anyone asking for them.
 
-Hvert medlem installerer den én gang, på kontoen sin, ikke per repo:
+Each member installs it once, on their account, not per repo:
 
-**Skyøkter (claude.ai/code og Claude-appen):** gå til
-[claude.ai/customize/plugins](https://claude.ai/customize/plugins), legg til markedsplassen
-`ClankerFarm/clanker-farm-standard` og skru på `clanker-workflow`. Gjelder alle nye skyøkter,
-med eller uten repo.
+**Cloud sessions (claude.ai/code and the Claude app):** go to
+[claude.ai/customize/plugins](https://claude.ai/customize/plugins), add the marketplace
+`ClankerFarm/clanker-farm-standard` and turn on `clanker-workflow`. Applies to all new cloud sessions,
+with or without a repo.
 
-**Egen maskin (Claude Code i terminal eller desktop):**
+**Your own machine (Claude Code in the terminal or desktop):**
 
 ```bash
 claude plugin marketplace add ClankerFarm/clanker-farm-standard
@@ -92,29 +92,29 @@ claude plugin marketplace add ClankerFarm/clanker-farm-standard
 claude plugin install clanker-workflow@clanker-farm --scope user
 ```
 
-Oppdatere til siste versjon:
+Update to the latest version:
 
 ```bash
 claude plugin marketplace update clanker-farm
 ```
 
-En plugin som bare er nevnt i et repos `.claude/settings.json` lastes ikke inn i skyøkter, så
-det brukes ikke. Repoet er offentlig, så alle kan hente markedsplassen uten egen tilgang.
+A plugin that is only named in a repo's `.claude/settings.json` is not loaded in cloud sessions, so
+that is not used. The repo is public, so anyone can fetch the marketplace without access of their own.
 
-Skills kalles da som `/cw-grill <oppgave>` osv. (full form: `/clanker-workflow:cw-grill`). Prefikset `cw-` gjør at navnene ikke kolliderer med innebygde kommandoer som `/plan`, `/review` og `/resume`.
+Skills are then called as `/cw-grill <task>` etc. (full form: `/clanker-workflow:cw-grill`). The prefix `cw-` keeps the names from colliding with built-in commands such as `/plan`, `/review` and `/resume`.
 
-Flyt: `/cw-grill <oppgave>` → `/cw-plan` → `/cw-slice 1..n` → `/cw-trial` → `/cw-review pr` → `/cw-handoff`.
-Ny økt: `/cw-resume`. Små endringer: `/cw-grill` → `/cw-slice` → `/cw-review small pr`.
+Flow: `/cw-grill <task>` → `/cw-plan` → `/cw-slice 1..n` → `/cw-trial` → `/cw-review pr` → `/cw-handoff`.
+New session: `/cw-resume`. Small changes: `/cw-grill` → `/cw-slice` → `/cw-review small pr`.
 
-### Sperre-hooken
+### The guard hook
 
-Pluginen har en hook som stopper Claude før Bash-kommandoer som er vanskelige å angre:
-releaser, `gh workflow run`, secrets, opprette, endre eller slette repoer, `gh api` som
-skriver, push til `main` eller `beta`, force-push, `--no-verify` og `git config credential.*`.
-Claude får en norsk melding om at utvikleren må gjøre det selv. Hooken krever `jq`.
+The plugin has a hook that stops Claude before Bash commands that are hard to undo:
+releases, `gh workflow run`, secrets, creating, changing or deleting repos, `gh api` that
+writes, a push to `main` or `beta`, force-push, `--no-verify` and `git config credential.*`.
+Claude gets a message that the developer must do it themselves. The hook needs `jq`.
 
-Den er et rekkverk, ikke en sikkerhetsgrense. Slå derfor også på Claude Codes sandbox for
-Bash, hver i sin egen `~/.claude/settings.json`:
+It is a guardrail, not a security boundary. So also turn on Claude Code's sandbox for
+Bash, each in their own `~/.claude/settings.json`:
 
 ```json
 {
@@ -124,11 +124,11 @@ Bash, hver i sin egen `~/.claude/settings.json`:
 }
 ```
 
-Eller skriv `/sandbox` i en økt. Etter en ny versjon av pluginen:
+Or type `/sandbox` in a session. After a new version of the plugin:
 
 ```bash
 claude plugin update clanker-workflow@clanker-farm
 ```
 
-Metoden bygger på Matt Pococks offentlige skills (`grill-me`, `to-spec`, `tdd`,
+The method builds on Matt Pocock's public skills (`grill-me`, `to-spec`, `tdd`,
 `code-review`, `handoff`).

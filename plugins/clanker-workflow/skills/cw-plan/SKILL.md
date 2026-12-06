@@ -15,6 +15,8 @@ plan needs is missing, ask it in one round, as `/cw-grill` does, before you writ
 
 ## Write in `notes/<task>/plan.md`
 
+Write in English, like everything that ends up on GitHub.
+
 1. **Acceptance criteria** as observable behaviour. Each is checked by a test or a script,
    or by the developer by name, never by "looks good".
 2. **Test cases.** Made-up data only. For each case: what it tests and the expected
