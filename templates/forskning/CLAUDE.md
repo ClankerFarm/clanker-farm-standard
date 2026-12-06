@@ -1,19 +1,19 @@
 # CLAUDE.md
 
-<!-- Mal fra ClankerFarm/clanker-farm-standard (templates/forskning). Fyll inn og slett kommentarene. -->
+<!-- Template from ClankerFarm/clanker-farm-standard (templates/forskning). Fill in and delete the comments. -->
 
-- Språk: <!-- f.eks. Python 3.12 -->
-- Linter: <!-- f.eks. `ruff check .` -->
-- Tester: <!-- f.eks. `pytest`, hvis noen -->
+- Language: <!-- e.g. Python 3.12 -->
+- Linter: <!-- e.g. `ruff check .` -->
+- Tests: <!-- e.g. `pytest`, if any -->
 
-Følg ClankerFarm-standarden. Pluginen `clanker-workflow` laster arbeidsvanene inn i starten av
-hver økt:
+Follow the ClankerFarm standard. The `clanker-workflow` plugin loads the working habits at the start of
+every session:
 https://github.com/ClankerFarm/clanker-farm-standard/blob/main/plugins/clanker-workflow/arbeidsvaner.md
 
-Kort:
-- Forskningsrepo: push rett til `main` er greit. Spør før sletting, endring av innstillinger og
-  publisering, og før repoet gjøres offentlig.
-- Aldri hemmeligheter eller persondata i repo, kommandoer eller svar. Testdata er oppdiktet.
-- Rådata i `data/raw/` skal ikke endres. Notebooks committes uten output (`nbstripout`).
-- PR-er skrives på engelsk: tittel, beskrivelse, commit-meldinger og svar i review-tråder.
-- Les tilstanden tilbake etter en endring.
+In short:
+- Research repo: pushing straight to `main` is fine. Ask before a deletion, a change of settings and
+  publishing, and before the repo is made public.
+- Never secrets or personal data in the repo, in commands or in replies. Test data is made up.
+- Raw data in `data/raw/` must not be changed. Notebooks are committed without output (`nbstripout`).
+- Everything that ends up on GitHub is in English: code, comments, docs, PRs, issues and `notes/`.
+- Read the state back after a change.

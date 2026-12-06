@@ -4,7 +4,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  # Økosystemet prosjektet bruker, f.eks. pip, npm, cargo. Slett hvis ingen.
+  # The ecosystem the project uses, e.g. pip, npm, cargo. Delete if none.
+
   - package-ecosystem: pip
     directory: /
     schedule:

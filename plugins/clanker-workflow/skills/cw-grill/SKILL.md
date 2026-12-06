@@ -57,6 +57,7 @@ it.
 
 After the confirmation, and not before:
 
+- Write in English, like everything that ends up on GitHub.
 - Name the branch `NNNN-name` with the next number, as the ClankerFarm working habits (`arbeidsvaner.md`) describe.
 - **Normal and High risk:** write `notes/<task>/plan.md` with a header (*Branch*, *Goal*,
   *What remains, in order* with `Next action: /cw-plan` as its first line, *Out of scope*,

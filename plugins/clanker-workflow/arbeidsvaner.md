@@ -1,81 +1,87 @@
-# Arbeidsvaner for Claude i ClankerFarm-repoer
+# Working habits for Claude in ClankerFarm repos
 
-## Handlinger som krever spørsmål først
+## Actions that need a question first
 
-- Spør før det som er vanskelig å angre eller synlig utad: push til `main`, merge, sletting
-  av repo eller gren, endring av innstillinger, publisering.
-- Commit og push bare når du blir bedt om det. Lag gren først hvis du står på `main`.
-- Aldri hemmeligheter i kommandoer, filer eller svar.
-- Ikke `--no-verify` uten at du blir bedt om det.
-- Releaser lages bare av GitHub Actions. Claude skal ikke lage releaser for hånd, sette
-  secrets eller endre organisasjonsinnstillinger; det gjør utvikleren. Sperre-hooken stopper
-  `gh release create`, `gh secret set` og `gh api`-kall som skriver. En privat nøkkel
-  lages og settes av utvikleren i egen terminal, og Claude skal aldri se den.
-- Stopper sperre-hooken en kommando: si hva utvikleren må gjøre selv. Ikke prøv en omvei.
-- Avvises en push for manglende token-scope: si det og be utvikleren kjøre
-  `gh auth refresh -s <scope>`. Ikke bytt credential helper for å komme rundt det.
+- Ask before what is hard to undo or visible outside: a push to `main`, a merge, deleting
+  a repo or branch, changing settings, publishing.
+- Commit and push only when asked to. Create a branch first if you are on `main`.
+- Never secrets in commands, files or replies.
+- No `--no-verify` unless you are asked to.
+- Releases are made only by GitHub Actions. Claude must not make releases by hand, set
+  secrets or change organization settings; the developer does that. The guard hook stops
+  `gh release create`, `gh secret set` and `gh api` calls that write. A private key is
+  created and set by the developer in their own terminal, and Claude must never see it.
+- If the guard hook stops a command: say what the developer must do themselves. Do not try a workaround.
+- If a push is rejected for a missing token scope: say so and ask the developer to run
+  `gh auth refresh -s <scope>`. Do not switch credential helper to get around it.
 
-## Sjekk virkning
+## Check the effect
 
-- Les tilstanden tilbake etter en endring. En returkode er ikke bevis.
-- Etter en forespørsel om review: sjekk at reviewen faktisk ble registrert på PR-en. En
-  forespørsel kan lykkes og ikke gjøre noe når en kvote er brukt opp.
+- Read the state back after a change. A return code is not proof.
+- After a review request: check that the review was actually registered on the PR. A
+  request can succeed and do nothing when a quota is used up.
 
-## PR-er
+## Language
 
-- PR-er skrives på engelsk: tittel, beskrivelse, commit-meldinger og svar i review-tråder.
-  Tittel og beskrivelse blir squash-commiten på `main`.
-- PR-er merges med squash. Unntak: i en kopi av andres prosjekt (`rulesets/upstream-kopier.txt`)
-  merges en PR som henter inn endringer fra upstream med merge-commit.
+- Everything that ends up on GitHub is in English: code, comments, docs, templates, script
+  output, PRs and issues, and notes in `notes/<task>/` (plan, trial, spike, learning). Chat
+  with the developer may be in any language.
 
-## Review-runder
+## PRs
 
-- Én automatisk review per push. Fiks funn som holder, svar på de andre med begrunnelse i
-  tråden, løs trådene den automatiske reviewen åpnet, push og be om neste.
-- En tråd fra en kollega besvares, men løses av kollegaen.
-- Etter tredje runde: svar på funnene uten å pushe, og spør om dere skal avslutte, ta én
-  runde til eller dele PR-en. Siste review må ha lest siste commit før merge.
+- PRs are written in English: title, description, commit messages and replies in review threads.
+  Title and description become the squash commit on `main`.
+- PRs are merged with squash. Exception: in a copy of someone else's project (`rulesets/upstream-kopier.txt`)
+  a PR that brings in changes from upstream is merged with a merge commit.
 
-## Én fil, én gren
+## Review rounds
 
-- Grener heter `NNNN-navn`: fire sifre, bindestrek, og et navn med små bokstaver a-z, tall og
-  bindestreker, f.eks. `0003-ny-meny`. Nummeret teller per repo fra `0000`, og hver ny gren får
-  neste nummer. Unntak: grener Dependabot lager. CI-sjekken `ci` stopper en PR med feil navn eller
-  et nummer som er brukt før. Finn navnet slik, i repoet, før grenen lages:
+- One automated review per push. Fix findings that hold, answer the others with a reason in
+  the thread, resolve the threads the automated review opened, push and ask for the next one.
+- A thread from a colleague is answered, but resolved by the colleague.
+- After the third round: answer the findings without pushing, and ask whether to end, take one
+  more round or split the PR. The last review must have read the last commit before merge.
+
+## One file, one branch
+
+- Branches are named `NNNN-name`: four digits, a hyphen, and a name of lowercase letters a-z, digits and
+  hyphens, e.g. `0003-new-menu`. The number counts per repo from `0000`, and each new branch gets
+  the next number. Exception: branches Dependabot creates. The CI check `ci` stops a PR with a wrong name or
+  a number used before. Find the name like this, in the repo, before the branch is created:
 
   ```bash
   siste=$( { git ls-remote --heads origin | sed 's|.*refs/heads/||'
              gh api "repos/{owner}/{repo}/pulls?state=all&per_page=100" --paginate --jq '.[].head.ref'
            } | grep -oE '^[0-9]{4}-' | tr -d - | sort -n | tail -1 || true)
-  printf '%04d-%s\n' "$(( ${siste:+10#$siste + 1} ))" NAVN
+  printf '%04d-%s\n' "$(( ${siste:+10#$siste + 1} ))" NAME
   ```
 
-  Lag grenen og push den med en gang, så nummeret er tatt før noen andre regner ut sitt.
+  Create the branch and push it at once, so the number is taken before anyone else works out theirs.
 
-- Kjør en oppgave som én gren med slices etter hverandre. Parallelliser bare med
-  sub-agenter som leser, og uavhengige testkjøringer. Foreslår du parallelle grener: oppgi
-  kostnaden i PR-er og review-runder mot tiden spart.
-- Når en plan er godkjent: rydd bort merge-de grener, oppdater `main`, start ny økt, og lag
-  implementasjonsgrenen fra `main` som inneholder planen.
+- Run a task as one branch with slices one after another. Parallelize only with
+  sub-agents that read, and independent test runs. If you propose parallel branches: state
+  the cost in PRs and review rounds against the time saved.
+- When a plan is approved: clean up merged branches, update `main`, start a new session, and create
+  the implementation branch from the `main` that contains the plan.
 
-## Notater i `notes/`
+## Notes in `notes/`
 
-- Arbeidsflyten committer plan, trial og læring i `notes/<oppgave>/` i roten av repoet.
-- I et offentlig repo er notatene offentlige: ingen hemmeligheter, persondata, ekte navn
-  eller noe dere ikke vil publisere. Det samme i et privat repo, fordi det kan bli offentlig.
-- Når oppgavens siste PR skal merges, slettes `notes/<oppgave>/` i en egen commit i den PR-en.
-  Git-historikken beholder notatene.
+- The workflow commits plan, trial and learning in `notes/<task>/` at the root of the repo.
+- In a public repo the notes are public: no secrets, personal data, real names
+  or anything you would not publish. The same in a private repo, because it may become public.
+- When the task's last PR is to be merged, `notes/<task>/` is deleted in a commit of its own in that PR.
+  Git history keeps the notes.
 
-## Data og notebooks
+## Data and notebooks
 
-- Rådata i `data/raw/` skal ikke endres. Data i git bare etter reglene i
-  `docs/github-standard.md` (ingen persondata, delbar lisens, under ca. 50 MB).
-- Notebooks committes uten output. Feiler CI på det, kjør `nbstripout` på filen.
+- Raw data in `data/raw/` must not be changed. Data in git only by the rules in
+  `docs/github-standard.md` (no personal data, a shareable license, under about 50 MB).
+- Notebooks are committed without output. If CI fails on that, run `nbstripout` on the file.
 
-## Tester
+## Tests
 
-- Hver `/cw-slice` tester sine egne tilfeller. `/cw-trial` er siste test, hele løsningen ende til
-  ende, med eksisterende tester som regresjon. Regresjon er ikke en egen slice.
-- Må en test lese fritekst (LLM-svar, håndskrevne loggmeldinger): match bare fast ordlyd
-  koden selv lager, merk stedet i koden som prosa-lesing, og flagg resten for en person.
-  Foreslå dette før tredje lapp på samme regex.
+- Each `/cw-slice` tests its own cases. `/cw-trial` is the last test, the whole solution end to
+  end, with existing tests as regression. Regression is not a slice of its own.
+- If a test must read free text (LLM answers, hand-written log messages): match only fixed wording
+  the code itself produces, mark the place in the code as prose reading, and flag the rest for a person.
+  Propose this before the third patch to the same regex.

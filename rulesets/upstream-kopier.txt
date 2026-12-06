@@ -1,6 +1,6 @@
-# Repoer som er kopier av andres prosjekt (docs/github-standard.md, «Unntak, kopi av andres
-# prosjekt»). apply-repo.sh og audit-repo.sh leser denne lista. Én OWNER/REPO per linje.
-# For disse: upstream-lisensen og upstream-standardgrenen beholdes, merge-commit er tillatt i
-# tillegg til squash, og rulesetet krever ikke lineær historikk. Da kan endringer fra
-# upstream hentes inn med en PR som merges med merge-commit.
+# Repos that are copies of someone else's project (docs/github-standard.md, "Exception, copy of
+# someone else's project"). apply-repo.sh and audit-repo.sh read this list. One OWNER/REPO per line.
+# For these: the upstream license and the upstream default branch are kept, merge commit is allowed
+# in addition to squash, and the ruleset does not require linear history. Then changes from
+# upstream can be brought in with a PR that is merged with a merge commit.
 ClankerFarm/siril

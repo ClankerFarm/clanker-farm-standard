@@ -1,87 +1,92 @@
-# Vurdering av forslagspakken
+# Assessment of the proposal package
 
-Kilde: `privat-github.zip` (github-praksis.md, 7 skills, 7 minnefiler), lest 2026-12-03.
-Pakken var skrevet for én person med privat konto. ClankerFarm er en organisasjon på
-**GitHub Free** med **2 medlemmer**, og det endrer noen av svarene.
+Source: `privat-github.zip` (github-praksis.md, 7 skills, 7 memory files), read 2026-12-03.
+The package was written for one person with a private account. ClankerFarm is an organization on
+**GitHub Free** with **2 members**, and that changes some of the answers.
 
-## Tatt med
+## Taken in
 
-| Forslag | Hvor | Merknad |
+| Proposal | Where | Note |
 |---|---|---|
-| Repoinnstillinger (bare squash, slett gren etter merge, PR-tittel/-tekst) | `scripts/apply-repo.sh` | Uendret. Kopier av andres prosjekt tillater også merge-commit (`rulesets/upstream-kopier.txt`). |
-| Actions: `GITHUB_TOKEN` kun lesing, Actions kan ikke godkjenne PR | `scripts/apply-repo.sh` | Uendret. |
-| Dependabot alerts og security updates | `scripts/apply-repo.sh` | Virker på Free, også private repoer. |
-| Ruleset for `main` | `rulesets/main.json` | Se «Endret». |
-| `ci.yml` og `dependabot.yml` | `templates/app/.github/` | SHA-ene er slått opp og satt inn (checkout v7.0.1, setup-python v7.1.0). |
-| Hemmeligheter, data, Claude-regler | `docs/github-standard.md`, `templates/app/CLAUDE.md` | Uendret i innhold. |
-| Arbeidsflyten `/cw-grill` → `/cw-plan` → `/cw-slice` → `/cw-trial` → `/cw-review` → `/cw-handoff`, `/cw-resume` | `plugins/clanker-workflow/` | Pakket som Claude Code-plugin, så alle installerer samme versjon. |
-| Minnefilene om review-runder, én gren, slice/trial, prosa i tester | `plugins/clanker-workflow/arbeidsvaner.md` | Slått sammen til én fil som repoenes `CLAUDE.md` peker til. |
+| Repo settings (squash only, delete branch after merge, PR title/description) | `scripts/apply-repo.sh` | Unchanged. Copies of someone else's project also allow merge commit (`rulesets/upstream-kopier.txt`). |
+| Actions: `GITHUB_TOKEN` read-only, Actions cannot approve PRs | `scripts/apply-repo.sh` | Unchanged. |
+| Dependabot alerts and security updates | `scripts/apply-repo.sh` | Works on Free, private repos too. |
+| Ruleset for `main` | `rulesets/main.json` | See "Changed". |
+| `ci.yml` and `dependabot.yml` | `templates/app/.github/` | The SHAs are looked up and filled in (checkout v7.0.1, setup-python v7.1.0). |
+| Secrets, data, Claude rules | `docs/github-standard.md`, `templates/app/CLAUDE.md` | Unchanged in content. |
+| The workflow `/cw-grill` → `/cw-plan` → `/cw-slice` → `/cw-trial` → `/cw-review` → `/cw-handoff`, `/cw-resume` | `plugins/clanker-workflow/` | Packaged as a Claude Code plugin, so everyone installs the same version. |
+| The memory files on review rounds, one branch, slice/trial, prose in tests | `plugins/clanker-workflow/arbeidsvaner.md` | Merged into one file that the repos' `CLAUDE.md` points to. |
 
-## Endret
+## Changed
 
-- **Ruleset og Free-planen.** Rulesets på private repoer krever Team-plan for
-  organisasjoner. Skriptet setter ruleset bare på offentlige repoer og sier fra om private.
-- **Secret scanning og push protection** er bare gratis på offentlige repoer. Skriptet
-  slår dem på der, og hopper over private med en melding.
-- **Statussjekken `ci`** legges bare inn i rulesetet når workflowen `ci` har kjørt minst
-  én gang i repoet; ellers ville alle PR-er blokkeres (som forslaget selv advarer om).
-- **Review-tråder.** `/cw-review` løste alle tråder automatisk. Med to personer kan en tråd
-  være fra en kollega, så skillen løser nå bare tråder fra den automatiske reviewen.
-- **Runde-taket.** `/cw-review` sa «les, ikke svar» etter runde 3, minnefilen sa «svar og
-  lukk uten push». Samkjørt: svar i tråden, ikke push.
-- **«Jeg jobber alene»** er strøket. Godkjenningskravet står likevel på 0 inntil dere
-  bestemmer annet (se «Bestemt»).
-- **Lese og skrive i ett.** Forslaget hadde `gh api`-kommandoer til å lime inn. De er nå
-  to skript: `audit-repo.sh` (bare lesing) og `apply-repo.sh` (viser plan, krever `--yes`,
-  leser tilbake etterpå).
+- **Ruleset and the Free plan.** Rulesets on private repos need a Team plan for
+  organizations. The script sets a ruleset only on public repos and reports private ones.
+- **Secret scanning and push protection** are free only on public repos. The script
+  turns them on there, and skips private ones with a message.
+- **The status check `ci`** is added to the ruleset only once the workflow `ci` has run at least
+  once in the repo; otherwise every PR would be blocked (as the proposal itself warns).
+- **Review threads.** `/cw-review` resolved every thread automatically. With two people a thread can
+  be from a colleague, so the skill now resolves only threads from the automated review.
+- **The round cap.** `/cw-review` said "read, do not answer" after round 3, the memory file said "answer and
+  close without a push". Aligned: answer in the thread, do not push.
+- **"I work alone"** is struck. The approval requirement still stays at 0 until you
+  decide otherwise (see "Decided").
+- **Reading and writing in one.** The proposal had `gh api` commands to paste. They are now
+  two scripts: `audit-repo.sh` (read only) and `apply-repo.sh` (shows a plan, needs `--yes`,
+  reads back afterwards).
 
-## Droppet
+## Dropped
 
-- **`solve-auth-yourself`.** Den lærer Claude å omgå git sin credential-oppsett for å pushe
-  workflow-endringer med et annet token. Når et token mangler et scope, er det ofte med
-  vilje. I en organisasjon skal Claude heller spørre.
-- **«Privat konto atskilt fra jobbkonto»** og andre punkter om personlig konto. Hører
-  hjemme i hver persons eget oppsett, ikke i organisasjonens standard.
-- **`one-review-per-push` som eget minne.** Innholdet står allerede i `/cw-review`.
-- **`plan-to-implementation` som eget minne.** Står i `/cw-plan` og `/cw-handoff`; de to
-  nyttige linjene (rydd opp, start fra fersk `main`) er tatt inn i `plugins/clanker-workflow/arbeidsvaner.md`.
+- **`solve-auth-yourself`.** It teaches Claude to get around git's credential setup to push
+  workflow changes with another token. When a token lacks a scope, it is often on
+  purpose. In an organization Claude should ask instead.
+- **"Private account separate from work account"** and other items about a personal account. They belong
+  in each person's own setup, not in the organization's standard.
+- **`one-review-per-push` as a memory of its own.** The content is already in `/cw-review`.
+- **`plan-to-implementation` as a memory of its own.** It is in `/cw-plan` and `/cw-handoff`; the two
+  useful lines (clean up, start from a fresh `main`) are taken into `plugins/clanker-workflow/arbeidsvaner.md`.
 
-## Bestemt 2026-12-03
+## Decided 2026-12-03
 
-- **Godkjenning på `main`:** 0 godkjenninger; grønn `ci` og alle samtaler løst kreves.
-- **Synlighet:** repoer er offentlige. (Endret samme dag, se under: forskning er privat.)
-- **Struktur:** nye prosjekter i `ClankerFarm/prosjekter`, ett per mappe. ExcelKeyTips forblir eget
-  repo fordi appen oppdaterer seg fra releasene der.
-- **Lisens:** PolyForm Strict 1.0.0, rettighetshaver ClankerFarm.
-- **Releaser** i `prosjekter` tagges `<prosjekt>-vX.Y.Z`, og lages først når et prosjekt trenger det.
-- **`clanker-farm-standard`** forblir eget repo, og er offentlig.
-- **Notater** committes i `notes/<oppgave>/`, er offentlige i offentlige repoer, og slettes i
-  oppgavens siste PR.
+- **Approval on `main`:** 0 approvals; green `ci` and all conversations resolved are required.
+- **Visibility:** repos are public. (Changed the same day, see below: research is private.)
+- **Structure:** new projects in `ClankerFarm/prosjekter`, one per folder. ExcelKeyTips stays a repo of
+  its own because the app updates itself from the releases there.
+- **License:** PolyForm Strict 1.0.0, licensor ClankerFarm.
+- **Releases** in `prosjekter` are tagged `<project>-vX.Y.Z`, and are made only when a project needs them.
+- **`clanker-farm-standard`** stays a repo of its own, and is public.
+- **Notes** are committed in `notes/<task>/`, are public in public repos, and are deleted in
+  the task's last PR.
 
-## Bestemt 2026-12-03, sikkerhet (notes/github-sikkerhet)
+## Decided 2026-12-03, security (notes/github-sikkerhet)
 
-- **Ikke signerte commits.** «Commits signeres» er strøket: det koster oppsett på hver Mac og
-  beskytter lite når ingen andre kan pushe. Det som beskytter brukerne, er at appens
-  oppdateringer er signert.
-- **2FA** (passkey) for begge, og kravet slås på i organisasjonen når ingen mangler det.
-  `audit-repo.sh` viser avvik til da.
-- **Claude GitHub-appen** beholder tilgang til alle repoer (endret samme kveld; først var
-  planen utvalgte repoer). Begrensningen ville bare vært bryet verdt med repoer Claude ikke
-  skal se, og det har dere ikke.
-- **Releaser** lages bare av Actions, i environment `release` som bare `main` og `beta` kan
-  bruke. `beta` får samme ruleset som `main`. Immutable releases på. Ingen manuell trigger.
-- **Signerte oppdateringer** i ExcelKeyTips med Ed25519; appen nekter usignerte.
-- **Sperre-hook** i `clanker-workflow` pluss Claude Codes sandbox. Hooken er et rekkverk.
-- **Synlighet:** apper og småprosjekter offentlige; forskning i egne private repoer med lett
-  arbeidsflyt (push til `main` er greit). Malen `templates/forskning/`.
-- **Private repoer** får `gitleaks` i CI (binær pinnet på SHA-256; `gitleaks-action` krever
-  lisens for organisasjoner) og notebook-sjekk med `nbstripout`.
-- **Dependabot:** alerts overalt; ukentlige versjonsoppdateringer bare for apper med brukere.
-- **Data i git** når: ingen persondata, delbar lisens, under ca. 50 MB, rådata urørt i
-  `data/raw/`. Ellers utenfor git, beskrevet i `README.md`.
-- **Lisens:** apper PolyForm Strict; forskningskode får lisens når den publiseres.
-- **0 godkjenninger** på PR-er i alle repoer.
+- **No signed commits.** "Commits are signed" is struck: it costs setup on every Mac and
+  protects little when nobody else can push. What protects the users is that the app's
+  updates are signed.
+- **2FA** (passkey) for both, and the requirement is turned on in the organization when nobody lacks it.
+  `audit-repo.sh` shows a deviation until then.
+- **The Claude GitHub app** keeps access to all repos (changed the same evening; at first the
+  plan was selected repos). The restriction would only be worth the bother with repos Claude
+  must not see, and you have none.
+- **Releases** are made only by Actions, in the environment `release` that only `main` and `beta` can
+  use. `beta` gets the same ruleset as `main`. Immutable releases on. No manual trigger.
+- **Signed updates** in ExcelKeyTips with Ed25519; the app refuses unsigned ones.
+- **Guard hook** in `clanker-workflow` plus Claude Code's sandbox. The hook is a guardrail.
+- **Visibility:** apps and small projects public; research in private repos of its own with a light
+  workflow (pushing to `main` is fine). The template `templates/forskning/`.
+- **Private repos** get `gitleaks` in CI (binary pinned by SHA-256; `gitleaks-action` needs a
+  license for organizations) and a notebook check with `nbstripout`.
+- **Dependabot:** alerts everywhere; weekly version updates only for apps with users.
+- **Data in git** when: no personal data, a shareable license, under about 50 MB, raw data untouched in
+  `data/raw/`. Otherwise outside git, described in `README.md`.
+- **License:** apps PolyForm Strict; research code gets a license when it is published.
+- **0 approvals** on PRs in all repos.
 
-## Åpne spørsmål
+## Decided 2026-12-06
 
-Ingen.
+- **Language:** everything that ends up on GitHub is in English, `notes/<task>/` included.
+  File names stay as they are for now.
+
+## Open questions
+
+None.

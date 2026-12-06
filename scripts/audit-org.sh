@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Kjører audit-repo.sh på alle repoer i organisasjonen som ikke er arkivert, og lister
-# avvikene per repo. Endrer ingenting. Avslutter med 1 hvis noe repo har avvik.
-# Bruk: scripts/audit-org.sh [ORG]
+# Runs audit-repo.sh on every repo in the organization that is not archived, and lists the
+# deviations per repo. Changes nothing. Exits with 1 if any repo has deviations.
+# Usage: scripts/audit-org.sh [ORG]
 set -euo pipefail
 
 org=${1:-ClankerFarm}
@@ -16,7 +16,7 @@ for repo in $repos; do
     printf 'OK      %s\n' "$repo"
   else
     fail=1
-    printf 'AVVIK   %s\n' "$repo"
+    printf 'FAIL    %s\n' "$repo"
     grep -v '^OK\|^Repo:' <<<"$out" | sed 's/^/          /'
   fi
 done

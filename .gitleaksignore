@@ -1,4 +1,4 @@
-# Oppdiktet AWS-nøkkel i testen for A5 (gitleaks-jobben i forskningsmalen), committet som tekst
-# i 50afb16. Testen setter den nå sammen ved kjøring. Commiten blir i historikken (ingen
-# force-push), så akkurat denne forekomsten ignoreres. Ikke legg til ekte funn her.
+# Made-up AWS key in the test for A5 (the gitleaks job in the research template), committed as text
+# in 50afb16. The test now puts it together at run time. The commit stays in the history (no
+# force-push), so exactly this occurrence is ignored. Do not add real findings here.
 50afb168e8f313d7e241d4fcae8c7c216689e040:scripts/test-templates.sh:aws-access-token:67
