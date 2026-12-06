@@ -45,8 +45,8 @@ if [[ $method != GET ]]; then
 fi
 f="$FIXTURES/$(printf '%s' "$endpoint" | sed 's|/|__|g; s|?|_Q_|g')"
 if [[ ! -f $f ]]; then echo '{"message":"Not Found","status":"404"}'; exit 1; fi
-# A fixture with __NETTFEIL__ pretends the connection broke: no response, exit 1.
-if grep -qx __NETTFEIL__ "$f"; then echo 'read: connection reset by peer' >&2; exit 1; fi
+# A fixture with __NETWORK_ERROR__ pretends the connection broke: no response, exit 1.
+if grep -qx __NETWORK_ERROR__ "$f"; then echo 'read: connection reset by peer' >&2; exit 1; fi
 ((silent)) && exit 0
 if [[ -n $jqf ]]; then jq -r "$jqf" <"$f"; else cat "$f"; fi
 EOF
@@ -122,7 +122,7 @@ jobs:
 '
 
 # --- A1: app as before slice 3: releases and beta, but no beta ruleset, environment or immutable.
-s=app-foer r=Example/app
+s=app-before r=Example/app
 common $s $r public
 echo "$rules_all" | fx $s "repos/$r/rules/branches/main"
 echo '[{"type":"deletion"}]' | fx $s "repos/$r/rules/branches/beta"
@@ -156,7 +156,7 @@ assert "A1 release.yml environment" has "FAIL    release.yml: environment: relea
 assert "A1 dependabot.yml required for app with releases" has "OK      file .github/dependabot.yml"
 
 # --- A2: the same app after slices 3–4: everything in place.
-s=app-etter
+s=app-after
 common $s $r public
 echo "$rules_all" | fx $s "repos/$r/rules/branches/main"
 echo "$rules_all" | fx $s "repos/$r/rules/branches/beta"
@@ -187,9 +187,9 @@ run_audit $s $r
 assert "environment with an extra branch is a deviation" has "FAIL    environment release: only main, beta"
 
 # --- A3: private research repo without releases.
-s=forskning r=Example/forskning-x
+s=research r=Example/research-x
 common $s $r private
-rm "$tmp/fx/$s/repos__Example__forskning-x__contents__.github__dependabot.yml"
+rm "$tmp/fx/$s/repos__Example__research-x__contents__.github__dependabot.yml"
 fx $s "repos/$r/contents/.github/workflows/ci.yml" <<'EOF'
 name: ci
 jobs:
@@ -223,8 +223,8 @@ run_audit $s $r
 assert "A3 gitleaks only in a comment is a deviation" has "FAIL    gitleaks job in ci.yml"
 
 # --- A network error gives exit 2 and no green audit (fail closed). Finding from the trial and review of PR #5.
-s=app-etter r=Example/app
-echo __NETTFEIL__ | fx $s "orgs/Example"
+s=app-after r=Example/app
+echo __NETWORK_ERROR__ | fx $s "orgs/Example"
 run_audit $s $r
 assert "network error on 2FA gives exit 2" test "$code" -eq 2
 assert "network error on 2FA is not skipped" hasnt "SKIP    2FA"
@@ -235,7 +235,7 @@ echo '{"branch_policies":[{"name":"beta","type":"branch"},{"name":"main","type":
 for e in "repos/$r/releases?per_page=1" "repos/$r/branches/beta" \
          "repos/$r/contents/.github/workflows/release.yml" "repos/$r/vulnerability-alerts"; do
   f="$tmp/fx/$s/$(printf '%s' "$e" | sed 's|/|__|g; s|?|_Q_|g')"
-  cp "$f" "$f.bak"; echo __NETTFEIL__ >"$f"
+  cp "$f" "$f.bak"; echo __NETWORK_ERROR__ >"$f"
   run_audit $s $r
   assert "network error on $e gives exit 2" test "$code" -eq 2
   mv "$f.bak" "$f"
@@ -251,27 +251,27 @@ assert "releases without release.yml is a deviation" has "FAIL    release.yml"
 mv "$f.bak" "$f"
 
 # --- U1: copy of someone else's project (upstream copy): default branch master, merge commit allowed,
-# no linear history. The list is read from UPSTREAM_KOPIER.
-export UPSTREAM_KOPIER="$tmp/upstream-kopier.txt"
-printf '# made-up\nExample/kopi\n' >"$UPSTREAM_KOPIER"
-s=kopi r=Example/kopi
+# no linear history. The list is read from UPSTREAM_COPIES.
+export UPSTREAM_COPIES="$tmp/upstream-copies.txt"
+printf '# made-up\nExample/copy\n' >"$UPSTREAM_COPIES"
+s=copy r=Example/copy
 common $s $r public
-jq '.default_branch = "master" | .allow_merge_commit = true' "$tmp/fx/$s/repos__Example__kopi" \
-  >"$tmp/repo.json" && mv "$tmp/repo.json" "$tmp/fx/$s/repos__Example__kopi"
-rules_kopi='[{"type":"deletion"},{"type":"non_fast_forward"},'"$pr_both"',{"type":"required_status_checks"}]'
-echo "$rules_kopi" | fx $s "repos/$r/rules/branches/master"
+jq '.default_branch = "master" | .allow_merge_commit = true' "$tmp/fx/$s/repos__Example__copy" \
+  >"$tmp/repo.json" && mv "$tmp/repo.json" "$tmp/fx/$s/repos__Example__copy"
+rules_copy='[{"type":"deletion"},{"type":"non_fast_forward"},'"$pr_both"',{"type":"required_status_checks"}]'
+echo "$rules_copy" | fx $s "repos/$r/rules/branches/master"
 run_audit $s $r
 assert "U1 upstream copy in order gives 0 deviations" test "$code" -eq 0
 assert "U1 merge methods squash and merge accepted" has "OK      ruleset: merge methods in PR rule"
 
 # The list is compared with the name from GitHub, case-insensitive.
-printf '# made-up\nexample/KOPI\n' >"$UPSTREAM_KOPIER"
+printf '# made-up\nexample/COPY\n' >"$UPSTREAM_COPIES"
 run_audit $s $r
 assert "U1 the list accepts other letter case" test "$code" -eq 0
-printf '# Example/kopi is only in a comment\n' >"$UPSTREAM_KOPIER"
+printf '# Example/copy is only in a comment\n' >"$UPSTREAM_COPIES"
 run_audit $s $r
 assert "U1 a name in a comment does not give the exception" has "FAIL    merge commit off"
-printf '# made-up\nExample/kopi\n' >"$UPSTREAM_KOPIER"
+printf '# made-up\nExample/copy\n' >"$UPSTREAM_COPIES"
 
 # Ruleset that still allows only squash: a merge commit from upstream would be stopped.
 echo '[{"type":"deletion"},{"type":"non_fast_forward"},'"$pr_squash"',{"type":"required_status_checks"}]' \
@@ -280,15 +280,15 @@ run_audit $s $r
 assert "U1 only squash in the PR rule is a deviation" has "FAIL    ruleset: merge methods in PR rule (is: squash, want: merge,squash)"
 
 # If the list is missing, the scripts stop instead of treating the repo as ordinary.
-mv "$UPSTREAM_KOPIER" "$UPSTREAM_KOPIER.bak"
+mv "$UPSTREAM_COPIES" "$UPSTREAM_COPIES.bak"
 run_audit $s $r
 assert "U1 audit without the list gives exit 2" test "$code" -eq 2
 export FIXTURES="$tmp/fx/$s" GH_LOG="$tmp/apply-uten-liste.log"; : >"$GH_LOG"
 set +e; "$root/scripts/apply-repo.sh" $r --yes >"$tmp/apply-uten-liste.out" 2>&1; code=$?; set -e
 assert "U1 apply without the list gives exit 2" test "$code" -eq 2
 assert "U1 apply without the list writes nothing" hasnt_write
-mv "$UPSTREAM_KOPIER.bak" "$UPSTREAM_KOPIER"
-echo "$rules_kopi" | fx $s "repos/$r/rules/branches/master"
+mv "$UPSTREAM_COPIES.bak" "$UPSTREAM_COPIES"
+echo "$rules_copy" | fx $s "repos/$r/rules/branches/master"
 run_audit $s $r
 assert "U1 says the repo is an upstream copy" has "Upstream copy:"
 assert "U1 default branch from upstream accepted" has "OK      default branch from upstream (master)"
@@ -299,8 +299,8 @@ echo "$rules_all" | fx $s "repos/$r/rules/branches/master"
 run_audit $s $r
 assert "U1 linear history on an upstream copy is a deviation" has "FAIL    ruleset: no required_linear_history (upstream copy)"
 
-jq '.allow_merge_commit = false' "$tmp/fx/$s/repos__Example__kopi" >"$tmp/repo.json" \
-  && mv "$tmp/repo.json" "$tmp/fx/$s/repos__Example__kopi"
+jq '.allow_merge_commit = false' "$tmp/fx/$s/repos__Example__copy" >"$tmp/repo.json" \
+  && mv "$tmp/repo.json" "$tmp/fx/$s/repos__Example__copy"
 run_audit $s $r
 assert "U1 merge commit off on an upstream copy is a deviation" has "FAIL    merge commit on (upstream copy)"
 
@@ -310,7 +310,7 @@ run_audit $s $r
 assert "U1 upstream copy without PR requirement is a deviation" has "FAIL    ruleset: pull_request"
 
 # An ordinary repo that is not in the list does not get the exception.
-jq '.default_branch = "master" | .allow_merge_commit = true' "$tmp/fx/app-etter/repos__Example__app" \
+jq '.default_branch = "master" | .allow_merge_commit = true' "$tmp/fx/app-after/repos__Example__app" \
   | fx vanlig "repos/Example/vanlig"
 run_audit vanlig Example/vanlig
 assert "U1 repo outside the list: master is a deviation" has "FAIL    default branch (is: master, want: main)"
@@ -318,8 +318,8 @@ assert "U1 repo outside the list: merge commit is a deviation" has "FAIL    merg
 
 # apply-repo.sh on the upstream copy: merge commit on, ruleset without linear history.
 echo '{"total_count":1}' | fx $s "repos/$r/actions/workflows/ci.yml/runs?per_page=1"
-export FIXTURES="$tmp/fx/$s" GH_LOG="$tmp/apply-kopi.log"; : >"$GH_LOG"
-out="$tmp/apply-kopi.out"
+export FIXTURES="$tmp/fx/$s" GH_LOG="$tmp/apply-copy.log"; : >"$GH_LOG"
+out="$tmp/apply-copy.out"
 "$root/scripts/apply-repo.sh" $r >"$out" 2>&1
 assert "U1 the apply plan names the exception" has "upstream copy: squash and merge commit allowed"
 assert "U1 the apply plan does not ask to change the default branch" hasnt "default branch is 'master'"
@@ -329,10 +329,10 @@ assert "U1 apply without --yes writes nothing" hasnt_write
 assert "U1 apply turns merge commit on" grep -qx "FIELD allow_merge_commit=true" "$GH_LOG"
 assert "U1 apply creates a ruleset without linear history, with squash and merge" \
   grep -qx "RULES main: deletion,non_fast_forward,pull_request,required_status_checks merge=squash,merge" "$GH_LOG"
-unset UPSTREAM_KOPIER
+unset UPSTREAM_COPIES
 
 # --- A4: apply-repo.sh without --yes changes nothing.
-export FIXTURES="$tmp/fx/app-foer" GH_LOG="$tmp/apply.log"; : >"$GH_LOG"
+export FIXTURES="$tmp/fx/app-before" GH_LOG="$tmp/apply.log"; : >"$GH_LOG"
 out="$tmp/apply.out"
 "$root/scripts/apply-repo.sh" Example/app >"$out" 2>&1
 assert "A4 no write calls without --yes" hasnt_write
@@ -356,7 +356,7 @@ assert "--yes creates the main ruleset with linear history and squash only" grep
   "RULES main: deletion,non_fast_forward,required_linear_history,pull_request merge=squash" "$GH_LOG"
 
 # Network error when rulesets are read: no write calls, not even with --yes (otherwise another ruleset).
-echo __NETTFEIL__ | fx app-foer "repos/Example/app/rulesets"
+echo __NETWORK_ERROR__ | fx app-before "repos/Example/app/rulesets"
 : >"$GH_LOG"
 set +e; "$root/scripts/apply-repo.sh" Example/app --yes >"$out" 2>&1; code=$?; set -e
 assert "apply: network error gives exit 2" test "$code" -eq 2

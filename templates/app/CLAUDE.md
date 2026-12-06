@@ -9,7 +9,7 @@
 
 Follow the ClankerFarm standard. The `clanker-workflow` plugin loads the working habits at the start of
 every session:
-https://github.com/ClankerFarm/clanker-farm-standard/blob/main/plugins/clanker-workflow/arbeidsvaner.md
+https://github.com/ClankerFarm/clanker-farm-standard/blob/main/plugins/clanker-workflow/working-habits.md
 
 In short:
 - Ask before a push to `main`, a merge, a deletion, a change of settings and publishing.

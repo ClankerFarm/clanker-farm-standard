@@ -4,4 +4,4 @@
 set -euo pipefail
 
 printf '%s\n\n' "The ClankerFarm standard applies in this session. The rules below are requirements, not suggestions. The repo's own CLAUDE.md comes in addition and takes precedence on conflict."
-cat "${CLAUDE_PLUGIN_ROOT:?}/arbeidsvaner.md"
+cat "${CLAUDE_PLUGIN_ROOT:?}/working-habits.md"

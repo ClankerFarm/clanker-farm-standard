@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Runs the steps in templates/forskning/.github/workflows/ci.yml against made-up repos (A5, A6).
+# Runs the steps in templates/research/.github/workflows/ci.yml against made-up repos (A5, A6).
 # The steps are read from the template itself (ruby reads YAML), so the test tries what the template actually does.
 # A5 downloads gitleaks and runs only in CI (CI=true); locally it is skipped with a message.
 # Usage: scripts/test-templates.sh
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-ci="$root/templates/forskning/.github/workflows/ci.yml"
+ci="$root/templates/research/.github/workflows/ci.yml"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export RUNNER_TEMP="$tmp/runner"; mkdir -p "$RUNNER_TEMP"

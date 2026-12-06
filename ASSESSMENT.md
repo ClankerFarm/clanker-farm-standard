@@ -8,14 +8,14 @@ The package was written for one person with a private account. ClankerFarm is an
 
 | Proposal | Where | Note |
 |---|---|---|
-| Repo settings (squash only, delete branch after merge, PR title/description) | `scripts/apply-repo.sh` | Unchanged. Copies of someone else's project also allow merge commit (`rulesets/upstream-kopier.txt`). |
+| Repo settings (squash only, delete branch after merge, PR title/description) | `scripts/apply-repo.sh` | Unchanged. Copies of someone else's project also allow merge commit (`rulesets/upstream-copies.txt`). |
 | Actions: `GITHUB_TOKEN` read-only, Actions cannot approve PRs | `scripts/apply-repo.sh` | Unchanged. |
 | Dependabot alerts and security updates | `scripts/apply-repo.sh` | Works on Free, private repos too. |
 | Ruleset for `main` | `rulesets/main.json` | See "Changed". |
 | `ci.yml` and `dependabot.yml` | `templates/app/.github/` | The SHAs are looked up and filled in (checkout v7.0.1, setup-python v7.1.0). |
 | Secrets, data, Claude rules | `docs/github-standard.md`, `templates/app/CLAUDE.md` | Unchanged in content. |
 | The workflow `/cw-grill` → `/cw-plan` → `/cw-slice` → `/cw-trial` → `/cw-review` → `/cw-handoff`, `/cw-resume` | `plugins/clanker-workflow/` | Packaged as a Claude Code plugin, so everyone installs the same version. |
-| The memory files on review rounds, one branch, slice/trial, prose in tests | `plugins/clanker-workflow/arbeidsvaner.md` | Merged into one file that the repos' `CLAUDE.md` points to. |
+| The memory files on review rounds, one branch, slice/trial, prose in tests | `plugins/clanker-workflow/working-habits.md` | Merged into one file that the repos' `CLAUDE.md` points to. |
 
 ## Changed
 
@@ -44,7 +44,7 @@ The package was written for one person with a private account. ClankerFarm is an
   in each person's own setup, not in the organization's standard.
 - **`one-review-per-push` as a memory of its own.** The content is already in `/cw-review`.
 - **`plan-to-implementation` as a memory of its own.** It is in `/cw-plan` and `/cw-handoff`; the two
-  useful lines (clean up, start from a fresh `main`) are taken into `plugins/clanker-workflow/arbeidsvaner.md`.
+  useful lines (clean up, start from a fresh `main`) are taken into `plugins/clanker-workflow/working-habits.md`.
 
 ## Decided 2026-12-03
 
@@ -73,7 +73,7 @@ The package was written for one person with a private account. ClankerFarm is an
 - **Signed updates** in ExcelKeyTips with Ed25519; the app refuses unsigned ones.
 - **Guard hook** in `clanker-workflow` plus Claude Code's sandbox. The hook is a guardrail.
 - **Visibility:** apps and small projects public; research in private repos of its own with a light
-  workflow (pushing to `main` is fine). The template `templates/forskning/`.
+  workflow (pushing to `main` is fine). The template `templates/research/`.
 - **Private repos** get `gitleaks` in CI (binary pinned by SHA-256; `gitleaks-action` needs a
   license for organizations) and a notebook check with `nbstripout`.
 - **Dependabot:** alerts everywhere; weekly version updates only for apps with users.
@@ -85,7 +85,8 @@ The package was written for one person with a private account. ClankerFarm is an
 ## Decided 2026-12-06
 
 - **Language:** everything that ends up on GitHub is in English, `notes/<task>/` included.
-  File names stay as they are for now.
+  File names and code identifiers are in English too, except the CI step name `grennavn`, which
+  `audit-repo.sh` looks for in every repo.
 
 ## Open questions
 

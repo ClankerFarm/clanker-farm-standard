@@ -1,6 +1,6 @@
 # <!-- Project name -->
 
-<!-- Template from ClankerFarm/clanker-farm-standard (templates/forskning). Fill in and delete the comments. -->
+<!-- Template from ClankerFarm/clanker-farm-standard (templates/research). Fill in and delete the comments. -->
 
 <!-- One paragraph: the question the project investigates. -->
 

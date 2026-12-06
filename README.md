@@ -3,7 +3,7 @@
 Shared standard for repos in ClankerFarm: GitHub settings, templates, scripts that check
 and fix settings, and the Claude Code workflow as a plugin.
 
-Why it looks like this: [VURDERING.md](VURDERING.md). The standard itself:
+Why it looks like this: [ASSESSMENT.md](ASSESSMENT.md). The standard itself:
 [docs/github-standard.md](docs/github-standard.md).
 
 ## Contents
@@ -12,15 +12,15 @@ Why it looks like this: [VURDERING.md](VURDERING.md). The standard itself:
 |---|---|
 | `docs/github-standard.md` | The rules: settings, security, Actions, workflow. |
 | `templates/app/` | Files to copy into a new public repo or an app: `CLAUDE.md`, `LICENSE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
-| `templates/forskning/` | Files for a private research repo: `ci.yml` with `gitleaks` and a notebook check, `.gitattributes` for `nbstripout`, `README.md` with data rules, `data/raw/`. |
+| `templates/research/` | Files for a private research repo: `ci.yml` with `gitleaks` and a notebook check, `.gitattributes` for `nbstripout`, `README.md` with data rules, `data/raw/`. |
 | `rulesets/main.json` | Ruleset for the default branch. |
 | `scripts/audit-repo.sh` | Reads a repo and lists deviations. Changes nothing. Exit 1 on deviations, 2 if GitHub could not be read (then the result is unknown). |
 | `scripts/apply-repo.sh` | Fixes the settings. Shows the plan, needs `--yes`, checks afterwards. |
 | `scripts/audit-org.sh` | Runs `audit-repo.sh` on every repo in the organization. Changes nothing. |
-| `scripts/neste-gren.sh` | Prints the next branch name, `NNNN-name`, for the repo you are in. |
+| `scripts/next-branch.sh` | Prints the next branch name, `NNNN-name`, for the repo you are in. |
 | `scripts/new-repo.sh` | Creates a new public app repo by the standard (`templates/app/`). Shows the plan, needs `--yes`. |
 | `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Hooks in `hooks/`: one loads the working habits into every session, the guard hook stops commands that are hard to undo. |
-| `plugins/clanker-workflow/arbeidsvaner.md` | Shared working habits for Claude. |
+| `plugins/clanker-workflow/working-habits.md` | Shared working habits for Claude. |
 | `scripts/test-guard.sh` | Tests the guard hook against commands that must be stopped and allowed. |
 | `scripts/test-audit.sh` | Tests `audit-repo.sh` and `apply-repo.sh` against a fake `gh` with made-up repos. |
 | `scripts/test-templates.sh` | Runs the notebook check and the `gitleaks` job from the research template against made-up repos. |
@@ -57,7 +57,7 @@ it also sets the `beta` ruleset, the environment `release` and immutable release
 
 **Research (private):**
 
-1. Create a private repo and copy the contents of `templates/forskning/` to the root. Fill in
+1. Create a private repo and copy the contents of `templates/research/` to the root. Fill in
    `README.md`, especially the section on data.
 2. Run `pip install nbstripout && nbstripout --install` in the clone.
 3. Run `apply-repo.sh`. It skips ruleset and secret scanning (they need a public repo
@@ -72,7 +72,7 @@ scripts/audit-org.sh
 ## The workflow in Claude Code
 
 The `clanker-workflow` plugin provides the skills `/cw-grill` etc. and a hook that loads
-[the working habits](plugins/clanker-workflow/arbeidsvaner.md) at the start of every session, also
+[the working habits](plugins/clanker-workflow/working-habits.md) at the start of every session, also
 after `/clear` and compaction. The rules then apply without anyone asking for them.
 
 Each member installs it once, on their account, not per repo:

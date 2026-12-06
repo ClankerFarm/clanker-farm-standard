@@ -52,7 +52,7 @@ works on public repos, it says so. `scripts/audit-repo.sh` checks the items mark
   bound to the repo, for example an app that updates itself from the repo's releases
   (ExcelKeyTips).
 - Apps and small projects are public. Then ruleset and secret scanning apply on Free too.
-- Research lives in private repos of its own, one per project (template: `templates/forskning/`).
+- Research lives in private repos of its own, one per project (template: `templates/research/`).
   Light workflow: pushing straight to `main` is fine, and there is no ruleset (needs a
   Team plan). `gitleaks` in CI replaces secret scanning.
 - `clanker-farm-standard` is public.
@@ -63,7 +63,7 @@ works on public repos, it says so. `scripts/audit-repo.sh` checks the items mark
 - A new repo of its own is made with `scripts/new-repo.sh NAME`: the templates, the first push and the settings in
   one.
 - **Exception, copy of someone else's project** (for example siril, a copy of Siril under GPL-3), listed in
-  `rulesets/upstream-kopier.txt`:
+  `rulesets/upstream-copies.txt`:
   - the upstream license and the upstream default branch are kept, so changes can be sent back.
     Do not switch to PolyForm;
   - merge commit is allowed in addition to squash, and the ruleset does not require linear history.
@@ -76,7 +76,7 @@ works on public repos, it says so. `scripts/audit-repo.sh` checks the items mark
 
 ## Contents of every repo ✓
 
-Templates: `templates/app/` for apps and public repos, `templates/forskning/` for
+Templates: `templates/app/` for apps and public repos, `templates/research/` for
 research. A repo from `templates/app/` without releases deletes `dependabot.yml`.
 
 - `README.md`: what it is, how to build, test and run it, which formatter. In research also where
@@ -156,7 +156,7 @@ rules. For upstream copies linear history is removed, and merge commit is allowe
 - One branch per change, one PR per branch, with `main` as the base.
 - Branches are named `NNNN-name` (e.g. `0003-new-menu`): four digits that count per repo from `0000`,
   then lowercase letters a-z, digits and hyphens. Branches from Dependabot are exempt.
-  `scripts/neste-gren.sh NAME` gives the next name. The step `grennavn` in `ci` stops a PR with a wrong
+  `scripts/next-branch.sh NAME` gives the next name. The step `grennavn` in `ci` stops a PR with a wrong
   format or a number used by another PR ✓.
 - The PR description starts with what the change does, in a sentence that makes sense without
   context.
@@ -178,7 +178,7 @@ rules. For upstream copies linear history is removed, and merge commit is allowe
 
 ## Rules for Claude
 
-In `plugins/clanker-workflow/arbeidsvaner.md`. Every member installs the plugin
+In `plugins/clanker-workflow/working-habits.md`. Every member installs the plugin
 `clanker-workflow` (see the README), and its hook loads the rules at the start of every session. Every
 repo's `CLAUDE.md` has a short excerpt and points there. The guard hook in the same plugin stops
 Claude before commands that are hard to undo (`scripts/test-guard.sh` tests it). It is

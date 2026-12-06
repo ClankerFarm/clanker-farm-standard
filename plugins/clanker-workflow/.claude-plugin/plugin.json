@@ -1,5 +1,5 @@
 {
   "name": "clanker-workflow",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "ClankerFarm workflow for Claude Code: /cw-grill, /cw-plan, /cw-slice, /cw-trial, /cw-review, /cw-handoff, /cw-resume, and the working habits loaded into every session. A guard hook that stops actions that are hard to undo."
 }
