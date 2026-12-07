@@ -10,8 +10,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## What remains, in order
 
-- Next action: /cw-slice 1 (the spike: a plugin agent's restricted tools and model are honoured; HITL)
-- `/cw-slice 2`: plan check in `/cw-plan`
+- Next action: /cw-slice 2 (plan check in `/cw-plan`; HITL). The developer also runs the spike's T1 and T7 in a cloud session and adds the result to `spike.md`.
 - `/cw-slice 3`: slice review in `/cw-slice`
 - `/cw-slice 4`: `/cw-review` with `cw-reviewer` and rounds without an automated review
 - `/cw-slice 5`: the rules in the standard, lessons, version
@@ -29,6 +28,8 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 - Translating the repository to English: done in #12 and #13.
 
 ## Done
+
+- 2026-12-07 — Slice 1, spike: `cw-reviewer` added; locally its tool list and model are honoured (T1, T7 pass; `spike.md`). Recommendation: go on. Cloud run pending with the developer.
 
 ## Options considered
 
