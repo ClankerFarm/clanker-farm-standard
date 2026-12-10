@@ -15,6 +15,8 @@ slice is also run for real.
 
 ## Entry
 
+- The working tree must be clean, so that the slice review sees only this slice: if
+  `git status --porcelain` prints anything, stop and ask.
 - Run `git fetch origin`, switch to the branch from `notes/<task>/plan.md` and run
   `git pull --ff-only`. If that fails, stop and ask.
 - Read the slice, its test cases, its blockers and the run limits. Do not re-read the
@@ -34,9 +36,30 @@ slice is also run for real.
 4. **Fix.** On a failure, find the cause against the agreed expectation, fix it, and run
    the failing case and its neighbours again. Never change an expected result to make a
    case pass.
-5. **Commit and push** when the cases pass, with a message in English that says what the
-   slice does, and with `Next action:` in `notes/<task>/plan.md` updated in the same
-   commit. Never force-push.
+5. **Slice review.** When the cases pass, run `git add -A` and write the staged diff, new
+   files included, to a file outside the repository:
+   `git diff --cached > "$TMPDIR/cw-review-<task>.diff"`, overwritten each round. Start the
+   agent `cw-reviewer` (never a fork) with this prompt and nothing else, so that none of
+   your reasoning reaches it:
+
+   > Review the diff in `<absolute path of the diff file>` for slice `<n>` of the plan
+   > `<absolute path of notes/<task>/plan.md>`, in the repository `<absolute path>`.
+   > Files under `notes/<task>/` belong to every slice.
+   > Report findings on four points: errors in the changed lines; files or behaviour
+   > outside the slice; a case of the slice without a test or a run, or an expected result
+   > that was changed; a claim in a comment, message or note that nothing backs. Give each
+   > finding a severity (`blocker`: wrong, outside the slice, or a case not shown;
+   > `major`: should be fixed in this slice; `minor`: polish) and its evidence:
+   > `path:line`, the plan's section, or a documented fact.
+
+   Fix each blocker and major as a fix attempt under the run limits, run the cases again,
+   and write a new diff file for a second review. Allow at most two reviews per slice: a
+   blocker in the second review stops the slice. A finding you do not take is
+   refuted with evidence (`path:line`, a run or documentation; an opinion is not evidence)
+   in one line under *Review* in `notes/<task>/plan.md`.
+6. **Commit and push** when the cases pass and no blocker is open, with a message in
+   English that says what the slice does, and with `Next action:` in
+   `notes/<task>/plan.md` updated in the same commit. Never force-push.
 
 ## Stop and report when
 
@@ -50,15 +73,24 @@ slice is also run for real.
 On a stop: commit nothing half-done, write what was tried and the exact next action, and
 ask the developer.
 
+## Lessons
+
+When an assumption in the plan turns out wrong, a review finds a class of error, or the
+slice stops, add one dated line to `notes/<task>/learning.md`, creating it if needed: what
+happened, and what to do differently next time. Commit it with the slice, or alone on a
+stop.
+
 ## Small
 
-No plan file. Run steps 1 and 2 for the files the change touches, then commit and push.
+No plan file and no slice review. Run steps 1 and 2 for the files the change touches,
+then commit and push.
 If it turns out to touch behaviour, stop: the track is Normal. End with
 `/cw-review small pr`.
 
 ## Spike (`spike: ...`)
 
-The smallest end-to-end path on one made-up case that decides the assumption. No polish.
+The smallest end-to-end path on one made-up case that decides the assumption.
+No polish and no slice review.
 Write `notes/<task>/spike.md` in English with the commit, the result and a recommendation: go on,
 change direction or stop.
 
@@ -66,7 +98,7 @@ change direction or stop.
 
 Reproduce it in a failing test. Name the class of the cause: parser or format, data,
 platform or runtime, logic. Fix the cause, add the case and its neighbours as tests, and
-grep for the same class elsewhere.
+grep for the same class elsewhere. Commit with the slice review of step 5.
 
 ## End
 

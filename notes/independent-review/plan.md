@@ -10,8 +10,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## What remains, in order
 
-- Next action: /cw-slice 3 (slice review in `/cw-slice`; AFK)
-- `/cw-slice 4`: `/cw-review` with `cw-reviewer` and rounds without an automated review
+- Next action: /cw-slice 4 (`/cw-review` with `cw-reviewer` and rounds without an automated review; AFK)
 - `/cw-slice 5`: the rules in the standard, lessons, version
 - `/cw-trial`
 - `/cw-review pr`
@@ -31,6 +30,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 - 2026-12-07 — Slice 1, spike: `cw-reviewer` added; locally its tool list and model are honoured (T1, T7 pass; `spike.md`). Recommendation: go on.
 - 2026-12-10 — Slice 1, cloud: T1 and T7 pass in a cloud session too (Claude Code 2.1.341; `spike.md`). AC1 is shown; open question 2's fallback is not needed.
 - 2026-12-10 — Slice 2: plan check in `/cw-plan` with `cw-reviewer` and a fixed prompt; *Plan check* and *Review* in the `cw-grill` template. T2, T9 and the T13 part pass in a headless `/cw-plan` run on a toy task (one fix: a false fact is a `blocker`).
+- 2026-12-10 — Slice 3: slice review in `/cw-slice` (diff file in `$TMPDIR`, fixed `cw-reviewer` prompt, two reviews at most, clean tree at entry, *Lessons*). T3, T6, T10, T11 pass in headless runs on toy repositories. T8 stopped at entry under the rule for a file outside the slice, before any review; the stop on a blocker in the second review is not yet shown in a run.
 
 ## Options considered
 
