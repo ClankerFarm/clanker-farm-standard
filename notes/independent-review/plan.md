@@ -10,7 +10,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## What remains, in order
 
-- Next action: /cw-slice 2 (plan check in `/cw-plan`; HITL). The developer also runs the spike's T1 and T7 in a cloud session and adds the result to `spike.md`.
+- Next action: /cw-slice 2 (plan check in `/cw-plan`; HITL)
 - `/cw-slice 3`: slice review in `/cw-slice`
 - `/cw-slice 4`: `/cw-review` with `cw-reviewer` and rounds without an automated review
 - `/cw-slice 5`: the rules in the standard, lessons, version
@@ -29,7 +29,8 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## Done
 
-- 2026-12-07 — Slice 1, spike: `cw-reviewer` added; locally its tool list and model are honoured (T1, T7 pass; `spike.md`). Recommendation: go on. Cloud run pending with the developer.
+- 2026-12-07 — Slice 1, spike: `cw-reviewer` added; locally its tool list and model are honoured (T1, T7 pass; `spike.md`). Recommendation: go on.
+- 2026-12-10 — Slice 1, cloud: T1 and T7 pass in a cloud session too (Claude Code 2.1.341; `spike.md`). AC1 is shown; open question 2's fallback is not needed.
 
 ## Options considered
 

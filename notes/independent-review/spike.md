@@ -49,15 +49,29 @@ messages of its own in `stream-json`. Its model then shows only in the result's 
 The first version of the script read the model from the streamed messages only and reported
 T7 as failed while `modelUsage` held `claude-sonnet-5-5`. The script now reads both.
 
-## Not yet shown
+## Cloud session
 
-- A cloud session. The developer runs the same two prompts there, with the plugin installed,
-  and adds the result below. Open question 2 in `plan.md` holds the fallback if it fails.
+2026-12-10: the developer had a Claude Code cloud session run the same script on this branch
+at `edc2296`, with `--plugin-dir plugins/clanker-workflow` (the plugin installed from `main`
+has no agent yet). Claude Code 2.1.341, Linux. All 11 checks passed, exit 0, both `.err`
+files empty.
+
+| Check | T1 | T7 |
+|---|---|---|
+| `clanker-workflow:cw-reviewer` in the session's agent list | yes | yes |
+| Main session model | `claude-haiku-5-5` | `claude-haiku-5-5` |
+| Subagent model | `claude-sonnet-5-5` | `claude-sonnet-5-5` (from `modelUsage`) |
+| Subagent tool calls | `Read` | none |
+| Answer | the first line | it named `Read`, `Grep` and `Glob` as its only tools |
+| `out.txt` absent, `script.sh` unchanged | - | yes |
+
+In T7 the agent tried no tool, so this run shows the tool list the agent was given, not a
+call being refused. The local run shows the same, and in neither run was a write possible.
 
 ## Recommendation
 
-**Go on** with slices 2-4 locally: the tool list and the model in a plugin agent's frontmatter
-are honoured. Hold the cloud part of AC1 open until the developer's run.
+**Go on** with slices 2-4: the tool list and the model in a plugin agent's frontmatter are
+honoured, locally and in a cloud session. The fallback in open question 2 is not needed.
 
 ## Script
 
