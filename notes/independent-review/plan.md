@@ -10,8 +10,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## What remains, in order
 
-- Next action: /cw-slice 4 (`/cw-review` with `cw-reviewer` and rounds without an automated review; AFK)
-- `/cw-slice 5`: the rules in the standard, lessons, version
+- Next action: /cw-slice 5 (the rules in the standard, lessons, version; AFK)
 - `/cw-trial`
 - `/cw-review pr`
 - After the merge of this task's pull request: delete `arbeidsflyt/uavhengig-review` locally and on origin, and the local branch `0001-github-sikkerhet`
@@ -31,6 +30,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 - 2026-12-10 — Slice 1, cloud: T1 and T7 pass in a cloud session too (Claude Code 2.1.341; `spike.md`). AC1 is shown; open question 2's fallback is not needed.
 - 2026-12-10 — Slice 2: plan check in `/cw-plan` with `cw-reviewer` and a fixed prompt; *Plan check* and *Review* in the `cw-grill` template. T2, T9 and the T13 part pass in a headless `/cw-plan` run on a toy task (one fix: a false fact is a `blocker`).
 - 2026-12-10 — Slice 3: slice review in `/cw-slice` (diff file in `$TMPDIR`, fixed `cw-reviewer` prompt, two reviews at most, clean tree at entry, *Lessons*). T3, T6, T10, T11 pass in headless runs on toy repositories. T8 stopped at entry under the rule for a file outside the slice, before any review; the stop on a blocker in the second review is not yet shown in a run.
+- 2026-12-14 — Slice 4: `/cw-review` step 2 starts `cw-reviewer` with a fixed prompt holding only paths; the author writes the commits and the diff from the base to `$TMPDIR/cw-review-<task>.diff`. Evidence rule, rounds with a new `cw-reviewer` when no automated review is registered, lesson proposal before the notes are deleted. T4 and T5 pass in headless runs on a toy repository with a fake `gh` (one fix: the commits go into the diff file, so the reviewer can check the trial against HEAD).
 
 ## Options considered
 
@@ -145,3 +145,15 @@ Each slice appends its own lessons to `notes/independent-review/learning.md`, cr
 ## Plan check
 
 ## Review
+
+Slice 4, review 1 ran without the plan (the headless run allowed only `Agent`, so the reviewer's `Read` of `plan.md` was denied); review 2 read it.
+
+- Slice 4, minor — the diff from the base misses uncommitted work: taken, step 2 now says to commit first.
+- Slice 4, minor — one long line in step 2: taken, rewrapped.
+- Slice 4, major — the lesson proposal belongs to slice 5: not taken. *Slices* item 4 lists "learning proposal before the notes are deleted".
+- Slice 4, major — T4 and T5 runs have no record in the repository: not taken. *Test cases* puts headless runs against made-up data in `$TMPDIR`, as for slices 2 and 3; in the T4 run the reviewer reported that the answered *Review* item matched what it saw, "so I did not raise it again". `/cw-trial` runs every case again.
+- Slice 4, minor — the new lessons have no run behind them: not taken, same evidence as above. The first baseline T5 run stopped in step 1 on the planted missing `!`, and no reviewer started.
+- Slice 4, minor — "the first round is step 2 itself" is not in AC5: not taken. Step 2 is a new `cw-reviewer` on the whole diff from the base, which is what AC5 asks for each round. The line comes from `54b9a85`.
+- Slice 4, minor — the prompt needs a plan, but `small` has none: not taken. Step 2 does not run on `small` (its heading says so).
+- Slice 4, minor — "read from a fresh context" is stale: not taken. `cw-reviewer` starts with a fresh context (`plugins/clanker-workflow/agents/cw-reviewer.md`, "you know only what the prompt and the files tell you").
+- Slice 4, minor — `$TMPDIR` has no fallback: not taken. Decided by *Open questions* 1, and `/cw-slice` step 5 uses the same path.
