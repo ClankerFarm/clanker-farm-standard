@@ -42,14 +42,47 @@ Write in English, like everything that ends up on GitHub.
 Add the steps to *What remains, in order*: one line per slice, then `/cw-trial`, then
 `/cw-review pr`.
 
+## Plan check
+
+Before you show the plan, start the agent `cw-reviewer` (never a fork) with this prompt and
+nothing else, so that none of your reasoning reaches it:
+
+> Check the plan `<absolute path of notes/<task>/plan.md>` against the code in
+> `<absolute path of the repository>`. Report findings on four points:
+> 1. **Facts:** each statement about the code (file, line, count, name, behaviour) checked
+>    against the code, with the right value where it is wrong.
+> 2. **Traceability:** each criterion has a test case, each test case belongs to a slice,
+>    and `Blocked by:` matches what the slices need.
+> 3. **Testability:** each criterion and expected result can be observed and has one
+>    reading.
+> 4. **Assumptions:** each statement about a platform or library is verified (name the
+>    source) or unverified. An unverified one that a slice depends on must be tested by an
+>    earlier slice or a spike.
+>
+> Give each finding a severity (`blocker`: a statement about the code is false, or the plan
+> cannot be followed, even when nothing yet depends on it; `major`: a slice will go wrong
+> without a fix; `minor`: wording or polish) and its evidence: `path:line`, the plan's
+> section, or a documented fact.
+
+Fix every blocker and major, and each minor worth fixing. A finding whose fix would change
+a line under *Decided* is not edited: put it to the developer as a question, with the
+evidence, when you show the plan. A finding you do not take is refuted with evidence, not
+an opinion.
+
+Under *Plan check* in the plan, write one line per finding: severity, what it was, and
+`fixed`, `asked` or `not taken` with the evidence. When the check finds a class of
+mistake, add one dated line to `notes/<task>/learning.md`, creating it if needed.
+
 ## Approval
 
 Show the plan as a short summary: criteria, test cases by category, slices with AFK or
-HITL and their blockers, limits. Fix what the developer asks for. When they approve:
+HITL and their blockers, limits, the plan check in one line per severity, and the questions
+it raised about *Decided*. Fix what the developer asks for. When they approve:
 
 1. Create the branch from `origin/main` (name from *Branch*; if that number is taken by now,
    take the next free one and update *Branch*), switch to it and push it.
-2. Set `Next action: /cw-slice 1`, commit `notes/<task>/plan.md` and push.
+2. Set `Next action: /cw-slice 1`, commit `notes/<task>/plan.md`, and
+   `notes/<task>/learning.md` if it exists, and push.
 
 If the repository wants plans reviewed, open a draft pull request now instead, and start
 slicing when it is approved.

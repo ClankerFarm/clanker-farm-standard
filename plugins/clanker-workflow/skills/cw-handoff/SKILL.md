@@ -21,9 +21,10 @@ publish, and never secrets, personal data or real names. If `notes/<task>/` is g
    description, or under *Open questions* in the plan when none is open.
 4. **`Next action:`** the first line under *What remains, in order*: one line a new
    session can start from with `/cw-resume` and nothing else, naming the command to run.
-5. **Learning,** at most three lines, appended to `notes/<task>/learning.md` with the
-   date: review rounds, findings by class (form, consistency, logic, regression from a
-   fix, tests), and one change to make next time.
+5. **Learning,** at most three dated lines appended to `notes/<task>/learning.md`, in
+   the form `/cw-slice` and `/cw-trial` use (what happened, and what to do differently
+   next time): review rounds, findings by class (form, consistency, logic, regression from
+   a fix, tests), and one change to make next time.
 
 Commit and push. If a pull request is open, ask for a review after the push. Then say:
 "Run `/clear`. Next session: `/cw-resume`."
