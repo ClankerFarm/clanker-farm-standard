@@ -47,10 +47,10 @@ A fix that touches code or tests makes the trial stale: except on `small`, which
 trial, stop here, with `/cw-trial` as the next command and `/cw-review` again after it.
 
 Run the bug review once per task. When *Review* already has a `Bug review:` line, skip
-this step, also after fixes from a review or a trial, which step 3 reads. Run it again only when a new
-numbered slice is committed after the commit that added the last such line. On `small`, run it once
-each time `/cw-review small` is started, and not again for its own fixes. If the skill is
-not available, say so in the closing table and go on.
+this step, also after fixes from a review or a trial, which step 3 reads. Run it again
+only when a new numbered slice is committed after the commit that added the last such
+line. On `small`, run it once each time `/cw-review small` is started, and not again for
+its own fixes. If the skill is not available, say so in the closing table and go on.
 
 ## 3. Independent review (not on `small`)
 
