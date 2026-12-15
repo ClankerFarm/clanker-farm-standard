@@ -18,6 +18,9 @@ command.
 - `CLAUDE.md` is already loaded. Follow it; it prevails over this skill.
 - The working tree must be clean: if `git status --porcelain` prints anything, stop and
   ask. Run `git fetch origin` and `git switch --detach origin/main`.
+- If the task changes another repository, read the code on that repository's default branch
+  before the first round, not only the installed app or its documentation. If there is no
+  local copy, clone it into a temporary folder, only to read.
 - Read the README of the affected part only. Grep earlier notes in `notes/` for the
   task's key terms and read only the matching sections.
 

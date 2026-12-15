@@ -26,6 +26,10 @@ Write in English, like everything that ends up on GitHub.
    - security: bad input, permissions, secrets never logged;
    - the output read back (the file opened, the response parsed), not only a return code;
    - regression: existing tests, run by `/cw-trial`.
+
+   Say which automated review and which CI jobs run where the branch is pushed, checked in
+   the workflow files or on an earlier pull request. A job that does not run there, for
+   example on a fork, proves nothing: name the manual check that replaces it.
 3. **Slices.** Two to six vertical slices, each a tracer bullet: one end-to-end path the
    developer can observe. For each slice:
    - its test cases, the files it owns and the estimated diff size;
@@ -79,8 +83,9 @@ Show the plan as a short summary: criteria, test cases by category, slices with 
 HITL and their blockers, limits, the plan check in one line per severity, and the questions
 it raised about *Decided*. Fix what the developer asks for. When they approve:
 
-1. Create the branch from `origin/main` (name from *Branch*; if that number is taken by now,
-   take the next free one and update *Branch*), switch to it and push it.
+1. Create the branch from `origin/main` with `--no-track` (name from *Branch*; if that
+   number is taken by now, take the next free one and update *Branch*), switch to it and
+   push it.
 2. Set `Next action: /cw-slice 1`, commit `notes/<task>/plan.md`, and
    `notes/<task>/learning.md` if it exists, and push.
 

@@ -158,6 +158,8 @@ rules. For upstream copies linear history is removed, and merge commit is allowe
   then lowercase letters a-z, digits and hyphens. Branches from Dependabot are exempt.
   `scripts/next-branch.sh NAME` gives the next name. The step `grennavn` in `ci` stops a PR with a wrong
   format or a number used by another PR ✓.
+- A plan says which automated review and which CI jobs run where the branch is pushed, and
+  names the manual check for what does not run there.
 - The PR description starts with what the change does, in a sentence that makes sense without
   context.
 - Everything that ends up on GitHub is in English: code, comments, docs, templates, script
@@ -165,7 +167,8 @@ rules. For upstream copies linear history is removed, and merge commit is allowe
   with the developer may be in any language.
 - PRs are written in English: title, description, commit messages and replies in review threads.
   Title and description become the squash commit on `main`.
-- Formatter and tests locally before a PR.
+- Formatter and tests locally before a PR. A failure is called old only after the same check
+  on an updated `origin/main` has failed too.
 - Go through your own change: secrets, data, tests and documentation updated, the same
   mistake elsewhere.
 - Independent checks during the work: the read-only agent `cw-reviewer` in the plugin

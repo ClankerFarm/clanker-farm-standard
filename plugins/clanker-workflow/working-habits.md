@@ -18,6 +18,8 @@
 ## Check the effect
 
 - Read the state back after a change. A return code is not proof.
+- Before you call a failure old or unrelated to the change: run `git fetch origin` and the same
+  check on `origin/main`, and say what it gave.
 - After a review request: check that the review was actually registered on the PR. A
   request can succeed and do nothing when a quota is used up.
 
@@ -68,6 +70,11 @@
 
   Create the branch and push it at once, so the number is taken before anyone else works out theirs.
 
+- The sandbox may refuse writes to `.git/config`, so do not let git save tracking there: create
+  the branch with `git switch -c <branch> --no-track origin/main` (from `origin/<branch>` when it
+  is on origin but not here), push with `git push origin <branch>` (no `-u`) and pull with
+  `git pull --ff-only origin <branch>`. Read it back with `git branch --show-current` and `git ls-remote origin refs/heads/<branch>`.
+
 - Run a task as one branch with slices one after another. Parallelize only with
   sub-agents that read, and independent test runs. If you propose parallel branches: state
   the cost in PRs and review rounds against the time saved.
@@ -99,3 +106,5 @@
 - If a test must read free text (LLM answers, hand-written log messages): match only fixed wording
   the code itself produces, mark the place in the code as prose reading, and flag the rest for a person.
   Propose this before the third patch to the same regex.
+- Before you write a check that searches a file or a text: read what it will search. Match only what
+  the test itself planted, not words that also stand in the surrounding text.
