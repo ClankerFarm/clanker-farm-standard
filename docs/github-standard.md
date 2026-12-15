@@ -173,6 +173,8 @@ rules. For upstream copies linear history is removed, and merge commit is allowe
   mistake elsewhere.
 - Independent checks during the work: the read-only agent `cw-reviewer` in the plugin
   checks the plan, each slice before its commit, and the whole change before the PR.
+- Bug review before the PR: Claude Code's built-in `/code-review`, once per task, at `high`, or
+  at `medium` on a small change. Only the developer starts `max` or `ultra`.
 - Review: one automated review per push; with none registered, a new `cw-reviewer` per round
   on the whole diff from the base. Each finding is fixed or refuted with evidence (`path:line`,
   a run or documentation; an opinion is not evidence). Stop when a review finds nothing, or

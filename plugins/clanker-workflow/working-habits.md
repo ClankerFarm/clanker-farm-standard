@@ -52,6 +52,9 @@
   `/cw-plan`, each slice's diff before its commit in `/cw-slice`, and the whole change in
   `/cw-review`. Its prompt must hold only paths and the questions, not the author's
   reasoning.
+- Bug review: `/cw-review` runs the built-in `/code-review` once per task, at `high`, or at
+  `medium` on a small change, before `cw-reviewer` reads the whole change. Only the developer
+  starts `max` or `ultra`.
 - One automated review per push. Fix findings that hold, refute the others with evidence in
   the thread, resolve the threads the automated review opened, push and ask for the next one.
 - No automated review registered: each round is a new `cw-reviewer` on the whole diff from

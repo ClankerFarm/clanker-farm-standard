@@ -46,10 +46,10 @@ slice is also run for real.
    > Review the diff in `<absolute path of the diff file>` for slice `<n>` of the plan
    > `<absolute path of notes/<task>/plan.md>`, in the repository `<absolute path>`.
    > Files under `notes/<task>/` belong to every slice.
-   > Report findings on four points: errors in the changed lines; files or behaviour
-   > outside the slice; a case of the slice without a test or a run, or an expected result
-   > that was changed; a claim in a comment, message or note that nothing backs. Give each
-   > finding a severity (`blocker`: wrong, outside the slice, or a case not shown;
+   > Report findings on four points: errors in the changed lines (logic, edge cases, error
+   > handling, callers the change breaks); files or behaviour outside the slice; a case of
+   > the slice without a test or a run, or an expected result that was changed; a claim in
+   > a comment, message or note that nothing backs. Give each finding a severity (`blocker`: wrong, outside the slice, or a case not shown;
    > `major`: should be fixed in this slice; `minor`: polish) and its evidence:
    > `path:line`, the plan's section, or a documented fact.
 
