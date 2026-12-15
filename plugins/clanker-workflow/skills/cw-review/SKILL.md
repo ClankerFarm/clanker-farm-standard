@@ -37,17 +37,18 @@ choose `max` or `ultra` yourself. For a large or risky change, suggest that the 
 starts `/code-review ultra`.
 
 Check each finding against the code. Fix those that hold and run step 1 again. Under
-*Review* in `notes/<task>/plan.md`, write one line with the level, the commit the review
-read and the number of findings, and one line with evidence for each finding you refute.
-Commit this with the fixes. On `small`, which has no plan, the closing table holds the
-first line and the pull request description, under open questions, the refuted findings.
+*Review* in `notes/<task>/plan.md`, write the line
+`Bug review: <level> at <commit it read>, <n> findings`, and one line with evidence for
+each finding you refute. Commit this with the fixes. On `small`, which has no plan, the
+closing table holds the first line, and the refuted findings go in the pull request
+description under open questions, or below the closing table when `pr` is not given.
 
 A fix that touches code or tests makes the trial stale: except on `small`, which has no
 trial, stop here, with `/cw-trial` as the next command and `/cw-review` again after it.
 
-Run the bug review once per task. When *Review* already has its line, skip this step, also
-after fixes from a review or a trial, which step 3 reads. Run it again only when a new
-numbered slice is committed after the commit that added the line. On `small`, run it once
+Run the bug review once per task. When *Review* already has a `Bug review:` line, skip
+this step, also after fixes from a review or a trial, which step 3 reads. Run it again only when a new
+numbered slice is committed after the commit that added the last such line. On `small`, run it once
 each time `/cw-review small` is started, and not again for its own fixes. If the skill is
 not available, say so in the closing table and go on.
 
