@@ -10,7 +10,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## What remains, in order
 
-- Next action: /cw-slice 5 (the rules in the standard, lessons, version; AFK)
+- Next action: /cw-trial
 - `/cw-trial`
 - `/cw-review pr`
 - After the merge of this task's pull request: delete `arbeidsflyt/uavhengig-review` locally and on origin, and the local branch `0001-github-sikkerhet`
@@ -31,6 +31,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 - 2026-12-10 — Slice 2: plan check in `/cw-plan` with `cw-reviewer` and a fixed prompt; *Plan check* and *Review* in the `cw-grill` template. T2, T9 and the T13 part pass in a headless `/cw-plan` run on a toy task (one fix: a false fact is a `blocker`).
 - 2026-12-10 — Slice 3: slice review in `/cw-slice` (diff file in `$TMPDIR`, fixed `cw-reviewer` prompt, two reviews at most, clean tree at entry, *Lessons*). T3, T6, T10, T11 pass in headless runs on toy repositories. T8 stopped at entry under the rule for a file outside the slice, before any review; the stop on a blocker in the second review is not yet shown in a run.
 - 2026-12-14 — Slice 4: `/cw-review` step 2 starts `cw-reviewer` with a fixed prompt holding only paths; the author writes the commits and the diff from the base to `$TMPDIR/cw-review-<task>.diff`. Evidence rule, rounds with a new `cw-reviewer` when no automated review is registered, lesson proposal before the notes are deleted. T4 and T5 pass in headless runs on a toy repository with a fake `gh` (one fix: the commits go into the diff file, so the reviewer can check the trial against HEAD).
+- 2026-12-15 — Slice 5: evidence rule, independent checks and lessons in `working-habits.md`, `docs/github-standard.md` and README; lesson lines in `cw-trial` and `cw-handoff`; the eight old lessons in English first in `learning.md`; `plugin.json` 0.10.0. T13: grep finds the evidence rule in `cw-slice`, `cw-review`, `working-habits.md` and `docs/github-standard.md`, and no "with a reason" or `laering` outside `notes/`. T14: `grep -c '^- 2026-12-04'` on `learning.md` gives 8, all before the newer lines, and `jq -r .version` gives `0.10.0`. `hooks/load-working-habits.sh` run by hand prints the new review and lesson rules.
 
 ## Options considered
 
@@ -157,3 +158,9 @@ Slice 4, review 1 ran without the plan (the headless run allowed only `Agent`, s
 - Slice 4, minor — the prompt needs a plan, but `small` has none: not taken. Step 2 does not run on `small` (its heading says so).
 - Slice 4, minor — "read from a fresh context" is stale: not taken. `cw-reviewer` starts with a fresh context (`plugins/clanker-workflow/agents/cw-reviewer.md`, "you know only what the prompt and the files tell you").
 - Slice 4, minor — `$TMPDIR` has no fallback: not taken. Decided by *Open questions* 1, and `/cw-slice` step 5 uses the same path.
+
+Slice 5:
+
+- Slice 5, major — the *Done* line claimed T13 and T14 without a result: taken, the line now gives what was run and its output.
+- Slice 5, minor — `cw-handoff` gained "Skip a lesson already there", which the plan does not ask for: taken, removed.
+- Slice 5, minor — T14 says 8 lines but `learning.md` has more: not taken. Acceptance criterion 9 is about the eight old lessons, and *Slices* says each slice appends its own lines after them.

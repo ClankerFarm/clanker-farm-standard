@@ -36,8 +36,17 @@
 
 ## Review rounds
 
-- One automated review per push. Fix findings that hold, answer the others with a reason in
+- Every finding is fixed or refuted with evidence: `path:line`, a run or documentation. An
+  opinion is not evidence. A refuted finding is raised again only with evidence against the
+  refutation.
+- Independent checks during the work: the read-only agent `cw-reviewer` checks the plan in
+  `/cw-plan`, each slice's diff before its commit in `/cw-slice`, and the whole change in
+  `/cw-review`. Its prompt holds paths, never the author's reasoning.
+- One automated review per push. Fix findings that hold, refute the others with evidence in
   the thread, resolve the threads the automated review opened, push and ask for the next one.
+- No automated review registered: each round is a new `cw-reviewer` on the whole diff from
+  the base, with findings and answers under *Review* in `notes/<task>/plan.md`. They are
+  posted to the PR only when the developer asks.
 - A thread from a colleague is answered, but resolved by the colleague.
 - After the third round: answer the findings without pushing, and ask whether to end, take one
   more round or split the PR. The last review must have read the last commit before merge.
@@ -69,8 +78,12 @@
 - The workflow commits plan, trial and learning in `notes/<task>/` at the root of the repo.
 - In a public repo the notes are public: no secrets, personal data, real names
   or anything you would not publish. The same in a private repo, because it may become public.
-- When the task's last PR is to be merged, `notes/<task>/` is deleted in a commit of its own in that PR.
-  Git history keeps the notes.
+- Lessons go to `notes/<task>/learning.md`, one dated line when an assumption was wrong, a
+  review found a class of error, a slice stopped, or a trial showed something about how we
+  work.
+- When the task's last PR is to be merged, `/cw-review` first proposes which lines in
+  `learning.md` become rules in this standard, and the developer decides. Then
+  `notes/<task>/` is deleted in a commit of its own in that PR. Git history keeps the notes.
 
 ## Data and notebooks
 

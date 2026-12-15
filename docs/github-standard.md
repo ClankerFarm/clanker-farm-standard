@@ -168,12 +168,17 @@ rules. For upstream copies linear history is removed, and merge commit is allowe
 - Formatter and tests locally before a PR.
 - Go through your own change: secrets, data, tests and documentation updated, the same
   mistake elsewhere.
-- Review: one automated review per push. Answer each finding with a fix or a reason.
-  Stop when a review finds nothing, or after three rounds.
+- Independent checks during the work: the read-only agent `cw-reviewer` in the plugin
+  checks the plan, each slice before its commit, and the whole change before the PR.
+- Review: one automated review per push; with none registered, a new `cw-reviewer` per round
+  on the whole diff from the base. Each finding is fixed or refuted with evidence (`path:line`,
+  a run or documentation; an opinion is not evidence). Stop when a review finds nothing, or
+  after three rounds.
 - Comments from a colleague are resolved by the colleague, not by the one who answers.
 - Merge only when CI is green and the last review has read the last commit.
 - Notes from the workflow are committed in `notes/<task>/`, and are public in a public
-  repo. They are deleted in the task's last PR; git history keeps them.
+  repo. Lessons go to `notes/<task>/learning.md` as they happen; before the notes are deleted
+  in the task's last PR, the developer decides which become rules here. Git history keeps them.
 - Research repos: pushing straight to `main` is fine; a PR when you want a review.
 
 ## Rules for Claude

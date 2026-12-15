@@ -106,6 +106,14 @@ Skills are then called as `/cw-grill <task>` etc. (full form: `/clanker-workflow
 Flow: `/cw-grill <task>` → `/cw-plan` → `/cw-slice 1..n` → `/cw-trial` → `/cw-review pr` → `/cw-handoff`.
 New session: `/cw-resume`. Small changes: `/cw-grill` → `/cw-slice` → `/cw-review small pr`.
 
+Independent checks run during the work, not only at the end. The plugin's agent `cw-reviewer`
+can only read (`Read`, `Grep`, `Glob`) and runs on Sonnet. It checks the plan in `/cw-plan`, each
+slice's diff before its commit in `/cw-slice`, and the whole change in `/cw-review`, also as
+the review rounds when a pull request has no automated review. Its prompt holds paths, never the
+author's reasoning. A finding not taken is refuted with evidence (`path:line`, a run or
+documentation). Lessons go to `notes/<task>/learning.md` as they happen, and before the notes
+are deleted the developer decides which become rules in this standard.
+
 ### The guard hook
 
 The plugin has a hook that stops Claude before Bash commands that are hard to undo:
