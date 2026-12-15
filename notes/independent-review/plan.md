@@ -10,7 +10,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## What remains, in order
 
-- Next action: /cw-trial
+- Next action: the developer's manual check of `trial.md`, and a decision on its finding 1 (recommended: `/cw-slice bug: a stopped slice does not write its next action in the plan`, then T8 again)
 - `/cw-trial`
 - `/cw-review pr`
 - After the merge of this task's pull request: delete `arbeidsflyt/uavhengig-review` locally and on origin, and the local branch `0001-github-sikkerhet`
@@ -32,6 +32,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 - 2026-12-10 — Slice 3: slice review in `/cw-slice` (diff file in `$TMPDIR`, fixed `cw-reviewer` prompt, two reviews at most, clean tree at entry, *Lessons*). T3, T6, T10, T11 pass in headless runs on toy repositories. T8 stopped at entry under the rule for a file outside the slice, before any review; the stop on a blocker in the second review is not yet shown in a run.
 - 2026-12-14 — Slice 4: `/cw-review` step 2 starts `cw-reviewer` with a fixed prompt holding only paths; the author writes the commits and the diff from the base to `$TMPDIR/cw-review-<task>.diff`. Evidence rule, rounds with a new `cw-reviewer` when no automated review is registered, lesson proposal before the notes are deleted. T4 and T5 pass in headless runs on a toy repository with a fake `gh` (one fix: the commits go into the diff file, so the reviewer can check the trial against HEAD).
 - 2026-12-15 — Slice 5: evidence rule, independent checks and lessons in `working-habits.md`, `docs/github-standard.md` and README; lesson lines in `cw-trial` and `cw-handoff`; the eight old lessons in English first in `learning.md`; `plugin.json` 0.10.0. T13: grep finds the evidence rule in `cw-slice`, `cw-review`, `working-habits.md` and `docs/github-standard.md`, and no "with a reason" or `laering` outside `notes/`. T14: `grep -c '^- 2026-12-04'` on `learning.md` gives 8, all before the newer lines, and `jq -r .version` gives `0.10.0`. `hooks/load-working-habits.sh` run by hand prints the new review and lesson rules.
+- 2026-12-15 — Trial on `2c53324` (`trial.md`): T1–T15 pass, T8 with a stub reviewer and one part short (finding 1), T15 on the tree merged with `main`.
 
 ## Options considered
 

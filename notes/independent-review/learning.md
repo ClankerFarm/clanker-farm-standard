@@ -16,3 +16,5 @@
 - 2026-12-14 — Slice 4: the first `/cw-review` reviewer could not tell which commit the trial covered, because it cannot run git and got only the diff. The diff file now starts with `git log --stat`. A read-only reviewer needs every fact it is asked to check written into what it reads.
 - 2026-12-14 — Slice 4: a toy whose planted error the author's own step 1 catches never reaches step 2. Plant an error that only the step under test can see (here: a file outside the slice's scope).
 - 2026-12-15 — Slice 5: the T13 check for the `cw-grill` template looked for `## Plan check` headings, but the template is a sentence that names them. Read the target file's form before writing a check that greps it.
+- 2026-12-15 — Trial: two toys for "a blocker in the second review" never got there, because the author avoided the blocker. A test of a stop rule needs the blocker to come from a stub, not from a trap the author can step around.
+- 2026-12-15 — Trial: the SC2337 warnings were reported as "already on `main`" without a check; `main` had fixed them. Run the same check on `origin/main` before calling a failure old.
