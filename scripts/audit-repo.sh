@@ -41,7 +41,7 @@ copies=${UPSTREAM_COPIES:-$root/rulesets/upstream-copies.txt}
 [[ -r $copies ]] || { echo "ERROR   list of upstream copies not found: $copies" >&2; exit 2; }
 full_name=$(jq -r '.full_name // empty' <<<"$r"); full_name=${full_name:-$repo}
 upstream=false
-if grep -vE '^[[:space:]]*(#|$)' "$copies" | grep -qixF "$full_name"; then
+if grep -qixF "$full_name" < <(grep -vE '^[[:space:]]*(#|$)' "$copies"); then
   upstream=true
 fi
 $upstream && echo "Upstream copy: default branch and license from upstream, merge commit allowed"
@@ -191,7 +191,7 @@ if grep -q 'name: grennavn' <<<"$ci"; then ok "ci checks branch name"; else bad 
 # Private repos do not have secret scanning on Free; gitleaks in CI replaces it.
 if [[ "$visibility" != public ]]; then
   # A step that runs gitleaks, not just the word (a comment does not count).
-  if grep -vE '^[[:space:]]*#' <<<"$ci" | grep -qE 'gitleaks"?[[:space:]]+(git|detect|dir|protect)([[:space:]]|$)|uses:[[:space:]]*gitleaks/gitleaks-action'; then
+  if grep -qE 'gitleaks"?[[:space:]]+(git|detect|dir|protect)([[:space:]]|$)|uses:[[:space:]]*gitleaks/gitleaks-action' < <(grep -vE '^[[:space:]]*#' <<<"$ci"); then
     ok "gitleaks job in ci.yml"
   else bad "gitleaks job in ci.yml" missing exists; fi
 fi

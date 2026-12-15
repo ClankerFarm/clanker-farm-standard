@@ -34,7 +34,7 @@ copies=${UPSTREAM_COPIES:-$root/rulesets/upstream-copies.txt}
 [[ -r $copies ]] || { echo "ERROR   list of upstream copies not found: $copies" >&2; exit 2; }
 full_name=$(jq -r '.full_name // empty' <<<"$r"); full_name=${full_name:-$repo}
 upstream=false
-if grep -vE '^[[:space:]]*(#|$)' "$copies" | grep -qixF "$full_name"; then
+if grep -qixF "$full_name" < <(grep -vE '^[[:space:]]*(#|$)' "$copies"); then
   upstream=true
 fi
 
