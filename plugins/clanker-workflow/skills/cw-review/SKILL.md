@@ -45,9 +45,11 @@ first line and the pull request description, under open questions, the refuted f
 A fix that touches code or tests makes the trial stale: except on `small`, which has no
 trial, stop here, with `/cw-trial` as the next command and `/cw-review` again after it.
 
-Run the bug review once per task: not again for its own fixes, which step 3 reads, but
-again when other code has changed since the commit in that line. If the skill is not
-available, say so in the closing table and go on.
+Run the bug review once per task. When *Review* already has its line, skip this step, also
+after fixes from a review or a trial, which step 3 reads. Run it again only when a new
+numbered slice is committed after the commit that added the line. On `small`, run it once
+each time `/cw-review small` is started, and not again for its own fixes. If the skill is
+not available, say so in the closing table and go on.
 
 ## 3. Independent review (not on `small`)
 
@@ -77,8 +79,7 @@ The commits let it check that the trial holds for HEAD. Start the agent `cw-revi
 
 A missing trial makes the next command `/cw-trial`. A finding is a sample of a class: fix
 every instance. A finding you do not take is refuted with evidence in one line under
-*Review* in `notes/<task>/plan.md`. On `small`, which has no plan, it goes in the pull
-request description under open questions.
+*Review* in `notes/<task>/plan.md`.
 
 ## 4. The pull request (`pr`)
 
@@ -87,7 +88,8 @@ Only after steps 1 to 3 are clean, and the developer has done the manual check:
 - Open it with `gh pr create --base main`. Title, description, commit messages and
   replies in review threads are in English. The description opens with what the change
   does, in a sentence that makes sense without context, then open questions. Nothing
-  about its review. One paragraph per line. Read it back after opening.
+  about its review, except the findings refuted on `small`. One paragraph per line. Read it
+  back after opening.
 - Review rounds: ask for one automated review after each push. When it comes back, fix
   each finding that holds, refute the others with evidence in their thread, resolve the
   threads the automated reviewer opened, push and ask again. A thread a colleague opened
