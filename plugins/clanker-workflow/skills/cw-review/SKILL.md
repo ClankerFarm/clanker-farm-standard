@@ -1,13 +1,14 @@
 ---
 name: cw-review
-description: Check a change before and in its pull request - deterministic checks, an independent cw-reviewer on four axes, then, with "pr", the pull request and its review rounds. Never merges unless asked.
+description: Check a change before and in its pull request - deterministic checks, the built-in code-review for bugs, an independent cw-reviewer on five axes, then, with "pr", the pull request and its review rounds. Never merges unless asked.
 disable-model-invocation: true
 argument-hint: "[small] [pr]"
 ---
 
 # /cw-review
 
-Input: $ARGUMENTS. Base: `origin/main`. `small` skips step 2 and combines with `pr`.
+Input: $ARGUMENTS. Base: `origin/main`. `small` runs step 2 at `medium`,
+skips step 3 and combines with `pr`.
 
 Method inspired by Matt Pocock's public `code-review`, read from a fresh context. Every
 finding is fixed in this pull request or refuted with evidence: `path:line`, a run, or the
@@ -27,7 +28,31 @@ documentation. An opinion is not evidence.
 If a secret is found: stop, tell the developer at once, revoke it first, and do not
 rewrite history before the developer decides.
 
-## 2. Independent review (not on `small`)
+## 2. Bug review (built-in `/code-review`)
+
+Commit first. Then run Claude Code's built-in skill `code-review` with the arguments
+`high origin/main...HEAD`, or `medium origin/main...HEAD` on `small`. Always give the level:
+without one it reuses the last level typed. Do not pass `--comment` or `--fix`, and never
+choose `max` or `ultra` yourself. For a large or risky change, suggest that the developer
+starts `/code-review ultra`.
+
+Check each finding against the code. Fix those that hold and run step 1 again. Under
+*Review* in `notes/<task>/plan.md`, write the line
+`Bug review: <level> at <commit it read>, <n> findings`, and one line with evidence for
+each finding you refute. Commit this with the fixes. On `small`, which has no plan, the
+closing table holds the first line, and the refuted findings go in the pull request
+description under open questions, or below the closing table when `pr` is not given.
+
+A fix that touches code or tests makes the trial stale: except on `small`, which has no
+trial, stop here, with `/cw-trial` as the next command and `/cw-review` again after it.
+
+Run the bug review once per task. When *Review* already has a `Bug review:` line, skip
+this step, also after fixes from a review or a trial, which step 3 reads. Run it again
+only when a new numbered slice is committed after the commit that added the last such
+line. On `small`, run it once each time `/cw-review small` is started, and not again for
+its own fixes. If the skill is not available, say so in the closing table and go on.
+
+## 3. Independent review (not on `small`)
 
 The agent cannot run git. Commit first, since the diff shows only what is committed, then
 write the commits and the whole diff from the base to a file outside the repository,
@@ -38,12 +63,14 @@ The commits let it check that the trial holds for HEAD. Start the agent `cw-revi
 
 > Review the diff in `<absolute path of the diff file>` against the plan
 > `<absolute path of notes/<task>/plan.md>`, in the repository `<absolute path>`.
-> Report findings on four axes:
+> Report findings on five axes:
 > 1. **Standard:** against `CLAUDE.md` and the README.
 > 2. **Specification:** each acceptance criterion met, nothing out of scope added.
 > 3. **Safety:** secrets, data, permissions, new surfaces, input handling.
 > 4. **Runtime evidence:** a trial in `notes/<task>/` that holds for HEAD (its commit is
 >    HEAD, or the diff since touches no code or tests). A missing trial is a blocker.
+> 5. **Correctness:** errors in the changed lines: logic, edge cases, error handling, and
+>    callers the change breaks.
 >
 > The lines under *Review* in the plan are findings already answered. Raise one again only
 > with evidence that its answer is wrong. No taste and no performance nits. Give each
@@ -53,24 +80,24 @@ The commits let it check that the trial holds for HEAD. Start the agent `cw-revi
 
 A missing trial makes the next command `/cw-trial`. A finding is a sample of a class: fix
 every instance. A finding you do not take is refuted with evidence in one line under
-*Review* in `notes/<task>/plan.md`. On `small`, which has no plan, it goes in the pull
-request description under open questions.
+*Review* in `notes/<task>/plan.md`.
 
-## 3. The pull request (`pr`)
+## 4. The pull request (`pr`)
 
-Only after steps 1 and 2 are clean, and the developer has done the manual check:
+Only after steps 1 to 3 are clean, and the developer has done the manual check:
 
 - Open it with `gh pr create --base main`. Title, description, commit messages and
   replies in review threads are in English. The description opens with what the change
   does, in a sentence that makes sense without context, then open questions. Nothing
-  about its review. One paragraph per line. Read it back after opening.
+  about its review, except the findings refuted on `small`. One paragraph per line. Read it
+  back after opening.
 - Review rounds: ask for one automated review after each push. When it comes back, fix
   each finding that holds, refute the others with evidence in their thread, resolve the
   threads the automated reviewer opened, push and ask again. A thread a colleague opened
   is answered but left for them to resolve. Report each round in a few lines.
 - No automated review (none configured, the host has none, or the request is not
-  registered on the pull request): each round is instead a new `cw-reviewer` as in step 2,
-  on a new diff file of the whole diff from the base. The first round is step 2 itself
+  registered on the pull request): each round is instead a new `cw-reviewer` as in step 3,
+  on a new diff file of the whole diff from the base. The first round is step 3 itself
   when nothing was pushed since. Write each round's findings and answers under *Review*
   in `notes/<task>/plan.md`, and commit them with the round's fixes. Post them to the pull
   request only when the developer asks.

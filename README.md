@@ -114,6 +114,9 @@ questions, not the author's reasoning. A finding not taken is refuted with evide
 a run or documentation). Lessons go to `notes/<task>/learning.md` as they happen, and before the
 notes are deleted the developer decides which become rules in this standard.
 
+Before `cw-reviewer` reads the whole change, `/cw-review` runs Claude Code's built-in `/code-review`
+to look for bugs, at `high`. A small change gets `/code-review` at `medium` and no `cw-reviewer`.
+
 ### The guard hook
 
 The plugin has a hook that stops Claude before Bash commands that are hard to undo:
