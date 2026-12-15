@@ -10,7 +10,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## What remains, in order
 
-- Next action: the developer's manual check of `trial.md`, then `/cw-review pr`
+- Next action: the developer decides on merging this task's pull request; before the merge, `/cw-review` proposes rules from `learning.md` and removes the notes
 - After the merge of this task's pull request: delete `arbeidsflyt/uavhengig-review` locally and on origin, and the local branch `0001-github-sikkerhet`
 
 ## Out of scope
@@ -169,3 +169,7 @@ Slice 5:
 
 - minor — "never the author's reasoning" in README and `working-habits.md` promises what only the skill's wording asks for: taken, now "must".
 - minor — README's table of the plugin does not name the agent: taken, added.
+
+`/cw-review`, round 2 (on `00e2de9`):
+
+- minor — the trial does not cover the later wording change in `working-habits.md`, which every session loads: taken, T13 to T15 run again and recorded in `trial.md`.

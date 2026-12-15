@@ -24,6 +24,8 @@ Skill runs were headless `claude -p` sessions on Sonnet (T1 and T7: Haiku as the
 | T14 | pass | Eight lessons dated 2026-12-04, first in the file; version `0.10.0` |
 | T15 | pass on the merged tree | See the baseline. `gitleaks` was not run locally; CI runs it |
 
+**After the trial:** `00e2de9` changes wording in `README.md` and `working-habits.md` ("never" became "must", and the README names the agent). T13, T14 and T15 (on the tree merged with `main`) were run again on that commit and pass, and the `SessionStart` hook prints the new wording. No skill or agent file changed, so T1 to T12 were not run again.
+
 ## Baseline
 
 | CI step | `origin/main` (`ffafbf2`) | `2c53324` | `2c53324` merged with `main` |
