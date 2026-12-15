@@ -21,7 +21,7 @@ Why it looks like this: [ASSESSMENT.md](ASSESSMENT.md). The standard itself:
 | `scripts/new-repo.sh` | Creates a new public app repo by the standard (`templates/app/`). Shows the plan, needs `--yes`. |
 | `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. The read-only agent `cw-reviewer` in `agents/`. Hooks in `hooks/`: one loads the working habits into every session, the guard hook stops commands that are hard to undo. |
 | `plugins/clanker-workflow/working-habits.md` | Shared working habits for Claude. |
-| `scripts/test-guard.sh` | Tests the guard hook against commands that must be stopped and allowed. |
+| `scripts/test-guard.sh` | Tests the guard hook against commands that must be stopped and allowed, and runs every hook command in `hooks.json` from a path with a space. |
 | `scripts/test-audit.sh` | Tests `audit-repo.sh` and `apply-repo.sh` against a fake `gh` with made-up repos. |
 | `scripts/test-templates.sh` | Runs the notebook check and the `gitleaks` job from the research template against made-up repos. |
 
