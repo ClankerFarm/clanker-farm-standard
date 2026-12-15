@@ -17,8 +17,9 @@ slice is also run for real.
 
 - The working tree must be clean, so that the slice review sees only this slice: if
   `git status --porcelain` prints anything, stop and ask.
-- Run `git fetch origin`, switch to the branch from `notes/<task>/plan.md` and run
-  `git pull --ff-only`. If that fails, stop and ask.
+- Run `git fetch origin`, switch to the branch from `notes/<task>/plan.md` (with
+  `git switch -c <branch> --no-track origin/<branch>` if it is only on origin) and run
+  `git pull --ff-only origin <branch>`. If that fails, stop and ask.
 - Read the slice, its test cases, its blockers and the run limits. Do not re-read the
   whole repository.
 - A blocker that is not done stops the start. Say what is missing.
