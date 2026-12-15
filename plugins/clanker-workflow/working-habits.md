@@ -41,7 +41,8 @@
   refutation.
 - Independent checks during the work: the read-only agent `cw-reviewer` checks the plan in
   `/cw-plan`, each slice's diff before its commit in `/cw-slice`, and the whole change in
-  `/cw-review`. Its prompt holds paths, never the author's reasoning.
+  `/cw-review`. Its prompt must hold only paths and the questions, not the author's
+  reasoning.
 - One automated review per push. Fix findings that hold, refute the others with evidence in
   the thread, resolve the threads the automated review opened, push and ask for the next one.
 - No automated review registered: each round is a new `cw-reviewer` on the whole diff from

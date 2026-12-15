@@ -164,3 +164,8 @@ Slice 5:
 - Slice 5, major — the *Done* line claimed T13 and T14 without a result: taken, the line now gives what was run and its output.
 - Slice 5, minor — `cw-handoff` gained "Skip a lesson already there", which the plan does not ask for: taken, removed.
 - Slice 5, minor — T14 says 8 lines but `learning.md` has more: not taken. Acceptance criterion 9 is about the eight old lessons, and *Slices* says each slice appends its own lines after them.
+
+`/cw-review`, round 1 (on `5ff84e3`): `cw-reviewer` reported no findings. Step 1 gave two:
+
+- minor — "never the author's reasoning" in README and `working-habits.md` promises what only the skill's wording asks for: taken, now "must".
+- minor — README's table of the plugin does not name the agent: taken, added.

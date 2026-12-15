@@ -19,7 +19,7 @@ Why it looks like this: [ASSESSMENT.md](ASSESSMENT.md). The standard itself:
 | `scripts/audit-org.sh` | Runs `audit-repo.sh` on every repo in the organization. Changes nothing. |
 | `scripts/next-branch.sh` | Prints the next branch name, `NNNN-name`, for the repo you are in. |
 | `scripts/new-repo.sh` | Creates a new public app repo by the standard (`templates/app/`). Shows the plan, needs `--yes`. |
-| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. Hooks in `hooks/`: one loads the working habits into every session, the guard hook stops commands that are hard to undo. |
+| `plugins/clanker-workflow/` | Skills: `/cw-grill`, `/cw-plan`, `/cw-slice`, `/cw-trial`, `/cw-review`, `/cw-handoff`, `/cw-resume`. The read-only agent `cw-reviewer` in `agents/`. Hooks in `hooks/`: one loads the working habits into every session, the guard hook stops commands that are hard to undo. |
 | `plugins/clanker-workflow/working-habits.md` | Shared working habits for Claude. |
 | `scripts/test-guard.sh` | Tests the guard hook against commands that must be stopped and allowed. |
 | `scripts/test-audit.sh` | Tests `audit-repo.sh` and `apply-repo.sh` against a fake `gh` with made-up repos. |
@@ -106,13 +106,13 @@ Skills are then called as `/cw-grill <task>` etc. (full form: `/clanker-workflow
 Flow: `/cw-grill <task>` → `/cw-plan` → `/cw-slice 1..n` → `/cw-trial` → `/cw-review pr` → `/cw-handoff`.
 New session: `/cw-resume`. Small changes: `/cw-grill` → `/cw-slice` → `/cw-review small pr`.
 
-Independent checks run during the work, not only at the end. The plugin's agent `cw-reviewer`
-can only read (`Read`, `Grep`, `Glob`) and runs on Sonnet. It checks the plan in `/cw-plan`, each
-slice's diff before its commit in `/cw-slice`, and the whole change in `/cw-review`, also as
-the review rounds when a pull request has no automated review. Its prompt holds paths, never the
-author's reasoning. A finding not taken is refuted with evidence (`path:line`, a run or
-documentation). Lessons go to `notes/<task>/learning.md` as they happen, and before the notes
-are deleted the developer decides which become rules in this standard.
+Independent checks run during the work, not only at the end. The plugin's agent `cw-reviewer` can
+only read (`Read`, `Grep`, `Glob`) and runs on Sonnet. It checks the plan in `/cw-plan`, each
+slice's diff before its commit in `/cw-slice`, and the whole change in `/cw-review`, also as the
+review rounds when a pull request has no automated review. Its prompt must hold only paths and the
+questions, not the author's reasoning. A finding not taken is refuted with evidence (`path:line`,
+a run or documentation). Lessons go to `notes/<task>/learning.md` as they happen, and before the
+notes are deleted the developer decides which become rules in this standard.
 
 ### The guard hook
 
