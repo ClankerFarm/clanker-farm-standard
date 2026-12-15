@@ -123,5 +123,38 @@ err=$(printf '{"tool_input":{"command":"ls"}}' | PATH="$tmp/tom-path" /bin/bash 
 set -e
 if [[ $code -eq 2 && $err == *jq* ]]; then echo 'ok    block  jq missing'; else echo "FAIL  block  jq missing (exit $code) $err"; fail=1; fi
 
+# Every hook command in hooks.json must work when the plugin is installed under a path with a
+# space, like "~/Library/Application Support/...". Claude Code runs the command through a shell,
+# so an unquoted ${CLAUDE_PLUGIN_ROOT} is split at the space and the hook never runs.
+plugin="$tmp/Application Support/clanker-workflow"
+mkdir -p "$(dirname "$plugin")"
+cp -R "$root/plugins/clanker-workflow" "$plugin"
+hook_run() { # event command stdin -> sets $code and $err
+  set +e
+  err=$(printf '%s' "$3" | CLAUDE_PLUGIN_ROOT="$plugin" sh -c "$2" 2>&1 >/dev/null)
+  code=$?
+  set -e
+}
+while IFS=$'\t' read -r event command; do
+  hook_run "$event" "$command" '{"tool_name":"Bash","tool_input":{"command":"ls"}}'
+  if [[ $code -eq 0 ]]; then
+    printf 'ok    path with space  %s: %s\n' "$event" "$command"
+  else
+    printf 'FAIL  path with space  %s: %s (exit %s) %s\n' "$event" "$command" "$code" "$err"
+    fail=1
+  fi
+done < <(jq -r '.hooks | to_entries[] | .key as $e | .value[].hooks[] | [$e, .command] | @tsv' \
+  "$root/plugins/clanker-workflow/hooks/hooks.json")
+# The PreToolUse hook must still stop a command when it runs from that path.
+while IFS= read -r command; do
+  hook_run PreToolUse "$command" '{"tool_name":"Bash","tool_input":{"command":"gh secret set X"}}'
+  if [[ $code -eq 2 && $err == *gh\ secret* ]]; then
+    printf 'ok    path with space  PreToolUse blocks gh secret set X\n'
+  else
+    printf 'FAIL  path with space  PreToolUse blocks gh secret set X (exit %s) %s\n' "$code" "$err"
+    fail=1
+  fi
+done < <(jq -r '.hooks.PreToolUse[].hooks[].command' "$root/plugins/clanker-workflow/hooks/hooks.json")
+
 
 exit "$fail"
