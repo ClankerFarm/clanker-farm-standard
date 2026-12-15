@@ -15,6 +15,13 @@
 - If a push is rejected for a missing token scope: say so and ask the developer to run
   `gh auth refresh -s <scope>`. Do not switch credential helper to get around it.
 
+## Planning
+
+- If a task changes another repository, read the code on its default branch before the first
+  round of questions, not only the installed app or its documentation.
+- A plan says which automated review and which CI jobs run where the branch is pushed, and names
+  the manual check for what does not run there.
+
 ## Check the effect
 
 - Read the state back after a change. A return code is not proof.
@@ -73,7 +80,8 @@
 - The sandbox may refuse writes to `.git/config`, so do not let git save tracking there: create
   the branch with `git switch -c <branch> --no-track origin/main` (from `origin/<branch>` when it
   is on origin but not here), push with `git push origin <branch>` (no `-u`) and pull with
-  `git pull --ff-only origin <branch>`. Read it back with `git branch --show-current` and `git ls-remote origin refs/heads/<branch>`.
+  `git pull --ff-only origin <branch>`. Read it back with `git branch --show-current` and
+  `git ls-remote origin refs/heads/<branch>`.
 
 - Run a task as one branch with slices one after another. Parallelize only with
   sub-agents that read, and independent test runs. If you propose parallel branches: state

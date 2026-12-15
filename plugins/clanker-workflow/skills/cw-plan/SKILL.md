@@ -85,7 +85,7 @@ it raised about *Decided*. Fix what the developer asks for. When they approve:
 
 1. Create the branch from `origin/main` with `--no-track` (name from *Branch*; if that
    number is taken by now, take the next free one and update *Branch*), switch to it and
-   push it.
+   push it with `git push origin <branch>`.
 2. Set `Next action: /cw-slice 1`, commit `notes/<task>/plan.md`, and
    `notes/<task>/learning.md` if it exists, and push.
 
