@@ -10,9 +10,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 
 ## What remains, in order
 
-- Next action: the developer's manual check of `trial.md`, and a decision on its finding 1 (recommended: `/cw-slice bug: a stopped slice does not write its next action in the plan`, then T8 again)
-- `/cw-trial`
-- `/cw-review pr`
+- Next action: the developer's manual check of `trial.md`, then `/cw-review pr`
 - After the merge of this task's pull request: delete `arbeidsflyt/uavhengig-review` locally and on origin, and the local branch `0001-github-sikkerhet`
 
 ## Out of scope
@@ -68,6 +66,7 @@ branch `arbeidsflyt/uavhengig-review` (commits ba92783 and 54b9a85) on top of `m
 - 2026-12-06 — `arbeidsvaner.md` is now `plugins/clanker-workflow/working-habits.md`; every other Norwegian file name is English too (#13).
 - 2026-12-06 — Plugin version: 0.10.0, the next minor after `main`'s 0.9.0. Replaces the earlier "0.8.0".
 - 2026-12-06 — The blocker "`0004` merged" is done (#12). The external reviewer is renumbered from `0006` to `0007`.
+- 2026-12-15 — Finding 1 in `trial.md` (a stopped slice does not write its next action in the plan) is left as it is in this task. Decided by the developer.
 
 ## Acceptance criteria
 
