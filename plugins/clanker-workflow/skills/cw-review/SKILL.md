@@ -109,8 +109,12 @@ Only after steps 1 to 3 are clean, and the developer has done the manual check:
 - **The task's last pull request** (nothing left under *What remains* but this merge): when
   the developer asks to merge, first show the lines in `notes/<task>/learning.md`, if it
   exists, and propose which to add to `docs/lessons.md` in the ClankerFarm standard
-  (`ClankerFarm/clanker-farm-standard`): only those that help in other projects. Propose a
-  rule only for a lesson that is already there from another project. The developer decides.
+  (`ClankerFarm/clanker-farm-standard`). Read that file first, and follow the points at its
+  top:
+  `gh api repos/ClankerFarm/clanker-farm-standard/contents/docs/lessons.md -H 'Accept: application/vnd.github.raw'`.
+  Propose only lessons that help in other projects. For one that is already there from
+  another project, propose to add this project to it, and to make it a rule. If the file
+  cannot be read, say so, and propose no rule. The developer decides.
   What is taken is added there, in its own pull request. Then commit
   `git rm -r notes/<task>/` with the message "Remove notes for <task>: task done" and push.
   Git history keeps the notes. The commit touches no code or tests, so the last review and

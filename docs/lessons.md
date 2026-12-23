@@ -7,8 +7,9 @@ not rules: the rules are in [github-standard.md](github-standard.md) and
 - `/cw-plan` reads this file before it writes a plan.
 - `/cw-review` proposes new lines from `notes/<task>/learning.md` before a task's notes are deleted,
   and the developer decides which are added.
-- Add only what helps in other projects: what to do, and in a sentence what happened. No secrets,
-  personal data or real names.
+- Add only what helps in other projects: what to do, and in a sentence what happened. This file is
+  public: no secrets, personal data or real names, and nothing that shows the name or subject of a
+  private repo. Write "private project" there instead.
 - When a lesson turns up again in another project, add that project to it, and propose it to the
   developer as a rule.
 
