@@ -108,11 +108,12 @@ Only after steps 1 to 3 are clean, and the developer has done the manual check:
   commit.
 - **The task's last pull request** (nothing left under *What remains* but this merge): when
   the developer asks to merge, first show the lines in `notes/<task>/learning.md`, if it
-  exists, and propose which should become rules in the ClankerFarm standard
-  (`ClankerFarm/clanker-farm-standard`). The developer decides. A rule taken is changed
-  there, in its own pull request. Then commit `git rm -r notes/<task>/` with the message
-  "Remove notes for <task>: task done" and push. Git history keeps the notes. The commit
-  touches no code or tests, so the last review and the trial still hold; wait for CI, then
-  merge.
+  exists, and propose which to add to `docs/lessons.md` in the ClankerFarm standard
+  (`ClankerFarm/clanker-farm-standard`): only those that help in other projects. Propose a
+  rule only for a lesson that is already there from another project. The developer decides.
+  What is taken is added there, in its own pull request. Then commit
+  `git rm -r notes/<task>/` with the message "Remove notes for <task>: task done" and push.
+  Git history keeps the notes. The commit touches no code or tests, so the last review and
+  the trial still hold; wait for CI, then merge.
 
 End with a short table (check, result, fixed, left) and the next command.

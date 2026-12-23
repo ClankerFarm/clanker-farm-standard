@@ -11,6 +11,7 @@ Why it looks like this: [ASSESSMENT.md](ASSESSMENT.md). The standard itself:
 | Path | What |
 |---|---|
 | `docs/github-standard.md` | The rules: settings, security, Actions, workflow. |
+| `docs/lessons.md` | Lessons from finished projects: good practice, not rules. |
 | `templates/app/` | Files to copy into a new public repo or an app: `CLAUDE.md`, `LICENSE.md`, `.gitignore`, `SECURITY.md`, `.github/`. |
 | `templates/research/` | Files for a private research repo: `ci.yml` with `gitleaks` and a notebook check, `.gitattributes` for `nbstripout`, `README.md` with data rules, `data/raw/`. |
 | `rulesets/main.json` | Ruleset for the default branch. |
@@ -112,7 +113,8 @@ slice's diff before its commit in `/cw-slice`, and the whole change in `/cw-revi
 review rounds when a pull request has no automated review. Its prompt must hold only paths and the
 questions, not the author's reasoning. A finding not taken is refuted with evidence (`path:line`,
 a run or documentation). Lessons go to `notes/<task>/learning.md` as they happen, and before the
-notes are deleted the developer decides which become rules in this standard.
+notes are deleted the developer decides which are added to [docs/lessons.md](docs/lessons.md).
+`/cw-plan` reads that file as good practice, not as rules.
 
 Before `cw-reviewer` reads the whole change, `/cw-review` runs Claude Code's built-in `/code-review`
 to look for bugs, at `high`. A small change gets `/code-review` at `medium` and no `cw-reviewer`.

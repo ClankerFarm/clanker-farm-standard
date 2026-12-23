@@ -101,8 +101,10 @@
   review found a class of error, a slice stopped, or a trial showed something about how we
   work.
 - When the task's last PR is to be merged, `/cw-review` first proposes which lines in
-  `learning.md` become rules in this standard, and the developer decides. Then
+  `learning.md` are added to `docs/lessons.md` in this standard, and the developer decides. Then
   `notes/<task>/` is deleted in a commit of its own in that PR. Git history keeps the notes.
+- `docs/lessons.md` holds good practice, not rules. `/cw-plan` reads it. A lesson is proposed as a
+  rule only when it turns up again in another project.
 
 ## Data and notebooks
 

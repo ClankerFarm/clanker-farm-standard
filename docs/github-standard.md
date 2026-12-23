@@ -183,7 +183,8 @@ rules. For upstream copies linear history is removed, and merge commit is allowe
 - Merge only when CI is green and the last review has read the last commit.
 - Notes from the workflow are committed in `notes/<task>/`, and are public in a public
   repo. Lessons go to `notes/<task>/learning.md` as they happen; before the notes are deleted
-  in the task's last PR, the developer decides which become rules here. Git history keeps them.
+  in the task's last PR, the developer decides which are added to [lessons.md](lessons.md), as good
+  practice and not as rules. Git history keeps the notes.
 - Research repos: pushing straight to `main` is fine; a PR when you want a review.
 
 ## Rules for Claude
