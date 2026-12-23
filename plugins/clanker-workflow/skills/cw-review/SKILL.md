@@ -108,11 +108,19 @@ Only after steps 1 to 3 are clean, and the developer has done the manual check:
   commit.
 - **The task's last pull request** (nothing left under *What remains* but this merge): when
   the developer asks to merge, first show the lines in `notes/<task>/learning.md`, if it
-  exists, and propose which should become rules in the ClankerFarm standard
-  (`ClankerFarm/clanker-farm-standard`). The developer decides. A rule taken is changed
-  there, in its own pull request. Then commit `git rm -r notes/<task>/` with the message
-  "Remove notes for <task>: task done" and push. Git history keeps the notes. The commit
-  touches no code or tests, so the last review and the trial still hold; wait for CI, then
-  merge.
+  exists, and propose which to add to `docs/lessons.md` in the ClankerFarm standard
+  (`ClankerFarm/clanker-farm-standard`). Read that file first, and follow the points at its
+  top:
+  `gh api repos/ClankerFarm/clanker-farm-standard/contents/docs/lessons.md -H 'Accept: application/vnd.github.raw'`.
+  Propose only lessons that help in other projects. For one that is already there from
+  another project, propose to add this project to it, and to make it a rule. When an entry
+  only says "private project", ask the developer whether it is another one. If the file
+  cannot be read, say so, and propose no rule. The developer decides. A lesson taken is added
+  to that file, and a rule taken is changed where `CLAUDE.md` in that repository says, in a
+  pull request there. That repository is public: from a private one, the name and subject must
+  stay out of the file, the branch name, the commits and the pull request. Then commit
+  `git rm -r notes/<task>/` with the message "Remove notes for <task>: task done" and push.
+  Git history keeps the notes. The commit touches no code or tests, so the last review and
+  the trial still hold; wait for CI, then merge.
 
 End with a short table (check, result, fixed, left) and the next command.

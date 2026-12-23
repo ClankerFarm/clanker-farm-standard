@@ -13,6 +13,10 @@ Matt Pocock's public `to-spec` and `to-tickets`. Do not write code in this comma
 Read *Goal*, *Out of scope* and *Decided* in `notes/<task>/plan.md`. If a decision the
 plan needs is missing, ask it in one round, as `/cw-grill` does, before you write.
 
+Read the lessons from earlier projects, and use those that fit in the test cases and slices:
+`gh api repos/ClankerFarm/clanker-farm-standard/contents/docs/lessons.md -H 'Accept: application/vnd.github.raw'`.
+They are good practice, not rules. If the file cannot be read, say so and go on.
+
 ## Write in `notes/<task>/plan.md`
 
 Write in English, like everything that ends up on GitHub.
